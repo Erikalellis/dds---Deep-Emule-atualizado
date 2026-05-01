@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <com.deepdarkness.deepemule.controls.AnalogJoystickView
+        android:id="@+id/joystick_left"
+        android:layout_width="180dp"
+        android:layout_height="180dp"
+        android:layout_alignParentBottom="true"
+        android:layout_alignParentLeft="true"
+        android:layout_margin="20dp" />
+
+    <GridLayout
+        android:id="@+id/button_grid"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:layout_alignParentRight="true"
+        android:layout_margin="20dp"
+        android:columnCount="2"
+        android:rowCount="2">
+
+        <Button
+            android:id="@+id/btn_y"
+            android:layout_width="70dp"
+            android:layout_height="70dp"
+            android:text="Y"
+            android:backgroundTint="#2ECC71" />
+
+        <Button
+            android:id="@+id/btn_x"
+            android:layout_width="70dp"
+            android:layout_height="70dp"
+            android:text="X"
+            android:backgroundTint="#3498DB" />
+
+        <Button
+            android:id="@+id/btn_b"
+            android:layout_width="70dp"
+            android:layout_height="70dp"
+            android:text="B"
+            android:backgroundTint="#F1C40F" />
+
+        <Button
+            android:id="@+id/btn_a"
+            android:layout_width="70dp"
+            android:layout_height="70dp"
+            android:text="A"
+            android:backgroundTint="#E74C3C" />
+
+    </GridLayout>
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerHorizontal="true"
+        android:layout_alignParentBottom="true"
+        android:layout_marginBottom="20dp"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/btn_select"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="SELECT" />
+
+        <Button
+            android:id="@+id/btn_start"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="START"
+            android:layout_marginLeft="20dp" />
+
+    </LinearLayout>
+
+</RelativeLayout>

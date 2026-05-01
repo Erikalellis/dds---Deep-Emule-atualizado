@@ -1,0 +1,278 @@
+apply plugin: "com.android.application"
+apply plugin: "org.jetbrains.kotlin.android"
+apply plugin: "com.facebook.react"
+
+def projectRoot = rootDir.getAbsoluteFile().getParentFile().getAbsolutePath()
+def romsSourceDir = file("$projectRoot/Roms")
+def preloadRomsAssetsDir = file("$projectDir/src/main/assets/preload-roms")
+def maxRomsPerSystem = 1
+def preloadMaxFileBytes = 6L * 1024L * 1024L
+def preloadGlobalBudgetBytes = 40L * 1024L * 1024L
+def preloadAllowedExtensions = ["nes", "fds", "unif", "unf", "sfc", "smc", "gb", "gbc", "gba", "sms", "gg", "md", "gen", "pce"]
+def starterRomProfileBySystem = [
+    "NES"          : 2,
+    "SNES"         : 2,
+    "MegaDrive"    : 2,
+    "MasterSystem" : 2,
+    "GBA"          : 2,
+    "GB"           : 1,
+    "GBC"          : 1,
+    "PCE"          : 1,
+]
+def preferredRomNameTokens = ["demo", "sample", "homebrew", "test", "mini"]
+
+def resolveStarterLimitForSystem = { String systemName ->
+    def normalized = (systemName ?: "").replaceAll(/[^a-zA-Z0-9]/, "").toLowerCase()
+    def entry = starterRomProfileBySystem.find { key, _ ->
+        key.replaceAll(/[^a-zA-Z0-9]/, "").toLowerCase() == normalized
+    }
+
+    if (entry == null) {
+        return maxRomsPerSystem
+    }
+
+    def candidate = entry.value as Integer
+    return Math.max(1, Math.min(2, candidate))
+}
+
+tasks.register("syncPreloadRoms") {
+    doLast {
+        long totalCopiedBytes = 0L
+
+        if (!preloadRomsAssetsDir.exists()) {
+            preloadRomsAssetsDir.mkdirs()
+        }
+
+        preloadRomsAssetsDir.eachFile { file ->
+            if (file.isDirectory()) {
+                file.deleteDir()
+            } else {
+                file.delete()
+            }
+        }
+
+        if (!romsSourceDir.exists()) {
+            println("syncPreloadRoms: source directory not found, preload assets cleaned and kept empty")
+            return
+        }
+
+        romsSourceDir.eachDir { systemDir ->
+            def destinationSystemDir = new File(preloadRomsAssetsDir, systemDir.name)
+            destinationSystemDir.mkdirs()
+            def starterLimit = resolveStarterLimitForSystem(systemDir.name)
+
+            def romFiles = []
+            systemDir.eachFileRecurse(groovy.io.FileType.FILES) { romFile ->
+                def lowerName = romFile.name.toLowerCase()
+                def ext = lowerName.contains('.') ? lowerName.substring(lowerName.lastIndexOf('.') + 1) : ""
+                if (!preloadAllowedExtensions.contains(ext)) {
+                    return
+                }
+                if (romFile.length() > preloadMaxFileBytes) {
+                    return
+                }
+                romFiles << romFile
+            }
+
+            romFiles
+                .sort { a, b ->
+                    def nameA = a.name.toLowerCase()
+                    def nameB = b.name.toLowerCase()
+                    def scoreA = preferredRomNameTokens.any { nameA.contains(it) } ? 0 : 1
+                    def scoreB = preferredRomNameTokens.any { nameB.contains(it) } ? 0 : 1
+                    if (scoreA != scoreB) {
+                        return scoreA <=> scoreB
+                    }
+                    return nameA <=> nameB
+                }
+                .take(starterLimit)
+                .each { romFile ->
+                    if (totalCopiedBytes + romFile.length() > preloadGlobalBudgetBytes) {
+                        return
+                    }
+                    copy {
+                        from romFile
+                        into destinationSystemDir
+                    }
+                    totalCopiedBytes += romFile.length()
+                }
+        }
+
+        println("syncPreloadRoms: totalCopiedMB=" + String.format(java.util.Locale.US, "%.2f", totalCopiedBytes / 1024d / 1024d))
+    }
+}
+
+afterEvaluate {
+    tasks.matching { it.name.startsWith("merge") && it.name.endsWith("Assets") }.configureEach {
+        dependsOn(tasks.named("syncPreloadRoms"))
+    }
+}
+
+/**
+ * This is the configuration block to customize your React Native Android app.
+ * By default you don't need to apply any configuration, just uncomment the lines you need.
+ */
+react {
+    entryFile = file("../../index.js")
+
+    /* Folders */
+     //   The root of your project, i.e. where "package.json" lives. Default is '../..'
+    // root = file("../../")
+    //   The folder where the react-native NPM package is. Default is ../../node_modules/react-native
+    // reactNativeDir = file("../../node_modules/react-native")
+    //   The folder where the react-native Codegen package is. Default is ../../node_modules/@react-native/codegen
+    // codegenDir = file("../../node_modules/@react-native/codegen")
+
+    /* Variants */
+    //   The list of variants to that are debuggable. For those we're going to
+    //   skip the bundling of the JS bundle and the assets. By default is just 'debug'.
+    //   If you add flavors like lite, prod, etc. you'll have to list your debuggableVariants.
+    debuggableVariants = []
+
+    /* Bundling */
+    //   A list containing the node command and its flags. Default is just 'node'.
+    // nodeExecutableAndArgs = ["node"]
+
+    //
+    //   The path to the CLI configuration file. Default is empty.
+    // bundleConfig = file(../rn-cli.config.js)
+    //
+    //   The name of the generated asset file containing your JS bundle
+    // bundleAssetName = "MyApplication.android.bundle"
+    //
+    //   The entry file for bundle generation. Default is 'index.android.js' or 'index.js'
+    // entryFile = file("../js/MyApplication.android.js")
+    //
+    //   A list of extra flags to pass to the 'bundle' commands.
+    //   See https://github.com/react-native-community/cli/blob/main/docs/commands.md#bundle
+    // extraPackagerArgs = []
+
+    /* Hermes Commands */
+    //   The hermes compiler command to run. By default it is 'hermesc'
+    // hermesCommand = "$rootDir/my-custom-hermesc/bin/hermesc"
+    //
+    //   The list of flags to pass to the Hermes compiler. By default is "-O", "-output-source-map"
+    // hermesFlags = ["-O", "-output-source-map"]
+
+    /* Autolinking */
+    autolinkLibrariesWithApp()
+}
+
+/**
+ * Set this to true to Run Proguard on Release builds to minify the Java bytecode.
+ */
+def enableProguardInReleaseBuilds = (findProperty('android.enableProguardInReleaseBuilds') ?: false).toBoolean()
+
+/**
+ * The preferred build flavor of JavaScriptCore (JSC)
+ *
+ * For example, to use the international variant, you can use:
+ * `def jscFlavor = 'org.webkit:android-jsc-intl:+'`
+ *
+ * The international variant includes ICU i18n library and necessary data
+ * allowing to use e.g. `Date.toLocaleString` and `String.localeCompare` that
+ * give correct results when using with locales other than en-US. Note that
+ * this variant is about 6MiB larger per architecture than default.
+ */
+def jscFlavor = 'org.webkit:android-jsc:+'
+
+android {
+    ndkVersion rootProject.ext.ndkVersion
+
+    buildToolsVersion rootProject.ext.buildToolsVersion
+    compileSdk rootProject.ext.compileSdkVersion
+
+    namespace 'com.deepdarkness.deepemule'
+    defaultConfig {
+        applicationId 'com.deepdarkness.deepemule'
+        minSdkVersion rootProject.ext.minSdkVersion
+        targetSdkVersion rootProject.ext.targetSdkVersion
+        versionCode 1
+        versionName "1.0.0"
+        ndk {
+            // Build compatível com 32 e 64 bits para rodar em "qualquer celular".
+            abiFilters "arm64-v8a", "armeabi-v7a"
+        }
+        externalNativeBuild {
+            cmake {
+                cppFlags "-std=c++17"
+                arguments "-DANDROID_STL=c++_shared"
+            }
+        }
+    }
+
+
+    buildFeatures {
+        prefab true
+    }
+
+    externalNativeBuild {
+        cmake {
+            path file("src/main/cpp/CMakeLists.txt")
+        }
+    }
+    signingConfigs {
+        debug {
+            storeFile file('debug.keystore')
+            storePassword 'android'
+            keyAlias 'androiddebugkey'
+            keyPassword 'android'
+        }
+    }
+    buildTypes {
+        debug {
+            signingConfig signingConfigs.debug
+        }
+        release {
+            // Caution! In production, you need to generate your own keystore file.
+            // see https://reactnative.dev/docs/signed-apk-android.
+            signingConfig signingConfigs.debug
+            shrinkResources (findProperty('android.enableShrinkResourcesInReleaseBuilds')?.toBoolean() ?: false)
+            minifyEnabled enableProguardInReleaseBuilds
+            proguardFiles getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"
+            crunchPngs (findProperty('android.enablePngCrunchInReleaseBuilds')?.toBoolean() ?: true)
+        }
+    }
+    packagingOptions {
+        jniLibs {
+            useLegacyPackaging false
+        }
+    }
+    androidResources {
+        ignoreAssetsPattern '!.svn:!.git:!.ds_store:!*.scc:!CVS:!thumbs.db:!picasa.ini:!*~'
+    }
+}
+
+// Apply static values from `gradle.properties` to the `android.packagingOptions`
+// Accepts values in comma delimited lists, example:
+// android.packagingOptions.pickFirsts=/LICENSE,**/picasa.ini
+["pickFirsts", "excludes", "merges", "doNotStrip"].each { prop ->
+    // Split option: 'foo,bar' -> ['foo', 'bar']
+    def options = (findProperty("android.packagingOptions.$prop") ?: "").split(",");
+    // Trim all elements in place.
+    for (i in 0..<options.size()) options[i] = options[i].trim();
+    // `[] - ""` is essentially `[""].filter(Boolean)` removing all empty strings.
+    options -= ""
+
+    if (options.length > 0) {
+        println "android.packagingOptions.$prop += $options ($options.length)"
+        // Ex: android.packagingOptions.pickFirsts += '**/SCCS/**'
+        options.each {
+            android.packagingOptions[prop] += it
+        }
+    }
+}
+
+dependencies {
+    // The version of react-native is set by the React Native Gradle Plugin
+    implementation("com.facebook.react:react-android")
+    implementation("androidx.documentfile:documentfile:1.0.1")
+    implementation("com.google.oboe:oboe:1.9.0")
+
+
+    if (hermesEnabled.toBoolean()) {
+        implementation("com.facebook.react:hermes-android")
+    } else {
+        implementation jscFlavor
+    }
+}
