@@ -1,15 +1,11 @@
 /**
- * Deep Emule 2026 - Gerenciador de Acesso Beta
+ * Deep Emule 2026 - Gerenciador de Acesso Beta (Native Firebase)
  * @module betaAccess
  */
 
 import AsyncStorage from '@react-native-async-storage/async-storage';
-// Nota: Em um ambiente real, você usaria react-native-device-info
-// Como não temos a lib instalada, vamos usar um mock baseado em timestamp se necessário
-// import { getUniqueId } from 'react-native-device-info';
-
-// URL do Firebase Realtime Database (Substitua pela sua)
-const FIREBASE_DB_URL = 'https://deep-emule-beta-default-rtdb.firebaseio.com/betaCodes';
+import database from '@react-native-firebase/database';
+import DeviceInfo from 'react-native-device-info';
 
 export interface BetaAccess {
   isValid: boolean;
@@ -31,36 +27,43 @@ class BetaManager {
    */
   async validateCode(code: string): Promise<boolean> {
     try {
-      const formattedCode = code.trim().toUpperCase();
+      const formattedCode = code.trim().toUpperCase().replace(/-/g, '');
+      const deviceId = await DeviceInfo.getUniqueId();
 
-      // Busca o código no Firebase
-      const response = await fetch(`${FIREBASE_DB_URL}/${formattedCode}.json`);
-      const data = await response.json();
+      // Referência ao nó do código no Realtime Database
+      const snapshot = await database()
+        .ref(`/betaCodes/${formattedCode}`)
+        .once('value');
+
+      const data = snapshot.val();
 
       if (!data) {
         console.warn('[Beta] Código inexistente');
         return false;
       }
 
+      // Se o código já foi usado, verifica se é pelo MESMO aparelho
       if (data.used) {
-        console.warn('[Beta] Código já utilizado');
+        if (data.deviceId === deviceId) {
+            console.log('[Beta] Re-validando acesso no mesmo dispositivo');
+            await this.persistLocalAccess(formattedCode);
+            return true;
+        }
+        console.warn('[Beta] Código já utilizado em outro dispositivo');
         return false;
       }
 
-      // Marcar código como usado
-      await fetch(`${FIREBASE_DB_URL}/${formattedCode}.json`, {
-        method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
+      // Marcar código como usado nativamente vinculado ao ID do hardware
+      await database()
+        .ref(`/betaCodes/${formattedCode}`)
+        .update({
           used: true,
-          usedAt: new Date().toISOString(),
-          // deviceId: await getUniqueId() // Habilitar se DeviceInfo estiver instalado
-        })
-      });
+          usedAt: database.ServerValue.TIMESTAMP,
+          deviceId: deviceId,
+          model: await DeviceInfo.getModel()
+        });
 
-      // Persistir localmente
-      await AsyncStorage.setItem('beta_access_token', formattedCode);
-      await AsyncStorage.setItem('beta_validated', 'true');
+      await this.persistLocalAccess(formattedCode);
 
       return true;
     } catch (error) {
@@ -69,30 +72,25 @@ class BetaManager {
     }
   }
 
+  private async persistLocalAccess(code: string) {
+    await AsyncStorage.setItem('beta_access_token', code);
+    await AsyncStorage.setItem('beta_validated', 'true');
+  }
+
   /**
    * Verifica se o usuário já tem acesso validado
    */
   async checkAccess(): Promise<boolean> {
     try {
-      // 1. Verificar cache local
       const validated = await AsyncStorage.getItem('beta_validated');
-      if (validated === 'true') return true;
-
-      // 2. Verificar se existe um código salvo para re-validação
-      const savedCode = await AsyncStorage.getItem('beta_access_token');
-      if (savedCode) {
-        // Opcional: Re-validar com o servidor se quiser banir códigos remotamente
-        return true;
-      }
-
-      return false;
+      return validated === 'true';
     } catch {
       return false;
     }
   }
 
   /**
-   * Limpa o acesso (logout do beta)
+   * Limpa o acesso
    */
   async clearAccess(): Promise<void> {
     await AsyncStorage.multiRemove(['beta_access_token', 'beta_validated']);

@@ -19,9 +19,11 @@ import BetaScreen from './app/beta';
 
 // Componentes e Libs
 import RomPreloadSplash from './components/RomPreloadSplash';
+import { UpdateModal } from './components/UpdateModal';
 import { IconSymbol } from './components/ui/icon-symbol';
 import { ProvedorEmulacao } from './lib/contexto-emulacao';
 import { betaManager } from './lib/betaAccess';
+import { updateManager, UpdateInfo } from './lib/updateManager';
 
 const Stack = createNativeStackNavigator();
 const Tab = createBottomTabNavigator();
@@ -72,13 +74,21 @@ function TabNavigator() {
 export default function App() {
   const [romPreloadComplete, setRomPreloadComplete] = useState(false);
   const [hasBetaAccess, setHasBetaAccess] = useState<boolean | null>(null);
+  const [updateInfo, setUpdateInfo] = useState<UpdateInfo | null>(null);
 
   useEffect(() => {
-    const checkBeta = async () => {
+    // Configurar listener de atualização
+    updateManager.setListener((info) => setUpdateInfo(info));
+
+    const initApp = async () => {
+      // 1. Verificar Updates em background
+      updateManager.checkForUpdates();
+
+      // 2. Verificar Acesso Beta
       const access = await betaManager.checkAccess();
       setHasBetaAccess(access);
     };
-    checkBeta();
+    initApp();
   }, []);
 
   // Enquanto verifica o acesso beta
@@ -122,6 +132,12 @@ export default function App() {
               <Stack.Screen name="Emulador" component={Emulador} />
               <Stack.Screen name="Busca" component={Busca} />
             </Stack.Navigator>
+
+            <UpdateModal
+              visible={!!updateInfo}
+              updateInfo={updateInfo}
+              onClose={() => setUpdateInfo(null)}
+            />
           </NavigationContainer>
         </ProvedorEmulacao>
       </SafeAreaProvider>

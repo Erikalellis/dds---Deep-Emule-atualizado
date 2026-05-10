@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "512876641851",
+    "project_id": "deepemule",
+    "storage_bucket": "deepemule.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:512876641851:android:7b778b9facd3de5119261e",
+        "android_client_info": {
+          "package_name": "com.deepdarkness.deepemule"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBOeFd7nu0KBHvwsu6hmJPkBkOCDYAa2Hg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

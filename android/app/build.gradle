@@ -5,6 +5,7 @@
 apply plugin: "com.android.application"
 apply plugin: "org.jetbrains.kotlin.android"
 apply plugin: "com.facebook.react"
+apply plugin: "com.google.gms.google-services"
 
 // ==================== CONFIGURAÇÃO DE PRELOAD DE ROMS ====================
 def projectRoot = rootDir.getAbsoluteFile().getParentFile().getAbsolutePath()
@@ -414,6 +415,7 @@ dependencies {
     implementation("com.google.firebase:firebase-crashlytics")
     implementation("com.google.firebase:firebase-perf")
     implementation("com.google.firebase:firebase-storage")
+    implementation("com.google.firebase:firebase-database")
 
     // Google Play Services
     implementation("com.google.android.gms:play-services-auth:21.1.0")
