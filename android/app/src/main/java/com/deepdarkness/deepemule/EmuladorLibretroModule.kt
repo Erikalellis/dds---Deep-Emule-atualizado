@@ -195,6 +195,34 @@ class EmuladorLibretroModule(private val appContext: ReactApplicationContext) :
   fun parar() = pararInterno()
 
   @ReactMethod
+  fun salvarEstado(slot: Int, promise: Promise) {
+    caminhoRomAtual?.let { rom ->
+      val saveFile = File(pastaSaves, "${rom}.state${slot}")
+      if (EmuladorLibretroNative.nativeSaveState(saveFile.absolutePath)) {
+          promise.resolve(true)
+      } else {
+          promise.reject("SAVE_ERROR", "Falha ao salvar estado")
+      }
+    } ?: promise.reject("NO_GAME", "Nenhum jogo carregado")
+  }
+
+  @ReactMethod
+  fun carregarEstado(slot: Int, promise: Promise) {
+    caminhoRomAtual?.let { rom ->
+      val saveFile = File(pastaSaves, "${rom}.state${slot}")
+      if (saveFile.exists()) {
+        if (EmuladorLibretroNative.nativeLoadState(saveFile.absolutePath)) {
+            promise.resolve(true)
+        } else {
+            promise.reject("LOAD_ERROR", "Falha ao carregar estado")
+        }
+      } else {
+          promise.reject("NOT_FOUND", "Arquivo de save não encontrado")
+      }
+    } ?: promise.reject("NO_GAME", "Nenhum jogo carregado")
+  }
+
+  @ReactMethod
   fun enviarInput(botao: String, pressionado: Boolean) {
       // Mapeamento simples para bridge legada
       val id = try { botao.toInt() } catch(e: Exception) { -1 }

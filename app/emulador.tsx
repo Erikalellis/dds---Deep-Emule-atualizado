@@ -457,8 +457,12 @@ export default function Emulador() {
         performanceMonitor.startSession(romPath, coreId);
         await iniciarJogo(romPath, coreId);
         
-        if (resumeState >= 0) {
-          await carregarEstado(resumeState);
+        // Auto-Load: Slot 9 é reservado para auto-save
+        try {
+          await carregarEstado(9);
+          console.log('[Emulador] Auto-save recuperado com sucesso');
+        } catch (e) {
+          // Se não tiver auto-save, ignora
         }
         
         if (ativo) {
@@ -488,8 +492,22 @@ export default function Emulador() {
 
     return () => {
       ativo = false;
-      performanceMonitor.endSession();
-      pararJogo();
+
+      // Auto-Save: Salvar no slot 9 ao fechar o jogo
+      const fecharComAutoSave = async () => {
+        try {
+          console.log('[Emulador] Executando auto-save antes de sair...');
+          await salvarEstado(9);
+        } catch (e) {
+          console.warn('[Emulador] Falha no auto-save de saída');
+        } finally {
+          performanceMonitor.endSession();
+          pararJogo();
+        }
+      };
+
+      fecharComAutoSave();
+
       analyticsTracker.trackEvent('emulation_end', {
         game: titulo,
         duration: performanceMonitor.getSessionDuration(),

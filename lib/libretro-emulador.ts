@@ -991,6 +991,16 @@ export class GerenciadorEmulador {
       EmuladorLibretro?.configurarPluginVideo?.(modo);
   }
 
+  async salvarEstado(slot: number = 0): Promise<void> {
+    if (!EmuladorLibretro?.salvarEstado) return;
+    return await EmuladorLibretro.salvarEstado(slot);
+  }
+
+  async carregarEstado(slot: number = 0): Promise<void> {
+    if (!EmuladorLibretro?.carregarEstado) return;
+    return await EmuladorLibretro.carregarEstado(slot);
+  }
+
   enviarInput(botao: string, pressionado: boolean) {
     EmuladorLibretro?.enviarInput?.(botao, pressionado);
   }

@@ -16,6 +16,7 @@ import DetalhesJogo from './app/detalhes-jogo';
 import Emulador from './app/emulador';
 import Busca from './app/busca';
 import BetaScreen from './app/beta';
+import MapeamentoControles from './app/mapeamento-controles';
 
 // Componentes e Libs
 import RomPreloadSplash from './components/RomPreloadSplash';
@@ -131,6 +132,7 @@ export default function App() {
               <Stack.Screen name="DetalhesJogo" component={DetalhesJogo} />
               <Stack.Screen name="Emulador" component={Emulador} />
               <Stack.Screen name="Busca" component={Busca} />
+              <Stack.Screen name="MapeamentoControles" component={MapeamentoControles} />
             </Stack.Navigator>
 
             <UpdateModal

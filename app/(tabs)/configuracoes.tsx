@@ -460,12 +460,18 @@ export default function Configuracoes() {
           {/* Aba Controles */}
           {abaSelecionada === "controles" && (
             <View className="gap-6">
-              <View className="bg-surface rounded-lg p-4 border border-border">
-                <Text className="text-foreground font-semibold mb-3">Mapeamento de Botões</Text>
-                <Text className="text-muted text-sm">
-                  Configure o mapeamento de botões do seu gamepad durante o jogo.
-                </Text>
-              </View>
+              <TouchableOpacity
+                onPress={() => navigation.navigate('MapeamentoControles')}
+                className="bg-surface rounded-lg p-4 border border-border flex-row justify-between items-center"
+              >
+                <View className="flex-1">
+                  <Text className="text-foreground font-semibold mb-1">Mapeamento de Botões</Text>
+                  <Text className="text-muted text-sm">
+                    Configure o mapeamento de botões do seu gamepad físico.
+                  </Text>
+                </View>
+                <IconSymbol name="chevron-right" size={24} color={colors.primary} />
+              </TouchableOpacity>
 
               <View className="bg-surface rounded-lg p-4 border border-border">
                 <Text className="text-foreground font-semibold mb-3">Sensibilidade do Analógico</Text>
