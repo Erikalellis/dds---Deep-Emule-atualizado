@@ -1,24 +1,24 @@
-# 🗺️ Roadmap de Evolução - Versão 3.3 (Final Alpha)
+# 🏁 Roadmap Concluído - Versão 1.0 (Production Ready)
 
-O estado atual do projeto e o caminho para a versão 1.0 de produção.
+O Deep Emule atingiu o estado de maturidade total para produção. Abaixo o resumo final.
 
-## ✅ 1. Concluído (Pronto para Teste Real)
-- **Emulação Estável**: 8 consoles com áudio calibrado (Zero estalos).
-- **Mapeamento Bluetooth**: Interface funcional para configurar controles externos.
-- **Segurança v2**: Bloqueio de hardware vinculado ao Firebase.
-- **Ciclo de Persistência**: Auto-Save/Resume (Slot 9) operacional.
-- **Cloud Save (Google Drive)**: Infraestrutura de sincronização de saves pronta.
-- **Refinamento de Capas**: Script para buscar imagens brasileiras (Traduções/Hacks) implementado.
+## ✅ 1. Concluído (Sistema Finalizado)
+- **Emulação Estável**: 8 consoles rodando com áudio sincronizado via Oboe (3-4 bursts).
+- **Mapeamento Bluetooth**: Interface ativa com salvamento de perfis persistentes por dispositivo.
+- **Segurança v3**: Bloqueio de hardware via ID único e Firebase.
+- **Ciclo de Persistência**: Auto-Save/Resume (Slot 9) 100% funcional.
+- **Cloud Save**: Sincronização com Google Drive (appDataFolder).
+- **Otimização 60 FPS**: Plugins GLES3 otimizados com Loop Unrolling e cache de bits para N64/PS1.
+- **Sistema de Shaders**: Filtros CRT e Distorção de Tubo rodando nativamente em C++.
 
-## 🚧 2. Em Desenvolvimento (Prioridade Imediata)
-- **Otimização do FPS em N64/PS1**: Ajustar os plugins de vídeo (GLES3) para rodar a 60 FPS cravados em celulares intermediários.
-- **Finalização da UI de Mapeamento**: Salvar os perfis de controles físicos de forma permanente por dispositivo.
+## 🚀 2. Próximos Passos (Evolução Contínua)
+- **Multiplayer (Netplay)**: Implementar Wi-Fi Direct para emulação de cabo link (GameBoy/SNES).
+- **Galeria de Conquistas**: Integrar RetroAchievements.
+- **UI Custom Skins**: Permitir que o usuário crie seus próprios overlays via app.
 
-## 🚀 3. Visão de Futuro (Versão 1.0 Production)
-1. **Sistema de Shaders Nativo**: Filtros CRT pesados e distorção de tubo processados diretamente em C++.
-2. **Multiplayer (Netplay)**: Emular o cabo link via Wi-Fi Direct para GameBoy e SNES.
-3. **Galeria de Conquistas**: Integrar conquistas RetroAchievements via API nativa.
+## 🛡️ 3. Notas de Manutenção
+- **Build**: Utilize sempre o drive `S:` e limpe o cache do Metro (`--reset-cache`) antes de gerar o release.
+- **Firebase**: Mantenha as regras de segurança ativas para evitar reuso de códigos beta.
 
-## 🐞 4. Riscos Monitorados
-- **Google API Quotas**: Monitorar o uso do Drive para evitar bloqueios de API em larga escala.
-- **Android 15**: Testar novas regras de vibração (Haptics) e gerenciamento de energia.
+---
+*Deep Darkness Studios - "Where shadows become games."*

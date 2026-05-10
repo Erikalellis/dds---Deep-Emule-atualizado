@@ -1,4 +1,4 @@
-// Deep Emule 2026 - App Module Build Configuration
+// DeepEmule 2026 - App Module Build Configuration
 // Versão: 3.0.0-PREMIUM
 // Otimizado para: React Native 0.74+ + Libretro + NDK r27
 
@@ -222,7 +222,7 @@ android {
             // Renomear o APK gerado
             applicationVariants.all { variant ->
                 variant.outputs.all { output ->
-                    outputFileName = "deepEmule.apk"
+                    outputFileName = "DeepEmule.apk"
                 }
             }
         }

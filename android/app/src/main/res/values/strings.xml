@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <!-- ==================== APP ==================== -->
-  <string name="app_name">Deep Emule</string>
-  <string name="app_name_full">Deep Emule 2026 - Emulador Multi-Console</string>
+  <string name="app_name">DeepEmule</string>
+  <string name="app_name_full">DeepEmule 2026 - Emulador Multi-Console</string>
 
   <!-- ==================== TELAS ==================== -->
   <!-- Splash -->
-  <string name="splash_loading">Carregando Deep Emule...</string>
+  <string name="splash_loading">Carregando DeepEmule...</string>
   <string name="splash_scanning">Escaneando biblioteca de jogos...</string>
 
   <!-- Menu Principal -->
