@@ -1,23 +1,23 @@
-# 🗺️ Roadmap de Evolução - Versão 1.0 (Final)
+# 🗺️ Roadmap de Evolução - Versão 3.2 (Final Alpha)
 
-O que temos, o que falta e como chegaremos no "Pleno Funcionamento".
+O estado atual do projeto e o caminho para a versão 1.0 de produção.
 
-## ✅ 1. O que já fazemos (Concluído)
-- Emulação estável de 8 consoles clássicos.
-- Interface 100% Cyberpunk com animações neon.
-- Bloqueio de acesso por código vinculado ao hardware.
-- Auto-Save ao sair e Auto-Resume ao abrir.
-- Galeria de Overlays (controles visuais) completa.
+## ✅ 1. Concluído (Pronto para Teste Real)
+- **Emulação Estável**: 8 consoles com áudio calibrado (Zero estalos).
+- **Mapeamento Bluetooth**: Interface funcional para configurar controles externos.
+- **Segurança v2**: Bloqueio de hardware vinculado ao Firebase.
+- **Ciclo de Persistência**: Auto-Save/Resume (Slot 9) operacional.
+- **Build Automatizado**: APK gerado com bundle JS embutido.
 
-## 🚧 2. O que estamos fazendo agora (Prioridade)
-- **Aprimoramento de Controles Bluetooth**: Finalizar o listener nativo para que o mapeamento de botões físicos salve o perfil do usuário.
-- **Sincronização de Áudio**: Ajustar o buffer do Oboe para eliminar pequenos estalos em aparelhos intermediários.
+## 🚧 2. Em Desenvolvimento (Prioridade Imediata)
+- **Cloud Save (Google Drive)**: Permitir que o Slot 9 seja sincronizado na conta Google do usuário.
+- **Refinamento de Capas**: Script para buscar imagens brasileiras (Traduções/Hacks) via APIs secundárias.
 
-## 🚀 3. Visão de Futuro (Fases 2 e 3)
-1. **Cloud Save (Google Drive)**: Sincronizar o Slot 9 entre aparelhos diferentes do mesmo usuário.
-2. **Sistema de Shaders Realista**: Implementar filtros de distorção de tubo e scanlines mais pesados via C++.
-3. **Multiplayer via Local Link**: Permitir que dois testadores joguem via Wi-Fi Direct.
+## 🚀 3. Visão de Futuro (Versão 1.0 Production)
+1. **Sistema de Shaders Nativo**: Filtros CRT pesados e distorção de tubo processados diretamente em C++.
+2. **Multiplayer (Netplay)**: Emular o cabo link via Wi-Fi Direct para GameBoy e SNES.
+3. **Galeria de Conquistas**: Integrar conquistas RetroAchievements via API nativa.
 
-## 🐞 4. Pontos de Atenção (Riscos)
-- **Compatibilidade Android 15**: Testar novas restrições de permissão de "Arquivos e Mídia".
-- **Performance N64**: Otimizar o plugin GLES3 para aparelhos sem suporte a Vulkan.
+## 🐞 4. Riscos Monitorados
+- **Android 15**: Testar novas regras de vibração (Haptics) e gerenciamento de energia que podem suspender o loop de emulação.
+- **Thermal Throttling**: Otimizar o loop de N64 para evitar superaquecimento em sessões longas (+2 horas).

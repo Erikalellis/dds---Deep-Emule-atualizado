@@ -1,28 +1,26 @@
-# 📑 Manual Técnico Master - Deep Emule v3.1
+# 📑 Manual Técnico Master - Deep Emule v3.2
 
-Este documento é a autoridade máxima sobre o funcionamento técnico do Deep Emule, consolidando arquitetura, segurança e engenharia.
+Este documento detalha o ecossistema tecnológico do Deep Emule, integrando o motor de emulação, segurança e sistemas de entrada.
 
-## 🏗️ 1. Arquitetura Híbrida (Core Engine)
-O Deep Emule opera em três camadas distintas que se comunicam em tempo real:
-1. **Frontend (React Native)**: Gerencia a UI (NativeWind), biblioteca de jogos, metadados e lógica de acesso.
-2. **Bridge (C++ JNI)**: Localizada em `android/app/src/main/cpp/emulador_libretro_bridge.cpp`. Traduz eventos JS para o motor Libretro.
-3. **Engine (Libretro Cores)**: Binários `.so` em `jniLibs` que executam o hardware original dos consoles.
+## 🏗️ 1. Arquitetura Híbrida e Motores (Cores)
+O app utiliza uma ponte de alta performance entre o JavaScript (React Native) e o código nativo (C++ via JNI):
+- **Camada de Áudio**: Utiliza **Google Oboe** com buffer dinâmico. Cores leves operam com 3 bursts; cores pesados (PS1/N64) utilizam 4 bursts para eliminar estalos e garantir sincronia total.
+- **Camada de Vídeo**: Renderização direta em `SurfaceView` via C++, com suporte a filtros de scanline e correção de cor integrados.
 
-## 🛡️ 2. Ecossistema de Segurança e Acesso (Beta)
-Implementamos um sistema de proteção contra pirataria e controle de distribuição:
-- **Firebase Realtime Database**: Centraliza os 50 códigos de acesso exclusivos.
-- **Trava de Hardware (Device ID)**: Utiliza `react-native-device-info` para capturar o ID único do aparelho. No primeiro uso, o código beta é vinculado permanentemente ao hardware.
-- **Validação Offline**: Uma vez validado via nuvem, o acesso é persistido no `AsyncStorage` para permitir jogabilidade sem internet.
+## 🛡️ 2. Segurança e Ativação Beta
+O controle de acesso é rigoroso e vinculado ao hardware:
+- **ID de Hardware**: Capturado via `react-native-device-info`.
+- **Vínculo Firebase**: Cada um dos 50 códigos beta é "queimado" e associado ao ID do primeiro celular que o utiliza. 
+- **Auto-Ativação**: O app re-valida o acesso localmente via `AsyncStorage` para permitir jogabilidade offline contínua.
 
-## 🔄 3. Ciclo de Vida e Persistência (Auto-Save)
-O Deep Emule v3.1 introduz a **Fluidez Total**:
-- **Auto-Save**: Ao fechar o emulador ou o app, o estado atual é salvo automaticamente no **Slot 9**.
-- **Auto-Resume**: Ao reiniciar o jogo, o app verifica o Slot 9 e restaura a partida instantaneamente.
+## Persistence (Saves)
+- **Auto-Save**: O sistema realiza um dump da RAM do console no **Slot 9** toda vez que o usuário sai do jogo.
+- **Auto-Resume**: Ao reiniciar o mesmo jogo, o app restaura o estado do Slot 9 instantaneamente antes do título inicial (Boot Screen).
 
-## 🎮 4. Subsistema de Entrada (Input)
-- **Virtual Gamepads**: Overlays em PNG carregados nativamente.
-- **Bluetooth HID**: Módulo preparado para detectar Joysticks externos (Xbox/PS4).
-- **Mapeamento**: Tela de configuração pronta para registrar botões físicos.
+## 🎮 4. Entrada e Mapeamento Bluetooth
+Implementamos um listener nativo para controle total sobre periféricos:
+- **Modo Captura**: O `BluetoothHIDManager` possui um estado de escuta de baixo nível que intercepta KeyCodes físicos.
+- **Profiles**: Suporte nativo a DualShock 4/5, Xbox Series e Nintendo Switch (com inversão de botões automática).
 
 ---
 *Deep Darkness Studios - Erika Lellis*

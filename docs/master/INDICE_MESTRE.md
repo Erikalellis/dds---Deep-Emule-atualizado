@@ -1,15 +1,15 @@
-# 🏁 Índice Mestre de Documentação - Deep Emule v3.1
+# 🏁 Índice Mestre de Documentação - Deep Emule v3.2
 
-Utilize este guia central para navegar por toda a tecnologia e operação do projeto.
+Este guia centraliza todo o conhecimento técnico e operacional necessário para rodar e evoluir o Deep Emule.
 
-## 🏛️ Documentação Principal
-1. [**Manual Técnico Master**](01_MANUAL_TECNICO_MASTER.md): Arquitetura, Segurança e Motores.
-2. [**Guia Operacional Beta**](02_GUIA_OPERACIONAL_BETA.md): Build do APK, Firebase e Ativações.
-3. [**Roadmap e Evolução**](03_ROADMAP_E_PROXIMOS_PASSOS.md): Planos para o futuro e melhorias pendentes.
+## 🏆 Documentação de Referência
+1. [**Manual Técnico Master (v3.2)**](01_MANUAL_TECNICO_MASTER.md): Engenharia de Áudio, Vídeo, Saves e Bluetooth.
+2. [**Guia Operacional Beta**](02_GUIA_OPERACIONAL_BETA.md): Processo de Build, Gestão Firebase e Atualizações.
+3. [**Roadmap v3.2 (Final Alpha)**](03_ROADMAP_E_PROXIMOS_PASSOS.md): Status das funcionalidades e metas futuras.
 
-## 🔗 Atalhos Rápidos
-- [**Lista de Códigos Beta (TXT)**](beta_codes.txt): Para enviar aos testadores.
-- [**Guia de Build Rápido (README)**](../../README.md): Instalação e primeiros passos.
+## ⚙️ Dados e Recursos
+- [**Lista de Códigos Beta**](beta_codes.txt): 50 licenças exclusivas.
+- [**Firebase Import**](firebase_import.json): Arquivo de carga para o Realtime Database.
 
 ---
-*Para ver planos de ação antigos ou rascunhos de versões anteriores, consulte a pasta [docs/legacy/](../legacy/).*
+*Deep Darkness Studios - Where shadows become games.*
