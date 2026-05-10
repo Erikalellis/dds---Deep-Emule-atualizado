@@ -1,0 +1,14 @@
+Signature-Version: 1.0
+Created-By: 1.0 (Android)
+SHA1-Digest-Manifest: TKv+biKx0RPkWO/3RDYromOPQjA=
+X-Android-APK-Signed: 2, 3
+
+Name: AndroidManifest.xml
+SHA1-Digest: lDyH2j8Lvbs9exrlLS/ZLj7co3s=
+
+Name: lib/arm64-v8a/libgpdeku.so
+SHA1-Digest: OKfxk+nRnREq44Z530N9dLe9tf8=
+
+Name: stamp-cert-sha256
+SHA1-Digest: Bs40BvDZ1xrbgQrPTD2x5w/NfHQ=
+

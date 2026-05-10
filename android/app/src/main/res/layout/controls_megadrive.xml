@@ -1,0 +1,345 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Deep Emule 2026 - Sega Mega Drive / Genesis Controls Layout
+  Version: 3.0.0-PREMIUM
+  Features:
+    - Layout clássico de 6 botões (X/Y/Z + A/B/C)
+    - Disposição original do Mega Drive (3 botões em cima, 3 embaixo)
+    - Suporte a jogos de luta (Street Fighter, Mortal Kombat)
+    - Layout responsivo com GridLayout otimizado
+    - Cores icônicas do Mega Drive
+-->
+
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/transparent"
+    tools:context=".EmulationActivity">
+
+    <!-- ==================== BACKGROUND OVERLAY ==================== -->
+
+    <View
+        android:id="@+id/controls_background"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/controls_overlay_gradient"
+        android:alpha="0.25" />
+
+    <!-- ==================== GUIDELINES PARA RESPONSIVIDADE ==================== -->
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guideline_center"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.5" />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guideline_bottom_controls"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_percent="0.75" />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guideline_buttons_top"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_percent="0.55" />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guideline_buttons_bottom"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_percent="0.82" />
+
+    <!-- ==================== D-PAD (JOYSTICK) ==================== -->
+
+    <com.deepdarkness.deepemule.controls.AnalogJoystickView
+        android:id="@+id/joystick_left"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintWidth_percent="0.22"
+        app:layout_constraintDimensionRatio="1:1"
+        app:layout_constraintBottom_toTopOf="@+id/guideline_bottom_controls"
+        app:layout_constraintStart_toStartOf="parent"
+        android:layout_marginStart="24dp"
+        android:layout_marginBottom="20dp"
+        android:contentDescription="@string/joystick_left_desc"
+        app:joystick_mode="static"
+        app:joystick_visual_style="classic"
+        app:joystick_response_curve="linear"
+        app:joystick_deadzone="0.10"
+        app:joystick_alpha="0.9"
+        app:joystick_haptic="true"
+        app:joystick_ripple="false" />
+
+    <!-- ==================== BOTÕES MEGA DRIVE (6 BOTÕES) ==================== -->
+
+    <!--
+      Layout Grid 3x2 estilo Mega Drive:
+
+      LINHA SUPERIOR:    X    Y    Z
+      LINHA INFERIOR:    A    B    C
+
+      Cores clássicas:
+      - X: Roxo/Cinza
+      - Y: Azul
+      - Z: Amarelo
+      - A: Vermelho
+      - B: Verde
+      - C: Azul marinho
+    -->
+
+    <GridLayout
+        android:id="@+id/megadrive_grid"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:layout_constraintBottom_toTopOf="@+id/guideline_bottom_controls"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginEnd="24dp"
+        android:layout_marginBottom="16dp"
+        android:columnCount="3"
+        android:rowCount="2"
+        android:alignmentMode="alignMargins"
+        android:columnOrderPreserved="true"
+        android:useDefaultMargins="true">
+
+        <!-- ==================== LINHA SUPERIOR (X, Y, Z) ==================== -->
+
+        <!-- Botão X (Punch - Roxo) -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_x"
+            style="@style/MegaDriveButtonTopStyle"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_columnWeight="1"
+            android:layout_rowWeight="1"
+            android:text="X"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:contentDescription="@string/button_x_desc"
+            app:backgroundTint="@color/megadrive_x"
+            app:rippleColor="@color/white_20"
+            app:strokeColor="@color/white_25"
+            app:strokeWidth="1.5dp"
+            app:cornerRadius="12dp"
+            app:elevation="6dp" />
+
+        <!-- Botão Y (Kick - Azul) -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_y"
+            style="@style/MegaDriveButtonTopStyle"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_columnWeight="1"
+            android:layout_rowWeight="1"
+            android:text="Y"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:contentDescription="@string/button_y_desc"
+            app:backgroundTint="@color/megadrive_y"
+            app:rippleColor="@color/white_20"
+            app:strokeColor="@color/white_25"
+            app:strokeWidth="1.5dp"
+            app:cornerRadius="12dp"
+            app:elevation="6dp" />
+
+        <!-- Botão Z (Special - Amarelo) -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_z"
+            style="@style/MegaDriveButtonTopStyle"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_columnWeight="1"
+            android:layout_rowWeight="1"
+            android:text="Z"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:contentDescription="@string/button_z_desc"
+            app:backgroundTint="@color/megadrive_z"
+            app:rippleColor="@color/white_20"
+            app:strokeColor="@color/white_25"
+            app:strokeWidth="1.5dp"
+            app:cornerRadius="12dp"
+            app:elevation="6dp" />
+
+        <!-- ==================== LINHA INFERIOR (A, B, C) ==================== -->
+
+        <!-- Botão A (Punch forte - Vermelho) -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_a"
+            style="@style/MegaDriveButtonBottomStyle"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_columnWeight="1"
+            android:layout_rowWeight="1"
+            android:text="A"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:contentDescription="@string/button_a_desc"
+            app:backgroundTint="@color/megadrive_a"
+            app:rippleColor="@color/white_20"
+            app:strokeColor="@color/white_30"
+            app:strokeWidth="2dp"
+            app:cornerRadius="14dp"
+            app:elevation="8dp" />
+
+        <!-- Botão B (Kick forte - Verde) -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_b"
+            style="@style/MegaDriveButtonBottomStyle"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_columnWeight="1"
+            android:layout_rowWeight="1"
+            android:text="B"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:contentDescription="@string/button_b_desc"
+            app:backgroundTint="@color/megadrive_b"
+            app:rippleColor="@color/white_20"
+            app:strokeColor="@color/white_30"
+            app:strokeWidth="2dp"
+            app:cornerRadius="14dp"
+            app:elevation="8dp" />
+
+        <!-- Botão C (Special - Azul Marinho) -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_c"
+            style="@style/MegaDriveButtonBottomStyle"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_columnWeight="1"
+            android:layout_rowWeight="1"
+            android:text="C"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:contentDescription="@string/button_c_desc"
+            app:backgroundTint="@color/megadrive_c"
+            app:rippleColor="@color/white_20"
+            app:strokeColor="@color/white_25"
+            app:strokeWidth="1.5dp"
+            app:cornerRadius="14dp"
+            app:elevation="8dp" />
+
+    </GridLayout>
+
+    <!-- ==================== BOTÕES DE SISTEMA ==================== -->
+
+    <!-- Botão SELECT (MODO) -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_select"
+        style="@style/MegaDriveSystemStyle"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintWidth_percent="0.09"
+        app:layout_constraintHeight_percent="0.045"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="@+id/guideline_center"
+        android:layout_marginStart="-55dp"
+        android:layout_marginBottom="20dp"
+        android:text="MODE"
+        android:textSize="9sp"
+        android:letterSpacing="0.08"
+        android:contentDescription="@string/button_select_desc"
+        app:backgroundTint="@color/control_dark"
+        app:rippleColor="@color/white_20"
+        app:strokeColor="@color/white_15"
+        app:strokeWidth="1dp"
+        app:cornerRadius="20dp"
+        app:elevation="4dp" />
+
+    <!-- Botão START -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_start"
+        style="@style/MegaDriveSystemStyle"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintWidth_percent="0.09"
+        app:layout_constraintHeight_percent="0.045"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="@+id/guideline_center"
+        android:layout_marginEnd="-55dp"
+        android:layout_marginBottom="20dp"
+        android:text="START"
+        android:textSize="9sp"
+        android:letterSpacing="0.08"
+        android:contentDescription="@string/button_start_desc"
+        app:backgroundTint="@color/control_dark"
+        app:rippleColor="@color/white_20"
+        app:strokeColor="@color/white_15"
+        app:strokeWidth="1dp"
+        app:cornerRadius="20dp"
+        app:elevation="4dp" />
+
+    <!-- ==================== INDICADORES ==================== -->
+
+    <!-- Indicador de Input Ativo -->
+    <View
+        android:id="@+id/input_indicator"
+        android:layout_width="8dp"
+        android:layout_height="8dp"
+        android:layout_marginTop="12dp"
+        android:layout_marginEnd="12dp"
+        android:background="@drawable/input_indicator"
+        android:visibility="gone"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Indicador de Performance -->
+    <LinearLayout
+        android:id="@+id/performance_indicator"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:layout_marginTop="12dp"
+        android:background="@drawable/performance_badge_bg"
+        android:orientation="horizontal"
+        android:paddingHorizontal="8dp"
+        android:paddingVertical="4dp"
+        android:visibility="gone"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <View
+            android:layout_width="6dp"
+            android:layout_height="6dp"
+            android:layout_gravity="center_vertical"
+            android:layout_marginEnd="6dp"
+            android:background="@drawable/fps_indicator" />
+
+        <TextView
+            android:id="@+id/fps_text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="60 FPS"
+            android:textColor="@color/white"
+            android:textSize="10sp"
+            android:textStyle="bold" />
+
+    </LinearLayout>
+
+    <!-- ==================== LABEL MEGA DRIVE ==================== -->
+
+    <TextView
+        android:id="@+id/megadrive_label"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="8dp"
+        android:text="MEGA DRIVE"
+        android:textSize="9sp"
+        android:textColor="@color/white_30"
+        android:textStyle="bold"
+        android:alpha="0.5"
+        android:letterSpacing="0.15"
+        app:layout_constraintBottom_toTopOf="@+id/btn_select"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -26,11 +26,25 @@ object EmuladorLibretroNative {
   external fun nativeReadAudioSamples(outSamples: ShortArray, maxSamples: Int): Int
 
   external fun nativeSetInputState(button: Int, pressed: Boolean)
+  external fun nativeBatchSetInputState(states: BooleanArray, ids: IntArray)
   external fun nativeSetAnalogAxis(stick: Int, axis: Int, value: Float)
+  external fun nativeSetPressureSensitivity(button: Int, pressure: Int)
+  
   external fun nativeSetFilter(filterName: String, enabled: Boolean)
   external fun nativeSetVideoPlugin(pluginMode: Int)
 
+  external fun nativeCalibrateAudio(framesPerBurst: Int, bufferSizeInBursts: Int)
+
   external fun nativeSaveState(filePath: String): Boolean
   external fun nativeLoadState(filePath: String): Boolean
+  external fun nativeSaveStateData(): ByteArray
+  external fun nativeLoadStateData(data: ByteArray): Boolean
+
+  external fun nativeReset()
+  external fun nativePause()
+  external fun nativeResume()
+  external fun nativeShutdown()
+  external fun nativeOnSurfaceChanged(width: Int, height: Int)
+  external fun nativeSetFastForward(enabled: Boolean)
 }
 

@@ -1,0 +1,16 @@
+{
+  "name": "SNES Original",
+  "type": "RETRO",
+  "primaryColor": "#8A2BE2",
+  "secondaryColor": "#4B0082",
+  "backgroundColor": "#C0C0C0",
+  "textColor": "#000000",
+  "accentColor": "#FF0000",
+  "buttonRadius": 30.0,
+  "buttonSpacing": 12.0,
+  "useImages": true,
+  "enableAnimations": true,
+  "animationDuration": 100,
+  "hapticFeedback": true,
+  "soundEffects": true
+}

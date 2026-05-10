@@ -1,0 +1,10 @@
+{
+  "normalDrawable": "snes_btn_a.png",
+  "pressedDrawable": "snes_btn_a_pressed.png",
+  "color": "#FF0000",
+  "pressedColor": "#8B0000",
+  "text": "A",
+  "textSize": 16.0,
+  "animation": "SCALE",
+  "scale": 0.9
+}

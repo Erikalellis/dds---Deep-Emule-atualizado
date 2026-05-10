@@ -144,15 +144,17 @@ export function useRoms(initialPath = '') {
       const metadataCache = rawCache ? JSON.parse(rawCache) : {};
       let updated = false;
 
-      // Filtramos apenas jogos locais que não tem capa e não estão no cache
+      // Filtramos jogos que não tem capa
       const semCapa = jogos.filter(j => !j.capa && !metadataCache[j.id]);
 
       if (semCapa.length === 0) return;
 
-      console.log(`[Metadata] Iniciando download de capas para ${semCapa.length} jogos...`);
+      console.log(`[Metadata] Segundo plano: buscando capas para ${semCapa.length} jogos...`);
 
-      for (const jogo of semCapa) {
+      // Processar em pequenos lotes para não travar a UI nem exceder limites
+      for (let i = 0; i < semCapa.length; i++) {
           if (!isMountedRef.current) break;
+          const jogo = semCapa[i];
 
           try {
               const meta = await romScanner.metadataSeguro(jogo.nome, jogo.plataforma);
@@ -160,14 +162,15 @@ export function useRoms(initialPath = '') {
                   metadataCache[jogo.id] = meta;
                   updated = true;
 
-                  // Atualiza a lista em tempo real se o jogo ainda estiver visível
+                  // Atualiza estado local para refletir na lista
                   setLocalGames(prev => prev.map(p => p.id === jogo.id ? { ...p, capa: meta.capa, descricao: meta.descricao } : p));
               }
-              // Delay para evitar rate limit da API
-              await new Promise(r => setTimeout(r, 1000));
           } catch (e) {
-              console.warn(`[Metadata] Falha ao buscar para ${jogo.nome}`, e);
+              console.warn(`[Metadata] Erro em ${jogo.nome}:`, e);
           }
+
+          // Delay menor entre requisições
+          if (i % 5 === 0) await new Promise(r => setTimeout(r, 500));
       }
 
       if (updated) {

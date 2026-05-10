@@ -315,10 +315,11 @@ Usuário toca "Jogar"
   → tela Emulador abre
   → useEmulacao().iniciarJogo(romPath, coreId)
   → GerenciadorEmulador.iniciarJogo()
-  → EmuladorLibretroModule (Kotlin)
-  → código nativo C++ carrega .so do núcleo
-  → núcleo carrega ROM
-  → loop de emulação → frames na tela
+  → EmulationActivity (Kotlin)
+  → BluetoothHIDMapper centraliza inputs (HW + Touch)
+  → código nativo C++ (Libretro Bridge)
+  → núcleo carrega ROM e calibra áudio (Oboe)
+  → loop de emulação → frames na tela via SurfaceView
 ```
 
 ### Configurações de build Android
@@ -339,10 +340,10 @@ Usuário toca "Jogar"
 
 | Limitação | Status |
 |---|---|
-| Módulo nativo Libretro (C++) | ⚠️ Scaffolding presente — núcleos `.so` precisam ser compilados/copiados para `jniLibs/` |
+| Mapeamento Bluetooth | ✅ Implementado via BluetoothHIDMapper |
 | Suporte iOS | ❌ Não configurado (somente Android) |
-| Emulação real | Depende de adicionar bibliotecas Libretro em `android/app/src/main/jniLibs/arm64-v8a/` |
-| Release keystore | ⚠️ Usa debug.keystore — gere sua própria keystore para produção |
+| Libretro Bridge | ✅ Estável com suporte a Save States e Áudio Dinâmico |
+| Windows MAX_PATH | ⚠️ Ninja build falha se o caminho for > 260 chars (Use `subst`) |
 
 ---
 
@@ -377,6 +378,33 @@ Abra o **Android Studio → SDK Manager → SDK Tools** e instale:
 pnpm start -- --reset-cache
 ```
 
+### Erro de Path Length no Windows (MAX_PATH)
+
+Se o build falhar com erro no `mkdir` do Ninja (comum com `react-native-reanimated`), use o comando `subst`:
+
+```powershell
+# Mapeia a pasta do projeto para o drive Z:
+subst Z: "C:\Caminho\Muito\Longo\Para\deep-emule-metadata-v1"
+cd Z:
+cd android
+.\gradlew assembleDebug
+```
+
+### Erro "Unable to download JS bundle" (Connection refused)
+
+Este erro ocorre quando o aplicativo no Android não consegue se comunicar com o servidor Metro.
+
+**Soluções:**
+1. **Metro Bundler:** Certifique-se de que o Metro está rodando (`pnpm start`).
+2. **Redirecionamento ADB (USB):** Execute o comando para mapear a porta:
+   ```powershell
+   adb reverse tcp:8081 tcp:8081
+   ```
+3. **Dispositivo Físico (Wi-Fi):**
+   - Sacuda o aparelho -> **Settings** -> **Debug server host & port for device**.
+   - Digite o IP do seu PC e a porta 8081 (ex: `192.168.1.15:8081`).
+4. **Permissões:** Verifique se o `AndroidManifest.xml` possui `android:usesCleartextTraffic="true"` (já configurado por padrão neste projeto).
+
 ### Limpar build Android completamente
 
 ```powershell
@@ -394,9 +422,14 @@ adb devices
 adb kill-server ; adb start-server ; adb devices
 ```
 
+## 📑 Documentação Master (Nova)
+
+Para detalhes profundos sobre como o sistema funciona e guias avançados de automação, consulte o novo:
+👉 **[Índice Mestre de Documentação](docs/master/INDICE_MESTRE.md)**
+
 ---
 
-## Documentação adicional
+## 📋 Documentação Detalhada
 
 | Arquivo | Conteúdo |
 |---|---|

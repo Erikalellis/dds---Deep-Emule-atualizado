@@ -1,0 +1,43 @@
+﻿[
+    {
+        "arch":  "arm64-v8a",
+        "core":  "libfceumm.so",
+        "status":  "success"
+    },
+    {
+        "arch":  "arm64-v8a",
+        "core":  "libsnes9x.so",
+        "status":  "success"
+    },
+    {
+        "arch":  "arm64-v8a",
+        "core":  "libpcsx_rearmed.so",
+        "status":  "success"
+    },
+    {
+        "arch":  "arm64-v8a",
+        "core":  "libmupen64plus.so",
+        "error":  "O servidor remoto retornou um erro: (404) Não Localizado.",
+        "status":  "failed"
+    },
+    {
+        "arch":  "arm64-v8a",
+        "core":  "libmgba.so",
+        "status":  "success"
+    },
+    {
+        "arch":  "arm64-v8a",
+        "core":  "libgenesis_plus_gx.so",
+        "status":  "success"
+    },
+    {
+        "arch":  "arm64-v8a",
+        "core":  "libsmsplus.so",
+        "status":  "success"
+    },
+    {
+        "arch":  "arm64-v8a",
+        "core":  "libfbneo.so",
+        "status":  "success"
+    }
+]

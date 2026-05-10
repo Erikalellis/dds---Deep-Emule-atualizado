@@ -1,6 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <color name="splashscreen_background">#FFFFFF</color>
-  <color name="iconBackground">#0A0A0A</color>
-  <color name="colorPrimary">#023c69</color>
-  <color name="colorPrimaryDark">#ffffff</color>
+    <!-- Cores Base -->
+    <color name="colorPrimary">#00F0FF</color>
+    <color name="colorPrimaryDark">#011a2f</color>
+    <color name="colorAccent">#FFD700</color>
+    <color name="primary">#00F0FF</color> <!-- Alias para compatibilidade -->
+
+    <!-- UI Cores -->
+    <color name="background_dark">#0A0A0A</color>
+    <color name="background_card">#1A1A1A</color>
+    <color name="background_surface">#2A2A2A</color>
+    <color name="splashscreen_background">#011a2f</color>
+    <color name="control_dark">#1A1A1A</color>
+
+    <!-- Texto Cores -->
+    <color name="text_primary">#FFFFFF</color>
+    <color name="text_secondary">#B0B0B0</color>
+    <color name="text_hint">#888888</color>
+    <color name="text_disabled">#666666</color>
+
+    <!-- Transparências de Branco -->
+    <color name="white">#FFFFFF</color>
+    <color name="white_15">#26FFFFFF</color>
+    <color name="white_20">#33FFFFFF</color>
+    <color name="white_25">#40FFFFFF</color>
+    <color name="white_30">#4DFFFFFF</color>
+
+    <!-- Cores de Consoles -->
+    <color name="gameboy_a">#E74C3C</color>
+    <color name="gameboy_b">#2ECC71</color>
+    <color name="gameboy_dark">#1A1A1A</color>
+
+    <color name="gamegear_red">#FF0000</color>
+    <color name="gamegear_green">#00FF00</color>
+    <color name="gamegear_dark">#222222</color>
+
+    <color name="mastersystem_blue">#0000FF</color>
+    <color name="mastersystem_red">#FF0000</color>
+    <color name="mastersystem_dark">#222222</color>
+
+    <color name="megadrive_a">#FF0000</color>
+    <color name="megadrive_b">#00FF00</color>
+    <color name="megadrive_c">#0000FF</color>
+    <color name="megadrive_x">#888888</color>
+    <color name="megadrive_y">#888888</color>
+    <color name="megadrive_z">#888888</color>
+
+    <color name="n64_a">#0000FF</color>
+    <color name="n64_b">#00FF00</color>
+    <color name="n64_c_button">#FFFF00</color>
+    <color name="n64_z">#888888</color>
+    <color name="n64_start">#FF0000</color>
+
+    <color name="neogeo_a">#FF0000</color>
+    <color name="neogeo_b">#FFFF00</color>
+    <color name="neogeo_c">#00FF00</color>
+    <color name="neogeo_d">#0000FF</color>
+
+    <color name="nes_red">#FF0000</color>
+    <color name="nes_red_dark">#8B0000</color>
+    <color name="nes_dark">#222222</color>
+
+    <color name="ps_triangle">#2ECC71</color>
+    <color name="ps_circle">#E74C3C</color>
+    <color name="ps_cross">#3498DB</color>
+    <color name="ps_square">#9B59B6</color>
+    <color name="ps_trigger">#888888</color>
+    <color name="ps_trigger_dark">#444444</color>
+
+    <color name="snes_y">#8A2BE2</color>
+    <color name="snes_x">#8A2BE2</color>
+    <color name="snes_a">#FF0000</color>
+    <color name="snes_b">#FF0000</color>
+    <color name="snes_l">#C0C0C0</color>
+    <color name="snes_r">#C0C0C0</color>
+
+    <!-- Border Cores -->
+    <color name="border_light">#33FFFFFF</color>
+    <color name="border_dark">#222222</color>
+
+    <!-- Feedback Cores -->
+    <color name="green">#00FF00</color>
+    <color name="success">#2ECC71</color>
+    <color name="error">#E74C3C</color>
+    <color name="warning">#F1C40F</color>
+    <color name="info">#3498DB</color>
+
+    <!-- Botões -->
+    <color name="button_primary">#00F0FF</color>
+    <color name="button_secondary">#9B4DFF</color>
+    <color name="button_disabled">#444444</color>
 </resources>

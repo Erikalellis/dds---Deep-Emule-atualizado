@@ -105,13 +105,13 @@ export default function TelaInicial() {
     }
   }, [navigation]);
 
-  const abrirRecente = (item: JogoRecente) => {
-    triggerHaptic('click');
-    navigation.navigate('Emulador', {
-      idJogo: item.id,
-      titulo: item.titulo,
-      romPath: item.romPath,
-    });
+  const abrirRecente = async (item: JogoRecente) => {
+    try {
+      triggerHaptic('click');
+      await gerenciadorEmulador.iniciarJogo(item.romPath, undefined, item.sistema);
+    } catch (e: any) {
+      Alert.alert("Erro", "Não foi possível abrir o jogo.");
+    }
   };
 
   const irParaSistema = (systemId: string) => {

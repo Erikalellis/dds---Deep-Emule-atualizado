@@ -1,0 +1,255 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Deep Emule 2026 - Nintendo Game Boy / Game Boy Color Controls Layout
+  Version: 3.0.0-PREMIUM
+  Features:
+    - Layout clássico Game Boy com D-Pad + A/B
+    - Botões A/B estilo original (roxo/cinza do Game Boy)
+    - Layout responsivo otimizado para portrait/landscape
+    - SELECT/START posicionados centralmente
+    - Suporte a Game Boy Color (mesmo layout)
+-->
+
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/transparent"
+    tools:context=".EmulationActivity">
+
+    <!-- ==================== BACKGROUND OVERLAY ==================== -->
+
+    <View
+        android:id="@+id/controls_background"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/controls_overlay_gradient"
+        android:alpha="0.25" />
+
+    <!-- ==================== GUIDELINES PARA RESPONSIVIDADE ==================== -->
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guideline_center"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.5" />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guideline_bottom_controls"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_percent="0.72" />
+
+    <!-- ==================== D-PAD (JOYSTICK) ==================== -->
+
+    <!-- D-Pad clássico do Game Boy -->
+    <com.deepdarkness.deepemule.controls.AnalogJoystickView
+        android:id="@+id/joystick_left"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintWidth_percent="0.22"
+        app:layout_constraintDimensionRatio="1:1"
+        app:layout_constraintBottom_toTopOf="@+id/guideline_bottom_controls"
+        app:layout_constraintStart_toStartOf="parent"
+        android:layout_marginStart="24dp"
+        android:layout_marginBottom="20dp"
+        android:contentDescription="@string/joystick_left_desc"
+        app:joystick_mode="static"
+        app:joystick_visual_style="classic"
+        app:joystick_response_curve="linear"
+        app:joystick_deadzone="0.10"
+        app:joystick_alpha="0.9"
+        app:joystick_haptic="true"
+        app:joystick_ripple="false" />
+
+    <!-- ==================== BOTÕES A/B (GAME BOY STYLE) ==================== -->
+
+    <!--
+      Game Boy possui 2 botões:
+      - A (Direito) - Ação primária (Roxo)
+      - B (Esquerdo) - Ação secundária (Roxo mais claro)
+
+      Cores originais do Game Boy:
+      - Ambos botões são roxos/cinza
+      - A é ligeiramente mais escuro que B
+    -->
+
+    <!-- Botão A (Direito) - Roxo Game Boy -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_a"
+        style="@style/GameBoyButtonStyle"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintWidth_percent="0.13"
+        app:layout_constraintDimensionRatio="1:1"
+        app:layout_constraintBottom_toTopOf="@+id/guideline_bottom_controls"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginEnd="28dp"
+        android:layout_marginBottom="20dp"
+        android:text="A"
+        android:textSize="22sp"
+        android:textStyle="bold"
+        android:contentDescription="@string/button_a_desc"
+        app:backgroundTint="@color/gameboy_a"
+        app:rippleColor="@color/white_20"
+        app:strokeColor="@color/white_25"
+        app:strokeWidth="2dp"
+        app:cornerRadius="999dp"
+        app:elevation="8dp"
+        android:stateListAnimator="@animator/button_press_anim" />
+
+    <!-- Botão B (Esquerdo) - Roxo claro Game Boy -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_b"
+        style="@style/GameBoyButtonStyle"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintWidth_percent="0.13"
+        app:layout_constraintDimensionRatio="1:1"
+        app:layout_constraintBottom_toTopOf="@+id/guideline_bottom_controls"
+        app:layout_constraintEnd_toStartOf="@+id/btn_a"
+        android:layout_marginEnd="16dp"
+        android:layout_marginBottom="20dp"
+        android:text="B"
+        android:textSize="22sp"
+        android:textStyle="bold"
+        android:contentDescription="@string/button_b_desc"
+        app:backgroundTint="@color/gameboy_b"
+        app:rippleColor="@color/white_20"
+        app:strokeColor="@color/white_25"
+        app:strokeWidth="2dp"
+        app:cornerRadius="999dp"
+        app:elevation="8dp"
+        android:stateListAnimator="@animator/button_press_anim" />
+
+    <!-- ==================== BOTÕES DE SISTEMA (SELECT/START) ==================== -->
+
+    <!-- Botão SELECT (Esquerdo) -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_select"
+        style="@style/GameBoySystemStyle"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintWidth_percent="0.09"
+        app:layout_constraintHeight_percent="0.045"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="@+id/guideline_center"
+        android:layout_marginStart="-55dp"
+        android:layout_marginBottom="20dp"
+        android:text="SELECT"
+        android:textSize="9sp"
+        android:textStyle="bold"
+        android:letterSpacing="0.08"
+        android:contentDescription="@string/button_select_desc"
+        app:backgroundTint="@color/gameboy_dark"
+        app:rippleColor="@color/white_20"
+        app:strokeColor="@color/white_15"
+        app:strokeWidth="1dp"
+        app:cornerRadius="20dp"
+        app:elevation="4dp" />
+
+    <!-- Botão START (Direito) -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_start"
+        style="@style/GameBoySystemStyle"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintWidth_percent="0.09"
+        app:layout_constraintHeight_percent="0.045"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="@+id/guideline_center"
+        android:layout_marginEnd="-55dp"
+        android:layout_marginBottom="20dp"
+        android:text="START"
+        android:textSize="9sp"
+        android:textStyle="bold"
+        android:letterSpacing="0.08"
+        android:contentDescription="@string/button_start_desc"
+        app:backgroundTint="@color/gameboy_dark"
+        app:rippleColor="@color/white_20"
+        app:strokeColor="@color/white_15"
+        app:strokeWidth="1dp"
+        app:cornerRadius="20dp"
+        app:elevation="4dp" />
+
+    <!-- ==================== INDICADORES ==================== -->
+
+    <!-- Indicador de Input Ativo -->
+    <View
+        android:id="@+id/input_indicator"
+        android:layout_width="8dp"
+        android:layout_height="8dp"
+        android:layout_marginTop="12dp"
+        android:layout_marginEnd="12dp"
+        android:background="@drawable/input_indicator"
+        android:visibility="gone"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Indicador de Performance -->
+    <LinearLayout
+        android:id="@+id/performance_indicator"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:layout_marginTop="12dp"
+        android:background="@drawable/performance_badge_bg"
+        android:orientation="horizontal"
+        android:paddingHorizontal="8dp"
+        android:paddingVertical="4dp"
+        android:visibility="gone"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <View
+            android:layout_width="6dp"
+            android:layout_height="6dp"
+            android:layout_gravity="center_vertical"
+            android:layout_marginEnd="6dp"
+            android:background="@drawable/fps_indicator" />
+
+        <TextView
+            android:id="@+id/fps_text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="60 FPS"
+            android:textColor="@color/white"
+            android:textSize="10sp"
+            android:textStyle="bold" />
+
+    </LinearLayout>
+
+    <!-- ==================== LABEL GAME BOY ==================== -->
+
+    <TextView
+        android:id="@+id/gameboy_label"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="12dp"
+        android:text="GAME BOY"
+        android:textSize="9sp"
+        android:textColor="@color/white_30"
+        android:textStyle="bold"
+        android:alpha="0.5"
+        android:letterSpacing="0.15"
+        app:layout_constraintBottom_toTopOf="@+id/btn_select"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Indicador de Cor (Game Boy Color) -->
+    <View
+        android:id="@+id/gbc_indicator"
+        android:layout_width="8dp"
+        android:layout_height="8dp"
+        android:layout_marginEnd="8dp"
+        android:background="@drawable/gbc_indicator"
+        android:visibility="gone"
+        app:layout_constraintEnd_toStartOf="@+id/gameboy_label"
+        app:layout_constraintTop_toTopOf="@+id/gameboy_label"
+        app:layout_constraintBottom_toBottomOf="@+id/gameboy_label" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

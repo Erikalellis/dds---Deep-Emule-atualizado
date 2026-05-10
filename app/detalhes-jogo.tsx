@@ -2,7 +2,7 @@ import { useNavigation, useRoute } from '@react-navigation/native';
 import { ScreenContainer } from "@/components/screen-container";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useMemo, useState } from 'react';
-import { inferirNucleoPorExtensao } from '@/lib/libretro-emulador';
+import { gerenciadorEmulador, inferirNucleoPorExtensao } from '@/lib/libretro-emulador';
 import { useRoms } from '@/hooks/useRoms';
 import { triggerHaptic } from '@/utils/haptics';
 import type { ScannedGame } from '@/services/romScanner';
@@ -122,20 +122,16 @@ export default function DetalhesJogo() {
       const listaAtualizada = [novoJogo, ...lista.filter((j: any) => j.id !== idJogo)];
       await AsyncStorage.setItem("jogosRecentes", JSON.stringify(listaAtualizada));
 
-      const romPath = jogo.originalGame
+      const finalPath = jogo.originalGame
         ? (await ensureRomReady(jogo.originalGame)).localPath ?? jogo.originalGame.caminhoArquivo
         : jogo.romPath;
 
       triggerHaptic('click');
-      navigation.navigate("Emulador", {
-        idJogo,
-        titulo: jogo.titulo,
-        romPath,
-        coreId: jogo.nucleo,
-      });
+      await gerenciadorEmulador.iniciarJogo(finalPath, jogo.nucleo, jogo.sistema);
     } catch (erro) {
       triggerHaptic('error');
       console.error("Erro ao iniciar jogo:", erro);
+      Alert.alert("Erro", "Não foi possível abrir o jogo.");
     } finally {
       setIniciando(false);
     }

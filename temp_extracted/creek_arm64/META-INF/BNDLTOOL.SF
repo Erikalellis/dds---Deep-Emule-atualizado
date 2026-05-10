@@ -1,0 +1,38 @@
+Signature-Version: 1.0
+Created-By: 1.0 (Android)
+SHA1-Digest-Manifest: mOpG+Xyq/1GPO2u0+0JdEJSXl0s=
+X-Android-APK-Signed: 2, 3
+
+Name: AndroidManifest.xml
+SHA1-Digest: xqL8ioHyahmIrGzOmW4IQEyvCX0=
+
+Name: lib/arm64-v8a/libdesmume_libretro_android.so
+SHA1-Digest: Xdbpbl40KDJtANLPRYhqQvgSEWI=
+
+Name: lib/arm64-v8a/libemulator.so
+SHA1-Digest: KkWLwIb0rmeOMlAF28uyGq3aY0Y=
+
+Name: lib/arm64-v8a/libfceumm_libretro_android.so
+SHA1-Digest: c3kWUr1nab2bsBmFdamwFzY53L0=
+
+Name: lib/arm64-v8a/libgenesis_plus_gx_libretro_android.so
+SHA1-Digest: +LbLb3utEooHz98lSIIj9kpG8Ic=
+
+Name: lib/arm64-v8a/libmgba_libretro_android.so
+SHA1-Digest: JGTuOSH2/5ulmUMxOBIhSBi7ZMk=
+
+Name: lib/arm64-v8a/libmupen64plus_next_gles3_libretro_android.so
+SHA1-Digest: xtquWpqaNgIdnrq/EbNTzcXMSIE=
+
+Name: lib/arm64-v8a/libpcsx_rearmed_libretro_android.so
+SHA1-Digest: YHXo1ztj5HVXNJAYjeoiD7SjBe0=
+
+Name: lib/arm64-v8a/libppsspp_libretro_android.so
+SHA1-Digest: k+SidWRL7tCiwCrb8ATAYYCXd8c=
+
+Name: lib/arm64-v8a/libsnes9x_libretro_android.so
+SHA1-Digest: e8DL7YGRCy5HreFgewVqrE35Aqs=
+
+Name: stamp-cert-sha256
+SHA1-Digest: Bs40BvDZ1xrbgQrPTD2x5w/NfHQ=
+

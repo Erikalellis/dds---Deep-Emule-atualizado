@@ -1,77 +1,320 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!--
+  Deep Emule 2026 - Super Nintendo (SNES) Controls Layout
+  Version: 3.0.0-PREMIUM
+  Layout: Responsive Losango com suporte multi-touch
+  Features:
+    - Joystick analógico com feedback visual
+    - Botões em losango perfeito com proporção áurea
+    - Suporte a gestos multi-touch
+    - Animações e ripple effects
+    - Temas dinâmicos por console
+-->
+
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:background="@android:color/transparent"
+    tools:context=".EmulationActivity">
+
+    <!-- ==================== BACKGROUND OVERLAY ==================== -->
+
+    <View
+        android:id="@+id/controls_background"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/controls_overlay_gradient"
+        android:alpha="0.3" />
+
+    <!-- ==================== JOYSTICK ESQUERDO (ANALÓGICO) ==================== -->
 
     <com.deepdarkness.deepemule.controls.AnalogJoystickView
         android:id="@+id/joystick_left"
-        android:layout_width="180dp"
-        android:layout_height="180dp"
-        android:layout_alignParentBottom="true"
-        android:layout_alignParentLeft="true"
-        android:layout_margin="20dp" />
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintWidth_percent="0.22"
+        app:layout_constraintDimensionRatio="H,1:1"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        android:layout_marginStart="20dp"
+        android:layout_marginBottom="32dp"
+        android:contentDescription="@string/joystick_left_desc"
+        app:joystick_mode="dynamic"
+        app:joystick_visual_style="neon_cyan"
+        app:joystick_response_curve="exponential"
+        app:joystick_deadzone="0.15"
+        app:joystick_alpha="0.85"
+        app:joystick_haptic="true"
+        app:joystick_ripple="true" />
 
-    <GridLayout
-        android:id="@+id/button_grid"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_alignParentBottom="true"
-        android:layout_alignParentRight="true"
-        android:layout_margin="20dp"
-        android:columnCount="2"
-        android:rowCount="2">
+    <!-- ==================== BOTÕES PRINCIPAIS (LOSANGO PERFEITO) ==================== -->
 
-        <Button
-            android:id="@+id/btn_y"
-            android:layout_width="70dp"
-            android:layout_height="70dp"
-            android:text="Y"
-            android:backgroundTint="#2ECC71" />
+    <!-- Botão Y (Superior) -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_y"
+        style="@style/ControlButtonStyle"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintWidth_percent="0.09"
+        app:layout_constraintDimensionRatio="1:1"
+        app:layout_constraintEnd_toStartOf="@+id/btn_x"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toTopOf="@+id/btn_a"
+        android:layout_marginEnd="12dp"
+        android:layout_marginTop="0dp"
+        android:text="Y"
+        android:contentDescription="@string/button_y_desc"
+        app:icon="@drawable/ic_button_y"
+        app:iconGravity="textStart"
+        app:iconPadding="0dp"
+        app:backgroundTint="@color/snes_y"
+        app:rippleColor="@color/white_20"
+        app:strokeColor="@color/white_30"
+        app:strokeWidth="1dp"
+        app:cornerRadius="999dp"
+        app:elevation="8dp"
+        android:stateListAnimator="@animator/button_elevation" />
 
-        <Button
-            android:id="@+id/btn_x"
-            android:layout_width="70dp"
-            android:layout_height="70dp"
-            android:text="X"
-            android:backgroundTint="#3498DB" />
+    <!-- Botão X (Esquerdo) -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_x"
+        style="@style/ControlButtonStyle"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintWidth_percent="0.09"
+        app:layout_constraintDimensionRatio="1:1"
+        app:layout_constraintEnd_toStartOf="@+id/btn_a"
+        app:layout_constraintTop_toTopOf="@+id/btn_a"
+        app:layout_constraintBottom_toBottomOf="@+id/btn_a"
+        android:layout_marginEnd="12dp"
+        android:text="X"
+        android:contentDescription="@string/button_x_desc"
+        app:icon="@drawable/ic_button_x"
+        app:backgroundTint="@color/snes_x"
+        app:rippleColor="@color/white_20"
+        app:strokeColor="@color/white_30"
+        app:strokeWidth="1dp"
+        app:cornerRadius="999dp"
+        app:elevation="8dp" />
 
-        <Button
-            android:id="@+id/btn_b"
-            android:layout_width="70dp"
-            android:layout_height="70dp"
-            android:text="B"
-            android:backgroundTint="#F1C40F" />
+    <!-- Botão A (Direito/Inferior) -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_a"
+        style="@style/ControlButtonStyle"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintWidth_percent="0.09"
+        app:layout_constraintDimensionRatio="1:1"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        android:layout_marginEnd="24dp"
+        android:layout_marginBottom="32dp"
+        android:text="A"
+        android:contentDescription="@string/button_a_desc"
+        app:icon="@drawable/ic_button_a"
+        app:backgroundTint="@color/snes_a"
+        app:rippleColor="@color/white_20"
+        app:strokeColor="@color/white_30"
+        app:strokeWidth="1dp"
+        app:cornerRadius="999dp"
+        app:elevation="8dp" />
 
-        <Button
-            android:id="@+id/btn_a"
-            android:layout_width="70dp"
-            android:layout_height="70dp"
-            android:text="A"
-            android:backgroundTint="#E74C3C" />
+    <!-- Botão B (Inferior Esquerdo) -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_b"
+        style="@style/ControlButtonStyle"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintWidth_percent="0.09"
+        app:layout_constraintDimensionRatio="1:1"
+        app:layout_constraintEnd_toStartOf="@+id/btn_a"
+        app:layout_constraintTop_toTopOf="@+id/btn_a"
+        app:layout_constraintBottom_toBottomOf="@+id/btn_a"
+        android:layout_marginEnd="-12dp"
+        android:text="B"
+        android:contentDescription="@string/button_b_desc"
+        app:icon="@drawable/ic_button_b"
+        app:backgroundTint="@color/snes_b"
+        app:rippleColor="@color/white_20"
+        app:strokeColor="@color/white_30"
+        app:strokeWidth="1dp"
+        app:cornerRadius="999dp"
+        app:elevation="8dp" />
 
-    </GridLayout>
+    <!-- ==================== BOTÕES DE OMBRO (L/R) ==================== -->
 
+    <!-- Botão L (Shoulder Esquerdo) -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_l"
+        style="@style/ShoulderButtonStyle"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintWidth_percent="0.12"
+        app:layout_constraintHeight_percent="0.06"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        android:layout_marginStart="32dp"
+        android:layout_marginTop="16dp"
+        android:text="L"
+        android:textSize="14sp"
+        android:textStyle="bold"
+        android:textColor="@color/white"
+        android:contentDescription="@string/button_l_desc"
+        app:backgroundTint="@color/snes_l"
+        app:rippleColor="@color/white_20"
+        app:strokeColor="@color/white_30"
+        app:strokeWidth="1dp"
+        app:cornerRadius="32dp"
+        app:elevation="6dp" />
+
+    <!-- Botão R (Shoulder Direito) -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_r"
+        style="@style/ShoulderButtonStyle"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintWidth_percent="0.12"
+        app:layout_constraintHeight_percent="0.06"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginEnd="32dp"
+        android:layout_marginTop="16dp"
+        android:text="R"
+        android:textSize="14sp"
+        android:textStyle="bold"
+        android:textColor="@color/white"
+        android:contentDescription="@string/button_r_desc"
+        app:backgroundTint="@color/snes_r"
+        app:rippleColor="@color/white_20"
+        app:strokeColor="@color/white_30"
+        app:strokeWidth="1dp"
+        app:cornerRadius="32dp"
+        app:elevation="6dp" />
+
+    <!-- ==================== BOTÕES DE SISTEMA ==================== -->
+
+    <!-- Botão SELECT -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_select"
+        style="@style/SystemButtonStyle"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintWidth_percent="0.08"
+        app:layout_constraintHeight_percent="0.045"
+        app:layout_constraintBottom_toTopOf="@+id/joystick_left"
+        app:layout_constraintStart_toStartOf="parent"
+        android:layout_marginStart="24dp"
+        android:layout_marginBottom="16dp"
+        android:text="SEL"
+        android:textSize="9sp"
+        android:textStyle="bold"
+        android:textColor="@color/white"
+        android:letterSpacing="0.1"
+        android:contentDescription="@string/button_select_desc"
+        app:backgroundTint="@color/control_dark"
+        app:rippleColor="@color/white_20"
+        app:strokeColor="@color/white_15"
+        app:strokeWidth="1dp"
+        app:cornerRadius="24dp"
+        app:elevation="4dp" />
+
+    <!-- Botão START -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_start"
+        style="@style/SystemButtonStyle"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintWidth_percent="0.08"
+        app:layout_constraintHeight_percent="0.045"
+        app:layout_constraintBottom_toTopOf="@+id/btn_a"
+        app:layout_constraintStart_toStartOf="@+id/btn_select"
+        android:layout_marginStart="0dp"
+        android:layout_marginBottom="16dp"
+        android:text="STA"
+        android:textSize="9sp"
+        android:textStyle="bold"
+        android:textColor="@color/white"
+        android:letterSpacing="0.1"
+        android:contentDescription="@string/button_start_desc"
+        app:backgroundTint="@color/control_dark"
+        app:rippleColor="@color/white_20"
+        app:strokeColor="@color/white_15"
+        app:strokeWidth="1dp"
+        app:cornerRadius="24dp"
+        app:elevation="4dp" />
+
+    <!-- ==================== INDICADORES VISUAIS ==================== -->
+
+    <!-- Indicador de Input Ativo (feedback visual) -->
+    <View
+        android:id="@+id/input_indicator"
+        android:layout_width="8dp"
+        android:layout_height="8dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="8dp"
+        android:background="@drawable/input_indicator"
+        android:visibility="gone"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Indicador de Performance (FPS/Bateria) -->
     <LinearLayout
+        android:id="@+id/performance_indicator"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_centerHorizontal="true"
-        android:layout_alignParentBottom="true"
-        android:layout_marginBottom="20dp"
-        android:orientation="horizontal">
+        android:layout_marginStart="12dp"
+        android:layout_marginTop="12dp"
+        android:background="@drawable/performance_badge_bg"
+        android:orientation="horizontal"
+        android:paddingHorizontal="8dp"
+        android:paddingVertical="4dp"
+        android:visibility="gone"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
 
-        <Button
-            android:id="@+id/btn_select"
+        <View
+            android:layout_width="6dp"
+            android:layout_height="6dp"
+            android:layout_gravity="center_vertical"
+            android:layout_marginEnd="6dp"
+            android:background="@drawable/fps_indicator"
+            android:backgroundTint="@color/green" />
+
+        <TextView
+            android:id="@+id/fps_text"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="SELECT" />
-
-        <Button
-            android:id="@+id/btn_start"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="START"
-            android:layout_marginLeft="20dp" />
+            android:text="60 FPS"
+            android:textColor="@color/white"
+            android:textSize="10sp"
+            android:textStyle="bold" />
 
     </LinearLayout>
 
-</RelativeLayout>
+    <!-- ==================== GUIDELINES PARA RESPONSIVIDADE ==================== -->
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guideline_horizontal"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_percent="0.65" />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guideline_vertical_left"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.3" />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guideline_vertical_right"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.7" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

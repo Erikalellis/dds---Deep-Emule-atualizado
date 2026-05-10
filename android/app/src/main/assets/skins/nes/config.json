@@ -1,0 +1,16 @@
+{
+  "name": "NES Classic",
+  "type": "RETRO",
+  "primaryColor": "#FF0000",
+  "secondaryColor": "#8B0000",
+  "backgroundColor": "#D3D3D3",
+  "textColor": "#000000",
+  "accentColor": "#000000",
+  "buttonRadius": 10.0,
+  "buttonSpacing": 16.0,
+  "useImages": true,
+  "enableAnimations": true,
+  "animationDuration": 120,
+  "hapticFeedback": true,
+  "soundEffects": true
+}

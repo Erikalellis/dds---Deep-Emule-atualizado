@@ -1,0 +1,16 @@
+{
+  "name": "Genesis Grid",
+  "type": "DARK",
+  "primaryColor": "#FF0000",
+  "secondaryColor": "#8B0000",
+  "backgroundColor": "#000000",
+  "textColor": "#FFFFFF",
+  "accentColor": "#00FF00",
+  "buttonRadius": 20.0,
+  "buttonSpacing": 14.0,
+  "useImages": true,
+  "enableAnimations": true,
+  "animationDuration": 130,
+  "hapticFeedback": true,
+  "soundEffects": true
+}

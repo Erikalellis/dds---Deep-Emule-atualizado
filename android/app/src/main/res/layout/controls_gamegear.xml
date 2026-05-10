@@ -1,0 +1,245 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Deep Emule 2026 - Sega Game Gear Controls Layout
+  Version: 3.0.0-PREMIUM
+  Features:
+    - Layout portátil Game Gear (D-Pad + 2 botões)
+    - Cores características: Botão 1 (Verde) e Botão 2 (Vermelho)
+    - Layout otimizado para telas pequenas (portrait)
+    - Botões maiores para facilidade de toque
+    - Indicadores de performance integrados
+-->
+
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/transparent"
+    tools:context=".EmulationActivity">
+
+    <!-- ==================== BACKGROUND OVERLAY ==================== -->
+
+    <View
+        android:id="@+id/controls_background"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/controls_overlay_gradient"
+        android:alpha="0.25" />
+
+    <!-- ==================== GUIDELINES PARA RESPONSIVIDADE ==================== -->
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guideline_center"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.5" />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guideline_bottom_controls"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_percent="0.78" />
+
+    <!-- ==================== D-PAD (JOYSTICK) ==================== -->
+
+    <!-- D-Pad principal do Game Gear -->
+    <com.deepdarkness.deepemule.controls.AnalogJoystickView
+        android:id="@+id/joystick_left"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintWidth_percent="0.24"
+        app:layout_constraintDimensionRatio="1:1"
+        app:layout_constraintBottom_toTopOf="@+id/guideline_bottom_controls"
+        app:layout_constraintStart_toStartOf="parent"
+        android:layout_marginStart="20dp"
+        android:layout_marginBottom="16dp"
+        android:contentDescription="@string/joystick_left_desc"
+        app:joystick_mode="static"
+        app:joystick_visual_style="classic"
+        app:joystick_response_curve="linear"
+        app:joystick_deadzone="0.10"
+        app:joystick_alpha="0.9"
+        app:joystick_haptic="true"
+        app:joystick_ripple="false" />
+
+    <!-- ==================== BOTÕES GAME GEAR (1 e 2) ==================== -->
+
+    <!--
+      Game Gear possui 2 botões:
+      - Botão 1 (Verde) - Ação primária
+      - Botão 2 (Vermelho) - Ação secundária
+
+      Cores originais do Game Gear:
+      - Botão 1: Verde claro
+      - Botão 2: Vermelho
+    -->
+
+    <!-- Botão 2 (Vermelho) - Botão direito -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_2"
+        style="@style/GameGearButtonStyle"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintWidth_percent="0.14"
+        app:layout_constraintDimensionRatio="1:1"
+        app:layout_constraintBottom_toTopOf="@+id/guideline_bottom_controls"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginEnd="28dp"
+        android:layout_marginBottom="16dp"
+        android:text="2"
+        android:textSize="22sp"
+        android:textStyle="bold"
+        android:contentDescription="@string/button_2_desc"
+        app:backgroundTint="@color/gamegear_red"
+        app:rippleColor="@color/white_20"
+        app:strokeColor="@color/white_30"
+        app:strokeWidth="2dp"
+        app:cornerRadius="999dp"
+        app:elevation="8dp"
+        android:stateListAnimator="@animator/button_press_anim" />
+
+    <!-- Botão 1 (Verde) - Botão esquerdo -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_1"
+        style="@style/GameGearButtonStyle"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintWidth_percent="0.14"
+        app:layout_constraintDimensionRatio="1:1"
+        app:layout_constraintBottom_toTopOf="@+id/guideline_bottom_controls"
+        app:layout_constraintEnd_toStartOf="@+id/btn_2"
+        android:layout_marginEnd="16dp"
+        android:layout_marginBottom="16dp"
+        android:text="1"
+        android:textSize="22sp"
+        android:textStyle="bold"
+        android:contentDescription="@string/button_1_desc"
+        app:backgroundTint="@color/gamegear_green"
+        app:rippleColor="@color/white_20"
+        app:strokeColor="@color/white_30"
+        app:strokeWidth="2dp"
+        app:cornerRadius="999dp"
+        app:elevation="8dp"
+        android:stateListAnimator="@animator/button_press_anim" />
+
+    <!-- ==================== BOTÕES DE SISTEMA ==================== -->
+
+    <!-- Botão START (Game Gear também possui START) -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_start"
+        style="@style/GameGearSystemStyle"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintWidth_percent="0.10"
+        app:layout_constraintHeight_percent="0.05"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginBottom="20dp"
+        android:text="START"
+        android:textSize="10sp"
+        android:textStyle="bold"
+        android:letterSpacing="0.1"
+        android:alpha="0.8"
+        android:contentDescription="@string/button_start_desc"
+        app:backgroundTint="@color/gamegear_dark"
+        app:rippleColor="@color/white_20"
+        app:strokeColor="@color/white_15"
+        app:strokeWidth="1.5dp"
+        app:cornerRadius="24dp"
+        app:elevation="4dp" />
+
+    <!-- Botão PAUSE (compatibilidade com Master System) -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_pause"
+        style="@style/GameGearSystemStyle"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintWidth_percent="0.10"
+        app:layout_constraintHeight_percent="0.05"
+        app:layout_constraintBottom_toTopOf="@+id/btn_start"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginBottom="12dp"
+        android:text="PAUSE"
+        android:textSize="9sp"
+        android:textStyle="bold"
+        android:letterSpacing="0.08"
+        android:alpha="0.6"
+        android:contentDescription="@string/button_pause_desc"
+        app:backgroundTint="@color/control_dark"
+        app:rippleColor="@color/white_20"
+        app:strokeColor="@color/white_15"
+        app:strokeWidth="1dp"
+        app:cornerRadius="20dp"
+        app:elevation="3dp" />
+
+    <!-- ==================== INDICADORES ==================== -->
+
+    <!-- Indicador de Input Ativo -->
+    <View
+        android:id="@+id/input_indicator"
+        android:layout_width="8dp"
+        android:layout_height="8dp"
+        android:layout_marginTop="12dp"
+        android:layout_marginEnd="12dp"
+        android:background="@drawable/input_indicator"
+        android:visibility="gone"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Indicador de Performance -->
+    <LinearLayout
+        android:id="@+id/performance_indicator"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:layout_marginTop="12dp"
+        android:background="@drawable/performance_badge_bg"
+        android:orientation="horizontal"
+        android:paddingHorizontal="8dp"
+        android:paddingVertical="4dp"
+        android:visibility="gone"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <View
+            android:layout_width="6dp"
+            android:layout_height="6dp"
+            android:layout_gravity="center_vertical"
+            android:layout_marginEnd="6dp"
+            android:background="@drawable/fps_indicator" />
+
+        <TextView
+            android:id="@+id/fps_text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="60 FPS"
+            android:textColor="@color/white"
+            android:textSize="10sp"
+            android:textStyle="bold" />
+
+    </LinearLayout>
+
+    <!-- ==================== LABEL GAME GEAR ==================== -->
+
+    <TextView
+        android:id="@+id/gamegear_label"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="12dp"
+        android:text="GAME GEAR"
+        android:textSize="9sp"
+        android:textColor="@color/white_30"
+        android:textStyle="bold"
+        android:alpha="0.5"
+        android:letterSpacing="0.15"
+        app:layout_constraintBottom_toTopOf="@+id/btn_pause"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

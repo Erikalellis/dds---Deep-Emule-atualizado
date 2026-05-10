@@ -1,0 +1,365 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Deep Emule 2026 - Nintendo 64 (N64) Controls Layout
+  Version: 3.0.0-PREMIUM
+  Features:
+    - Layout clássico N64: Analog + D-Pad + C-Buttons + A/B/Z
+    - Joystick analógico + D-Pad digital em posições originais
+    - C-Buttons em cruz amarela (icônico do N64)
+    - Botão Z no ombro esquerdo
+    - Layout otimizado para jogabilidade 3D
+-->
+
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/transparent"
+    tools:context=".EmulationActivity">
+
+    <!-- ==================== BACKGROUND OVERLAY ==================== -->
+
+    <View
+        android:id="@+id/controls_background"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/controls_overlay_gradient"
+        android:alpha="0.25" />
+
+    <!-- ==================== GUIDELINES PARA RESPONSIVIDADE ==================== -->
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guideline_center"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.5" />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guideline_bottom_controls"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_percent="0.70" />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guideline_c_buttons"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_percent="0.60" />
+
+    <!-- ==================== JOYSTICK ANALÓGICO (ESQUERDO) ==================== -->
+
+    <!-- Joystick principal do N64 - Posição central esquerda -->
+    <com.deepdarkness.deepemule.controls.AnalogJoystickView
+        android:id="@+id/joystick_left"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintWidth_percent="0.20"
+        app:layout_constraintDimensionRatio="1:1"
+        app:layout_constraintBottom_toTopOf="@+id/guideline_bottom_controls"
+        app:layout_constraintStart_toStartOf="parent"
+        android:layout_marginStart="20dp"
+        android:layout_marginBottom="16dp"
+        android:contentDescription="@string/joystick_left_desc"
+        app:joystick_mode="static"
+        app:joystick_visual_style="neon_cyan"
+        app:joystick_response_curve="exponential"
+        app:joystick_deadzone="0.12"
+        app:joystick_alpha="0.9"
+        app:joystick_haptic="true"
+        app:joystick_ripple="false" />
+
+    <!-- ==================== D-PAD DIGITAL (ABAIXO DO ANALÓGICO) ==================== -->
+
+    <!-- D-Pad para jogos que suportam modo digital (ex: Mario Kart, Smash Bros) -->
+    <com.deepdarkness.deepemule.controls.DigitalJoystickView
+        android:id="@+id/dpad"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintWidth_percent="0.14"
+        app:layout_constraintDimensionRatio="1:1"
+        app:layout_constraintTop_toBottomOf="@+id/joystick_left"
+        app:layout_constraintStart_toStartOf="@+id/joystick_left"
+        android:layout_marginTop="8dp"
+        android:contentDescription="@string/dpad_desc"
+        app:dpad_style="classic"
+        app:dpad_haptic="true"
+        app:dpad_alpha="0.85" />
+
+    <!-- ==================== C-BUTTONS (CRUZ AMARELA N64) ==================== -->
+
+    <!--
+      Layout dos C-Buttons do N64 (icônica cruz amarela):
+           C-Up (↑)
+      C-Left (←)   C-Right (→)
+           C-Down (↓)
+    -->
+
+    <!-- C-Up -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_c_up"
+        style="@style/N64CButtonStyle"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintWidth_percent="0.10"
+        app:layout_constraintDimensionRatio="1:1"
+        app:layout_constraintBottom_toTopOf="@+id/btn_c_down"
+        app:layout_constraintStart_toStartOf="@+id/btn_c_down"
+        app:layout_constraintEnd_toEndOf="@+id/btn_c_down"
+        android:layout_marginBottom="48dp"
+        android:text="▲"
+        android:textSize="16sp"
+        android:contentDescription="@string/button_c_up_desc"
+        app:backgroundTint="@color/n64_c_button"
+        app:rippleColor="@color/white_20"
+        app:strokeColor="@color/white_25"
+        app:strokeWidth="1.5dp"
+        app:cornerRadius="999dp"
+        app:elevation="6dp" />
+
+    <!-- C-Left -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_c_left"
+        style="@style/N64CButtonStyle"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintWidth_percent="0.10"
+        app:layout_constraintDimensionRatio="1:1"
+        app:layout_constraintEnd_toStartOf="@+id/btn_c_right"
+        app:layout_constraintTop_toTopOf="@+id/btn_c_right"
+        app:layout_constraintBottom_toBottomOf="@+id/btn_c_right"
+        android:layout_marginEnd="48dp"
+        android:text="◀"
+        android:textSize="16sp"
+        android:contentDescription="@string/button_c_left_desc"
+        app:backgroundTint="@color/n64_c_button"
+        app:rippleColor="@color/white_20"
+        app:strokeColor="@color/white_25"
+        app:strokeWidth="1.5dp"
+        app:cornerRadius="999dp"
+        app:elevation="6dp" />
+
+    <!-- C-Right -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_c_right"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintWidth_percent="0.10"
+        app:layout_constraintDimensionRatio="1:1"
+        app:layout_constraintBottom_toTopOf="@+id/guideline_c_buttons"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginEnd="24dp"
+        android:layout_marginBottom="16dp"
+        android:text="▶"
+        android:textSize="16sp"
+        android:contentDescription="@string/button_c_right_desc"
+        app:backgroundTint="@color/n64_c_button"
+        app:rippleColor="@color/white_20"
+        app:strokeColor="@color/white_25"
+        app:strokeWidth="1.5dp"
+        app:cornerRadius="999dp"
+        app:elevation="6dp" />
+
+    <!-- C-Down -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_c_down"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintWidth_percent="0.10"
+        app:layout_constraintDimensionRatio="1:1"
+        app:layout_constraintBottom_toTopOf="@+id/guideline_c_buttons"
+        app:layout_constraintEnd_toStartOf="@+id/btn_c_right"
+        android:layout_marginEnd="12dp"
+        android:layout_marginBottom="16dp"
+        android:text="▼"
+        android:textSize="16sp"
+        android:contentDescription="@string/button_c_down_desc"
+        app:backgroundTint="@color/n64_c_button"
+        app:rippleColor="@color/white_20"
+        app:strokeColor="@color/white_25"
+        app:strokeWidth="1.5dp"
+        app:cornerRadius="999dp"
+        app:elevation="6dp" />
+
+    <!-- ==================== BOTÕES A/B ==================== -->
+
+    <!-- Botão A - Azul (principal, maior) -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_a"
+        style="@style/N64ButtonStyle"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintWidth_percent="0.14"
+        app:layout_constraintDimensionRatio="1:1"
+        app:layout_constraintBottom_toTopOf="@+id/btn_c_up"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginEnd="72dp"
+        android:layout_marginBottom="16dp"
+        android:text="A"
+        android:textSize="24sp"
+        android:contentDescription="@string/button_a_desc"
+        app:backgroundTint="@color/n64_a"
+        app:rippleColor="@color/white_20"
+        app:strokeColor="@color/white_30"
+        app:strokeWidth="2dp"
+        app:cornerRadius="999dp"
+        app:elevation="8dp" />
+
+    <!-- Botão B - Verde (secundário, menor) -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_b"
+        style="@style/N64ButtonStyle"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintWidth_percent="0.12"
+        app:layout_constraintDimensionRatio="1:1"
+        app:layout_constraintBottom_toBottomOf="@+id/btn_a"
+        app:layout_constraintEnd_toStartOf="@+id/btn_a"
+        android:layout_marginEnd="12dp"
+        android:text="B"
+        android:textSize="20sp"
+        android:contentDescription="@string/button_b_desc"
+        app:backgroundTint="@color/n64_b"
+        app:rippleColor="@color/white_20"
+        app:strokeColor="@color/white_30"
+        app:strokeWidth="2dp"
+        app:cornerRadius="999dp"
+        app:elevation="8dp" />
+
+    <!-- ==================== BOTÃO Z (OMBRO ESQUERDO) ==================== -->
+
+    <!-- Botão Z - Característico do N64, atrás do controle -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_z"
+        style="@style/N64ZButtonStyle"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintWidth_percent="0.10"
+        app:layout_constraintHeight_percent="0.055"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        android:layout_marginStart="24dp"
+        android:layout_marginTop="16dp"
+        android:text="Z"
+        android:textSize="14sp"
+        android:textStyle="bold"
+        android:contentDescription="@string/button_z_desc"
+        app:backgroundTint="@color/n64_z"
+        app:rippleColor="@color/white_20"
+        app:strokeColor="@color/white_25"
+        app:strokeWidth="1.5dp"
+        app:cornerRadius="28dp"
+        app:elevation="6dp" />
+
+    <!-- ==================== BOTÕES DE SISTEMA ==================== -->
+
+    <!-- START -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_start"
+        style="@style/N64SystemStyle"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintWidth_percent="0.10"
+        app:layout_constraintHeight_percent="0.045"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginBottom="20dp"
+        android:text="START"
+        android:textSize="9sp"
+        android:letterSpacing="0.1"
+        android:contentDescription="@string/button_start_desc"
+        app:backgroundTint="@color/n64_start"
+        app:rippleColor="@color/white_20"
+        app:strokeColor="@color/white_15"
+        app:strokeWidth="1dp"
+        app:cornerRadius="20dp"
+        app:elevation="4dp" />
+
+    <!-- PAUSE (adicional para emulador) -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_pause"
+        style="@style/N64SystemStyle"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintWidth_percent="0.10"
+        app:layout_constraintHeight_percent="0.045"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginEnd="24dp"
+        android:layout_marginTop="16dp"
+        android:text="PAUSE"
+        android:textSize="8sp"
+        android:alpha="0.7"
+        android:contentDescription="@string/button_pause_desc"
+        app:backgroundTint="@color/control_dark"
+        app:rippleColor="@color/white_20"
+        app:strokeColor="@color/white_15"
+        app:strokeWidth="1dp"
+        app:cornerRadius="16dp"
+        app:elevation="2dp" />
+
+    <!-- ==================== INDICADORES ==================== -->
+
+    <!-- Indicador de Modo (Analógico/Digital) -->
+    <View
+        android:id="@+id/mode_indicator"
+        android:layout_width="8dp"
+        android:layout_height="8dp"
+        android:layout_marginEnd="8dp"
+        android:background="@drawable/mode_indicator"
+        android:visibility="visible"
+        app:layout_constraintEnd_toStartOf="@+id/btn_pause"
+        app:layout_constraintTop_toTopOf="@+id/btn_pause"
+        app:layout_constraintBottom_toBottomOf="@+id/btn_pause" />
+
+    <!-- Indicador de Input Ativo -->
+    <View
+        android:id="@+id/input_indicator"
+        android:layout_width="8dp"
+        android:layout_height="8dp"
+        android:layout_marginTop="12dp"
+        android:layout_marginEnd="12dp"
+        android:background="@drawable/input_indicator"
+        android:visibility="gone"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Indicador de Performance -->
+    <LinearLayout
+        android:id="@+id/performance_indicator"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:layout_marginTop="12dp"
+        android:background="@drawable/performance_badge_bg"
+        android:orientation="horizontal"
+        android:paddingHorizontal="8dp"
+        android:paddingVertical="4dp"
+        android:visibility="gone"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <View
+            android:layout_width="6dp"
+            android:layout_height="6dp"
+            android:layout_gravity="center_vertical"
+            android:layout_marginEnd="6dp"
+            android:background="@drawable/fps_indicator" />
+
+        <TextView
+            android:id="@+id/fps_text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="60 FPS"
+            android:textColor="@color/white"
+            android:textSize="10sp"
+            android:textStyle="bold" />
+
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

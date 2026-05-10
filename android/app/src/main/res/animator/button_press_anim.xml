@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Deep Emule 2026 - Button Press Animation
+  Versão: 3.0.0-PREMIUM
+  Descrição: Animação de clique para botões (escala e transparência)
+-->
+
+<set xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shareInterpolator="false">
+
+    <objectAnimator
+        android:propertyName="scaleX"
+        android:valueTo="0.90"
+        android:duration="80"
+        android:interpolator="@android:interpolator/accelerate_decelerate" />
+
+    <objectAnimator
+        android:propertyName="scaleY"
+        android:valueTo="0.90"
+        android:duration="80"
+        android:interpolator="@android:interpolator/accelerate_decelerate" />
+
+    <objectAnimator
+        android:propertyName="alpha"
+        android:valueTo="0.80"
+        android:duration="80"
+        android:interpolator="@android:interpolator/accelerate_decelerate" />
+
+</set>

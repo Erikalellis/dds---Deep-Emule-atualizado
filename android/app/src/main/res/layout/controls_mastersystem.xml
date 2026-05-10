@@ -1,0 +1,241 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Deep Emule 2026 - Sega Master System Controls Layout
+  Version: 3.0.0-PREMIUM
+  Features:
+    - Layout clássico Master System com D-Pad + 2 botões (1/2)
+    - Botões estilo original (Vermelho e Azul)
+    - Layout simplificado e responsivo
+    - Suporte a jogos compatíveis com Game Gear
+    - Indicadores de performance integrados
+-->
+
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/transparent"
+    tools:context=".EmulationActivity">
+
+    <!-- ==================== BACKGROUND OVERLAY ==================== -->
+
+    <View
+        android:id="@+id/controls_background"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/controls_overlay_gradient"
+        android:alpha="0.25" />
+
+    <!-- ==================== GUIDELINES PARA RESPONSIVIDADE ==================== -->
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guideline_center"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.5" />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guideline_bottom_controls"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_percent="0.72" />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guideline_buttons"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_percent="0.85" />
+
+    <!-- ==================== D-PAD (JOYSTICK) ==================== -->
+
+    <!-- D-Pad principal do Master System -->
+    <com.deepdarkness.deepemule.controls.AnalogJoystickView
+        android:id="@+id/joystick_left"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintWidth_percent="0.22"
+        app:layout_constraintDimensionRatio="1:1"
+        app:layout_constraintBottom_toTopOf="@+id/guideline_bottom_controls"
+        app:layout_constraintStart_toStartOf="parent"
+        android:layout_marginStart="24dp"
+        android:layout_marginBottom="20dp"
+        android:contentDescription="@string/joystick_left_desc"
+        app:joystick_mode="static"
+        app:joystick_visual_style="classic"
+        app:joystick_response_curve="linear"
+        app:joystick_deadzone="0.10"
+        app:joystick_alpha="0.9"
+        app:joystick_haptic="true"
+        app:joystick_ripple="false" />
+
+    <!-- ==================== BOTÕES PRINCIPAIS (1 e 2) ==================== -->
+
+    <!-- Botão 2 (Azul) - Botão primário direito -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_2"
+        style="@style/MasterSystemButtonStyle"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintWidth_percent="0.13"
+        app:layout_constraintDimensionRatio="1:1"
+        app:layout_constraintBottom_toTopOf="@+id/guideline_bottom_controls"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginEnd="32dp"
+        android:layout_marginBottom="20dp"
+        android:text="2"
+        android:textSize="22sp"
+        android:textStyle="bold"
+        android:contentDescription="@string/button_2_desc"
+        app:backgroundTint="@color/mastersystem_blue"
+        app:rippleColor="@color/white_20"
+        app:strokeColor="@color/white_30"
+        app:strokeWidth="2dp"
+        app:cornerRadius="999dp"
+        app:elevation="8dp"
+        android:stateListAnimator="@animator/button_press_anim" />
+
+    <!-- Botão 1 (Vermelho) - Botão secundário esquerdo -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_1"
+        style="@style/MasterSystemButtonStyle"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintWidth_percent="0.13"
+        app:layout_constraintDimensionRatio="1:1"
+        app:layout_constraintBottom_toTopOf="@+id/guideline_bottom_controls"
+        app:layout_constraintEnd_toStartOf="@+id/btn_2"
+        android:layout_marginEnd="16dp"
+        android:layout_marginBottom="20dp"
+        android:text="1"
+        android:textSize="22sp"
+        android:textStyle="bold"
+        android:contentDescription="@string/button_1_desc"
+        app:backgroundTint="@color/mastersystem_red"
+        app:rippleColor="@color/white_20"
+        app:strokeColor="@color/white_30"
+        app:strokeWidth="2dp"
+        app:cornerRadius="999dp"
+        app:elevation="8dp"
+        android:stateListAnimator="@animator/button_press_anim" />
+
+    <!-- ==================== BOTÃO PAUSE (CARACTERÍSTICO DO MASTER SYSTEM) ==================== -->
+
+    <!-- Botão Pause - Característico do Master System (localizado no centro inferior) -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_pause"
+        style="@style/MasterSystemSystemStyle"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintWidth_percent="0.12"
+        app:layout_constraintHeight_percent="0.05"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginBottom="24dp"
+        android:text="PAUSE"
+        android:textSize="10sp"
+        android:textStyle="bold"
+        android:letterSpacing="0.1"
+        android:contentDescription="@string/button_pause_desc"
+        app:backgroundTint="@color/mastersystem_dark"
+        app:rippleColor="@color/white_20"
+        app:strokeColor="@color/white_15"
+        app:strokeWidth="1.5dp"
+        app:cornerRadius="24dp"
+        app:elevation="5dp" />
+
+    <!-- Botão START (compatibilidade - mapeado como START também) -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_start"
+        style="@style/MasterSystemSystemStyle"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintWidth_percent="0.12"
+        app:layout_constraintHeight_percent="0.05"
+        app:layout_constraintBottom_toTopOf="@+id/btn_pause"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginBottom="12dp"
+        android:text="START"
+        android:textSize="9sp"
+        android:textStyle="bold"
+        android:letterSpacing="0.08"
+        android:alpha="0.7"
+        android:contentDescription="@string/button_start_desc"
+        app:backgroundTint="@color/control_dark"
+        app:rippleColor="@color/white_20"
+        app:strokeColor="@color/white_15"
+        app:strokeWidth="1dp"
+        app:cornerRadius="20dp"
+        app:elevation="3dp" />
+
+    <!-- ==================== INDICADORES ==================== -->
+
+    <!-- Indicador de Input Ativo -->
+    <View
+        android:id="@+id/input_indicator"
+        android:layout_width="8dp"
+        android:layout_height="8dp"
+        android:layout_marginTop="12dp"
+        android:layout_marginEnd="12dp"
+        android:background="@drawable/input_indicator"
+        android:visibility="gone"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Indicador de Performance -->
+    <LinearLayout
+        android:id="@+id/performance_indicator"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:layout_marginTop="12dp"
+        android:background="@drawable/performance_badge_bg"
+        android:orientation="horizontal"
+        android:paddingHorizontal="8dp"
+        android:paddingVertical="4dp"
+        android:visibility="gone"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <View
+            android:layout_width="6dp"
+            android:layout_height="6dp"
+            android:layout_gravity="center_vertical"
+            android:layout_marginEnd="6dp"
+            android:background="@drawable/fps_indicator" />
+
+        <TextView
+            android:id="@+id/fps_text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="60 FPS"
+            android:textColor="@color/white"
+            android:textSize="10sp"
+            android:textStyle="bold" />
+
+    </LinearLayout>
+
+    <!-- ==================== LABEL MASTER SYSTEM ==================== -->
+
+    <TextView
+        android:id="@+id/mastersystem_label"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="8dp"
+        android:text="MASTER SYSTEM"
+        android:textSize="9sp"
+        android:textColor="@color/white_30"
+        android:textStyle="bold"
+        android:alpha="0.5"
+        android:letterSpacing="0.15"
+        app:layout_constraintBottom_toTopOf="@+id/btn_start"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,17 @@
+Manifest-Version: 1.0
+
+Name: AndroidManifest.xml
+SHA1-Digest: +lA6kAYRhGjR6muPftoKlR6B0n4=
+
+Name: lib/arm64-v8a/libandroidx.graphics.path.so
+SHA1-Digest: 18F/y0SzCm7+idQ2qhAqvlLgCKY=
+
+Name: lib/arm64-v8a/libgenesis_plus_gx_libretro_android.so
+SHA1-Digest: XxcAmNxdB5bhlXFiT7cZoolfNiA=
+
+Name: lib/arm64-v8a/liblibretrodroid.so
+SHA1-Digest: 3u2LG3rr7MldPBHfHwcDiKwE28U=
+
+Name: stamp-cert-sha256
+SHA1-Digest: 5vTkm69vqAbusD/fho7oWwc7j+I=
+

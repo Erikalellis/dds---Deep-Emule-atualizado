@@ -24,7 +24,7 @@ import { resolverNomeArquivoDestinoRom, resolverUrlDownloadRom } from '@/service
 const JSZipLib: any = require('jszip');
 
 type ModuloEmuladorLibretro = {
-  iniciarJogo: (caminhoRom: string, idNucleo: string) => Promise<void>;
+  iniciarJogo: (caminhoRom: string, idNucleo: string, consoleType: string) => Promise<void>;
   pausar: () => void;
   retomar: () => void;
   parar: () => void;
@@ -901,7 +901,7 @@ export class GerenciadorEmulador {
     return mapas[sistema] || sistema;
   }
 
-  async iniciarJogo(caminhoRom: string, idNucleo?: string, _config?: ConfiguracaoEmulacao) {
+  async iniciarJogo(caminhoRom: string, idNucleo?: string, consoleType?: string, _config?: ConfiguracaoEmulacao) {
     await this.garantirSetupCompleto();
 
     if (Platform.OS !== 'android') {
@@ -912,67 +912,34 @@ export class GerenciadorEmulador {
       throw new Error('Módulo nativo EmuladorLibretro não registrado.');
     }
 
-    this.log(`Iniciando jogo. ROM entrada: ${caminhoRom}`);
+    this.log(`Iniciando jogo nativo. ROM: ${caminhoRom}`);
 
     let romResolvida = await this.resolverRomFinal(caminhoRom);
     const romExt = obterExtensao(romResolvida);
-
-    if (!EXTENSOES_ROM_SUPORTADAS.has(romExt)) {
-      throw new Error(`Extensão de ROM não suportada: .${romExt}`);
-    }
 
     const coreInferido = inferirCoreFromRom(romResolvida);
     const coreSolicitado = idNucleo && idNucleo.trim().length > 0
       ? (idNucleo.endsWith('.so') ? idNucleo : `${idNucleo}.so`)
       : coreInferido;
 
-    this.log(`Core selecionado: ${coreSolicitado}`);
+    // Garante que o core está disponível antes de tentar carregar
+    const caminhoCoreFinal = await this.ensureCoreAvailable(coreSolicitado);
 
-    // N64 FIX: Use a temporary short path if it's N64 to avoid core crashes
-    if (coreSolicitado.includes('mupen64plus')) {
-        const shortName = `n64_temp.${romExt}`;
-        const tempPath = `${this.diretorioTemp}${shortName}`;
-        await copyLocalFile(romResolvida, tempPath);
-        romResolvida = tempPath;
-        this.log(`N64 Path Redirect: ${romResolvida}`);
-    }
+    const tipoConsole = consoleType || this.formatarNomeSistema(this.inferirPlataformaPorExtensao(romExt));
 
-    await this.garantirBiosSobDemanda(romResolvida, coreSolicitado);
+    await EmuladorLibretro.iniciarJogo(
+        removerPrefixoFileUri(romResolvida),
+        caminhoCoreFinal,
+        tipoConsole
+    );
+  }
 
-    const coreFase1 = ehCoreFase1(coreSolicitado);
-
-    let coreReferencia = normalizarNomeCore(coreSolicitado);
-    if (!coreFase1) {
-      let corePath: string;
-      try {
-        corePath = await this.ensureCoreAvailable(coreSolicitado);
-      } catch (e) {
-        this.log('Falha ao garantir core', e);
-        throw new Error(`Falha ao preparar core ${coreSolicitado}`);
-      }
-
-      const coreInfo = await statPath(corePath);
-      if (!coreInfo.exists) {
-        throw new Error(`Core não encontrado após provisionamento: ${corePath}`);
-      }
-      coreReferencia = removerPrefixoFileUri(corePath);
-    }
-
-    const romAbsoluta = removerPrefixoFileUri(romResolvida);
-
-    this.log(`ROM final: ${romAbsoluta}`);
-    this.log(`Core final: ${coreReferencia}`);
-
-    await EmuladorLibretro.iniciarJogo(romAbsoluta, coreReferencia);
-
-    this.estado = {
-      ...this.estado,
-      emulando: true,
-      pausado: false,
-      jogoCarregado: romAbsoluta,
-    };
-
-    this.log('Emulação iniciada com sucesso.');
+  private inferirPlataformaPorExtensao(ext: string): string {
+      const mapa: Record<string, string> = {
+          nes: 'NES', sfc: 'SNES', smc: 'SNES', gba: 'GBA', gb: 'GB', gbc: 'GBC',
+          md: 'MD', gen: 'MD', bin: 'MD', cue: 'PS1', n64: 'N64'
+      };
+      return mapa[ext.toLowerCase()] || 'SNES';
   }
 
   pausar() {

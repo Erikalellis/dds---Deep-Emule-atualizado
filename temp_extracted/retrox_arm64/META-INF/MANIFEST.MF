@@ -1,0 +1,56 @@
+Manifest-Version: 1.0
+
+Name: AndroidManifest.xml
+SHA1-Digest: bR51l193OpCFxb3ATSuCZ2//nZs=
+
+Name: lib/arm64-v8a/libandroidx.graphics.path.so
+SHA1-Digest: 18F/y0SzCm7+idQ2qhAqvlLgCKY=
+
+Name: lib/arm64-v8a/libapminsighta.so
+SHA1-Digest: Gyn2scvjiVR8eJLCd4w5ubOMMDk=
+
+Name: lib/arm64-v8a/libapminsightb.so
+SHA1-Digest: gRCG8XnFDUCCHizlhz1tHJVm978=
+
+Name: lib/arm64-v8a/libapplovin-native-crash-reporter.so
+SHA1-Digest: qmJbO8GdFOYTgw5Prbg1Mcj8a2M=
+
+Name: lib/arm64-v8a/libbuffer_pgl.so
+SHA1-Digest: o/v79+leONpdRWmXYinBjHFvOvQ=
+
+Name: lib/arm64-v8a/libcrashlytics-common.so
+SHA1-Digest: xU9JA4rcDgayOrNYXO2AWOzR/Po=
+
+Name: lib/arm64-v8a/libcrashlytics-handler.so
+SHA1-Digest: Ho6Rfre9QViW110FkNmtSIWS0jQ=
+
+Name: lib/arm64-v8a/libcrashlytics-trampoline.so
+SHA1-Digest: BCEDSD2sWLvktwwZhvuGWR2K3Nc=
+
+Name: lib/arm64-v8a/libcrashlytics.so
+SHA1-Digest: ipE49GWonUJynYXiydtaxI8fjCU=
+
+Name: lib/arm64-v8a/libdatastore_shared_counter.so
+SHA1-Digest: CV4WlQQMDBlkJLNYR0xKgZjKOsk=
+
+Name: lib/arm64-v8a/libfile_lock_pgl.so
+SHA1-Digest: +HurTfz9JtX8QM2j4O/xTcKCSMk=
+
+Name: lib/arm64-v8a/liblibretrodroid.so
+SHA1-Digest: Lf6IwwiGtYA4etXxUchwf8rFAV4=
+
+Name: lib/arm64-v8a/libmgba_libretro_android.so
+SHA1-Digest: 4UXH6mh/+9SL259c2653osN3SIk=
+
+Name: lib/arm64-v8a/libnms.so
+SHA1-Digest: PMeSibH1n+W8V4g8nnA0DFlDvJI=
+
+Name: lib/arm64-v8a/libpglarmor.so
+SHA1-Digest: oiu7Dh8jMzBRTU5nPQj91WlOI/U=
+
+Name: lib/arm64-v8a/libtt_ugen_layout.so
+SHA1-Digest: uobzNFwfpcD8rnJkT28mKCHOMAM=
+
+Name: stamp-cert-sha256
+SHA1-Digest: 5vTkm69vqAbusD/fho7oWwc7j+I=
+

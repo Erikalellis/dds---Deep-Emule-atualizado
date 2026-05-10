@@ -1,98 +1,41 @@
-# do 🚀 How to Release — Deep-Emule
+# 🚀 RELEASE NOTES - DEEP EMULE V1.0.0
 
-## Fluxo de work (dia a dia)
+A Deep Darkness Studios tem o prazer de anunciar a versão **1.0.0 "Cyber Stability"** do Deep Emule. Esta versão foca em estabilidade, performance nativa e uma experiência de usuário fluida.
 
-```
-Push para [master/main/develop]
-  → GitHub Actions roda automaticamente
-  → APK Debug gerado e disponível em "Actions → Artifacts"
-```
+## 🌟 DESTAQUES
 
-```
-Criar uma tag Git  →  GitHub Actions gera APK Release + publica GitHub Release público
-```
+### 🔗 Unified Libretro Bridge (C++)
+- Implementação robusta de JNI para comunicação ultra-rápida.
+- Suporte a áudio dinâmico via **Oboe** (Google) com calibração automática de latência.
+- Gerenciamento de memória otimizado para evitar crashes durante trocas de núcleos.
 
----
+### 🎮 Bluetooth & Touch Fusion
+- **BluetoothHIDMapper**: Um mapeador centralizado que trata Gamepads Bluetooth e Controles Virtuais da mesma forma.
+- Suporte a controles Xbox, PlayStation e genéricos.
+- Joystick flutuante estilo "CoD Mobile" para maior conforto.
 
-## Criar uma nova versão (release)
+### 📂 Offline-First Metadata
+- Sistema de metadados local que não depende de internet para mostrar capas e informações.
+- Scanner de ROMs super veloz com normalização de nomes inteligente.
 
-### 1. Atualizar `package.json`
-```jsonc
-{
-  "version": "1.1.0"   // ← incremente aqui (semver)
-}
-```
-
-### 2. Commitar as mudanças
-```bash
-git add .
-git commit -m "chore: bump version to 1.1.0"
-```
-
-### 3. Criar a tag
-```bash
-git tag v1.1.0
-git push origin master --tags
-```
-
-Isso é suficiente. O GitHub Actions vai:
-- Compilar o APK Release
-- Criar automaticamente um "Release" no GitHub com o APK anexado
+### 🎨 Cyberpunk UI
+- Interface 100% Neon baseada em React Native + Tailwind (NativeWind).
+- Splash Screen animada e transições suaves entre telas.
 
 ---
 
-## Arquivos que NÃO vão para o repositório
-
-| Pasta | Motivo | Como obter |
-|---|---|---|
-| `cores-pack/` | ~2 GB de binários Libretro | Baixar do site oficial do RetroArch |
-| `bios-pack/` | ~120 MB, possível copyright | Extrair do hardware original |
-
-> **Documentar no app** onde o usuário deve colocar esses arquivos após instalar o APK.
-
-### Novo fluxo recomendado (on-demand)
-
-- Nao versionar `bios-pack/` e `cores-pack/`.
-- O app baixa core/BIOS apenas quando o jogo realmente precisar.
-- O primeiro boot de um sistema com BIOS obrigatoria exige internet.
-- Embutir apenas ROMs de exemplo por sistema para manter APK menor.
+## 🔧 CORREÇÕES TÉCNICAS
+- Resolvido problema de compilação Kotlin/Compose (Compatibilidade 1.5.15).
+- Fixado erro de caminhos longos no Windows via documentação de workaround (`subst`).
+- Estabilização de SurfaceView para evitar flicker na renderização nativa.
 
 ---
 
-## Estrutura de pastas no GitHub
-
-```
-deep-emule/
-├── .github/
-│   └── workflows/
-│       └── build-apk.yml    ← CI/CD aqui!
-├── android/                 ← código nativo Android
-├── app/                     ← telas React Native
-├── components/              ← componentes
-├── services/                ← metadata, cache, scanner
-└── ...                      ← resto do código
-```
+## 📦 COMO INSTALAR
+1. Certifique-se de que o dispositivo Android está conectado.
+2. Siga as instruções no [README.md](README.md).
+3. Use o comando `npm run android` para instalar e rodar.
 
 ---
-
-## Secrets necessários no GitHub (futuro — APK assinado)
-
-Para gerar um APK **Release assinado** com sua keystore:
-
-1. Gere a keystore:
-   ```bash
-   keytool -genkey -v -keystore deep-emule.jks -alias deep-emule \
-           -keyalg RSA -keysize 2048 -validity 10000
-   ```
-
-2. Adicione ao GitHub → **Settings → Secrets → Actions**:
-   | Secret | Valor |
-   |---|---|
-   | `KEYSTORE_BASE64` | `base64 -i deep-emule.jks` |
-   | `KEYSTORE_PASSWORD` | sua senha da keystore |
-   | `KEY_ALIAS` | `deep-emule` |
-   | `KEY_PASSWORD` | sua senha da key |
-
-3. Atualize o workflow para usar a keystore — veja o template em [react-native docs](https://reactnative.dev/docs/signed-apk-android).
-
- 
+**Deep Emule - The Ultimate Neon Emulation Experience.**
+*Desenvolvido por Deep Darkness Studios - 2026*

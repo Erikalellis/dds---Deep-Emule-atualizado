@@ -1,0 +1,296 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Deep Emule 2026 - Neo Geo (SNK) Controls Layout
+  Version: 3.0.0-PREMIUM
+  Features:
+    - Layout clássico Neo Geo com D-Pad + 4 botões (A/B/C/D)
+    - Layout em arco para melhor ergonomia
+    - Cores originais do Neo Geo (Vermelho/Amarelo/Verde/Azul)
+    - Responsividade total com guidelines
+    - Suporte a combos de botões para jogos de luta
+-->
+
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/transparent"
+    tools:context=".EmulationActivity">
+
+    <!-- ==================== BACKGROUND OVERLAY ==================== -->
+
+    <View
+        android:id="@+id/controls_background"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/controls_overlay_gradient"
+        android:alpha="0.25" />
+
+    <!-- ==================== GUIDELINES PARA RESPONSIVIDADE ==================== -->
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guideline_center"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.5" />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guideline_bottom_controls"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_percent="0.72" />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guideline_arc_top"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_percent="0.58" />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guideline_arc_bottom"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_percent="0.85" />
+
+    <!-- ==================== D-PAD (JOYSTICK) ==================== -->
+
+    <com.deepdarkness.deepemule.controls.AnalogJoystickView
+        android:id="@+id/joystick_left"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintWidth_percent="0.22"
+        app:layout_constraintDimensionRatio="1:1"
+        app:layout_constraintBottom_toTopOf="@+id/guideline_bottom_controls"
+        app:layout_constraintStart_toStartOf="parent"
+        android:layout_marginStart="24dp"
+        android:layout_marginBottom="20dp"
+        android:contentDescription="@string/joystick_left_desc"
+        app:joystick_mode="static"
+        app:joystick_visual_style="neon_yellow"
+        app:joystick_response_curve="linear"
+        app:joystick_deadzone="0.10"
+        app:joystick_alpha="0.9"
+        app:joystick_haptic="true"
+        app:joystick_ripple="false" />
+
+    <!-- ==================== BOTÕES NEO GEO (A/B/C/D EM ARCO) ==================== -->
+
+    <!--
+      Layout em arco dos botões Neo Geo:
+           A (Vermelho)  - Superior Esquerdo
+           B (Amarelo)   - Superior Direito
+           C (Verde)     - Inferior Esquerdo
+           D (Azul)      - Inferior Direito
+    -->
+
+    <!-- Botão A (Soco Fraco) - Vermelho -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_a"
+        style="@style/NeoGeoButtonStyle"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintWidth_percent="0.13"
+        app:layout_constraintDimensionRatio="1:1"
+        app:layout_constraintBottom_toTopOf="@+id/guideline_arc_bottom"
+        app:layout_constraintEnd_toStartOf="@+id/guideline_center"
+        android:layout_marginEnd="16dp"
+        android:layout_marginBottom="8dp"
+        android:text="A"
+        android:textSize="22sp"
+        android:contentDescription="@string/button_a_desc"
+        app:backgroundTint="@color/neogeo_a"
+        app:rippleColor="@color/white_20"
+        app:strokeColor="@color/white_30"
+        app:strokeWidth="2dp"
+        app:cornerRadius="999dp"
+        app:elevation="8dp"
+        android:stateListAnimator="@animator/button_press_anim" />
+
+    <!-- Botão B (Soco Forte) - Amarelo -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_b"
+        style="@style/NeoGeoButtonStyle"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintWidth_percent="0.13"
+        app:layout_constraintDimensionRatio="1:1"
+        app:layout_constraintBottom_toTopOf="@+id/guideline_arc_top"
+        app:layout_constraintStart_toStartOf="@+id/guideline_center"
+        android:layout_marginStart="16dp"
+        android:layout_marginBottom="8dp"
+        android:text="B"
+        android:textSize="22sp"
+        android:contentDescription="@string/button_b_desc"
+        app:backgroundTint="@color/neogeo_b"
+        app:rippleColor="@color/white_20"
+        app:strokeColor="@color/white_30"
+        app:strokeWidth="2dp"
+        app:cornerRadius="999dp"
+        app:elevation="8dp"
+        android:stateListAnimator="@animator/button_press_anim" />
+
+    <!-- Botão C (Chute Fraco) - Verde -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_c"
+        style="@style/NeoGeoButtonStyle"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintWidth_percent="0.13"
+        app:layout_constraintDimensionRatio="1:1"
+        app:layout_constraintTop_toBottomOf="@+id/btn_a"
+        app:layout_constraintEnd_toStartOf="@+id/guideline_center"
+        android:layout_marginEnd="16dp"
+        android:layout_marginTop="8dp"
+        android:text="C"
+        android:textSize="22sp"
+        android:contentDescription="@string/button_c_desc"
+        app:backgroundTint="@color/neogeo_c"
+        app:rippleColor="@color/white_20"
+        app:strokeColor="@color/white_30"
+        app:strokeWidth="2dp"
+        app:cornerRadius="999dp"
+        app:elevation="8dp"
+        android:stateListAnimator="@animator/button_press_anim" />
+
+    <!-- Botão D (Chute Forte) - Azul -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_d"
+        style="@style/NeoGeoButtonStyle"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintWidth_percent="0.13"
+        app:layout_constraintDimensionRatio="1:1"
+        app:layout_constraintTop_toBottomOf="@+id/btn_b"
+        app:layout_constraintStart_toStartOf="@+id/guideline_center"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="8dp"
+        android:text="D"
+        android:textSize="22sp"
+        android:contentDescription="@string/button_d_desc"
+        app:backgroundTint="@color/neogeo_d"
+        app:rippleColor="@color/white_20"
+        app:strokeColor="@color/white_30"
+        app:strokeWidth="2dp"
+        app:cornerRadius="999dp"
+        app:elevation="8dp"
+        android:stateListAnimator="@animator/button_press_anim" />
+
+    <!-- ==================== BOTÕES DE SISTEMA ==================== -->
+
+    <!-- SELECT -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_select"
+        style="@style/NeoGeoSystemStyle"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintWidth_percent="0.09"
+        app:layout_constraintHeight_percent="0.045"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="@+id/guideline_center"
+        android:layout_marginStart="-55dp"
+        android:layout_marginBottom="20dp"
+        android:text="SELECT"
+        android:textSize="9sp"
+        android:letterSpacing="0.08"
+        android:contentDescription="@string/button_select_desc"
+        app:backgroundTint="@color/control_dark"
+        app:rippleColor="@color/white_20"
+        app:strokeColor="@color/white_15"
+        app:strokeWidth="1dp"
+        app:cornerRadius="20dp"
+        app:elevation="4dp" />
+
+    <!-- START -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_start"
+        style="@style/NeoGeoSystemStyle"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintWidth_percent="0.09"
+        app:layout_constraintHeight_percent="0.045"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="@+id/guideline_center"
+        android:layout_marginEnd="-55dp"
+        android:layout_marginBottom="20dp"
+        android:text="START"
+        android:textSize="9sp"
+        android:letterSpacing="0.08"
+        android:contentDescription="@string/button_start_desc"
+        app:backgroundTint="@color/control_dark"
+        app:rippleColor="@color/white_20"
+        app:strokeColor="@color/white_15"
+        app:strokeWidth="1dp"
+        app:cornerRadius="20dp"
+        app:elevation="4dp" />
+
+    <!-- ==================== INDICADORES ==================== -->
+
+    <!-- Indicador de Input Ativo -->
+    <View
+        android:id="@+id/input_indicator"
+        android:layout_width="8dp"
+        android:layout_height="8dp"
+        android:layout_marginTop="12dp"
+        android:layout_marginEnd="12dp"
+        android:background="@drawable/input_indicator"
+        android:visibility="gone"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Indicador de Performance -->
+    <LinearLayout
+        android:id="@+id/performance_indicator"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:layout_marginTop="12dp"
+        android:background="@drawable/performance_badge_bg"
+        android:orientation="horizontal"
+        android:paddingHorizontal="8dp"
+        android:paddingVertical="4dp"
+        android:visibility="gone"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <View
+            android:layout_width="6dp"
+            android:layout_height="6dp"
+            android:layout_gravity="center_vertical"
+            android:layout_marginEnd="6dp"
+            android:background="@drawable/fps_indicator" />
+
+        <TextView
+            android:id="@+id/fps_text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="60 FPS"
+            android:textColor="@color/white"
+            android:textSize="10sp"
+            android:textStyle="bold" />
+
+    </LinearLayout>
+
+    <!-- ==================== LABEL NEO GEO ==================== -->
+
+    <TextView
+        android:id="@+id/neogeo_label"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="8dp"
+        android:text="NEO GEO"
+        android:textSize="10sp"
+        android:textColor="@color/white_30"
+        android:textStyle="bold"
+        android:alpha="0.5"
+        android:letterSpacing="0.2"
+        app:layout_constraintBottom_toTopOf="@+id/btn_select"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

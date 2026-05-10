@@ -1,0 +1,16 @@
+{
+  "name": "PSX Modern",
+  "type": "DARK",
+  "primaryColor": "#A9A9A9",
+  "secondaryColor": "#808080",
+  "backgroundColor": "#202020",
+  "textColor": "#FFFFFF",
+  "accentColor": "#0000FF",
+  "buttonRadius": 35.0,
+  "buttonSpacing": 10.0,
+  "useImages": true,
+  "enableAnimations": true,
+  "animationDuration": 150,
+  "hapticFeedback": true,
+  "soundEffects": true
+}

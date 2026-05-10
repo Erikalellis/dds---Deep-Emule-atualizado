@@ -1,0 +1,8 @@
+{
+  "buttonId": "y",
+  "text": "Y",
+  "animation": "SCALE",
+  "scale": 0.95,
+  "color": "#00FF00",
+  "pressedColor": "#006400"
+}

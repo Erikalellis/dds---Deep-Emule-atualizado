@@ -12,6 +12,7 @@ class EmuladorLibretroPackage : ReactPackage {
       StorageAccessModule(reactContext),
       HapticFeedbackModule(reactContext),
       VisualEffectsModule(reactContext),
+      DeepEmuleSplashModule(reactContext),
     )
   }
 

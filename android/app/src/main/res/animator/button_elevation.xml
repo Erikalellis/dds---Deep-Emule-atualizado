@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Deep Emule 2026 - Button Elevation Animation
+  Versão: 3.0.0-PREMIUM
+  Descrição: Animação de elevação (sombra) para botões pressionados
+-->
+
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item android:state_pressed="true">
+        <objectAnimator
+            android:propertyName="translationZ"
+            android:valueTo="2dp"
+            android:valueType="floatType"
+            android:duration="80" />
+    </item>
+
+    <item android:state_pressed="false" android:state_enabled="true">
+        <objectAnimator
+            android:propertyName="translationZ"
+            android:valueTo="6dp"
+            android:valueType="floatType"
+            android:duration="120" />
+    </item>
+
+    <item>
+        <objectAnimator
+            android:propertyName="translationZ"
+            android:valueTo="0dp"
+            android:valueType="floatType"
+            android:duration="100" />
+    </item>
+
+</selector>

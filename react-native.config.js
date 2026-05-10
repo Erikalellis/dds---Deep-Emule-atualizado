@@ -32,6 +32,18 @@ module.exports = {
         ios: null,
       },
     },
+    '@react-native-community/blur': {
+      platforms: {
+        android: null,
+        ios: null,
+      },
+    },
+    '@react-native-community/slider': {
+      platforms: {
+        android: null,
+        ios: null,
+      },
+    },
   },
 };
 

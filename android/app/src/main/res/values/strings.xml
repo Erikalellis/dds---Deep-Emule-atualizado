@@ -1,3 +1,189 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="app_name">DeepMule</string>
+  <!-- ==================== APP ==================== -->
+  <string name="app_name">Deep Emule</string>
+  <string name="app_name_full">Deep Emule 2026 - Emulador Multi-Console</string>
+
+  <!-- ==================== TELAS ==================== -->
+  <!-- Splash -->
+  <string name="splash_loading">Carregando Deep Emule...</string>
+  <string name="splash_scanning">Escaneando biblioteca de jogos...</string>
+
+  <!-- Menu Principal -->
+  <string name="menu_browse">BUSCAR</string>
+  <string name="menu_library">BIBLIOTECA</string>
+  <string name="menu_favorites">FAVORITOS</string>
+  <string name="menu_recent">RECENTES</string>
+  <string name="menu_settings">CONFIGURAÇÕES</string>
+  <string name="menu_about">SOBRE</string>
+
+  <!-- ==================== BOTÕES GERAIS ==================== -->
+  <string name="button_ok">OK</string>
+  <string name="button_cancel">Cancelar</string>
+  <string name="button_yes">Sim</string>
+  <string name="button_no">Não</string>
+  <string name="button_back">Voltar</string>
+  <string name="button_save">Salvar</string>
+  <string name="button_load">Carregar</string>
+  <string name="button_delete">Excluir</string>
+  <string name="button_reset">Reset</string>
+  <string name="button_continue">Continuar</string>
+  <string name="button_pause">Pausar</string>
+  <string name="button_resume">Retomar</string>
+  <string name="button_select">Selecionar</string>
+  <string name="button_start">Iniciar</string>
+
+  <!-- ==================== CONTROLES DO EMULADOR ==================== -->
+  <!-- Joysticks -->
+  <string name="joystick_left_desc">Joystick analógico esquerdo</string>
+  <string name="joystick_right_desc">Joystick analógico direito</string>
+  <string name="dpad_desc">Direcional digital (D-Pad)</string>
+
+  <!-- Botões Gerais -->
+  <string name="button_1_desc">Botão 1 - Ação primária</string>
+  <string name="button_2_desc">Botão 2 - Ação secundária</string>
+  <string name="button_a_desc">Botão A - Ação principal</string>
+  <string name="button_b_desc">Botão B - Ação secundária</string>
+  <string name="button_x_desc">Botão X - Ação terciária</string>
+  <string name="button_y_desc">Botão Y - Ação quaternária</string>
+  <string name="button_c_desc">Botão C - Ação especial</string>
+  <string name="button_d_desc">Botão D - Ação especial 2</string>
+
+  <!-- Shoulder / Trigger -->
+  <string name="button_l_desc">Botão L (Ombro esquerdo)</string>
+  <string name="button_r_desc">Botão R (Ombro direito)</string>
+  <string name="button_l1_desc">Botão L1 (Ombro esquerdo 1)</string>
+  <string name="button_r1_desc">Botão R1 (Ombro direito 1)</string>
+  <string name="button_l2_desc">Botão L2 (Trigger esquerdo)</string>
+  <string name="button_r2_desc">Botão R2 (Trigger direito)</string>
+  <string name="button_l3_desc">Botão L3 (Clique do analógico esquerdo)</string>
+  <string name="button_r3_desc">Botão R3 (Clique do analógico direito)</string>
+
+  <!-- Botões de Sistema -->
+  <string name="button_select_desc">Botão SELECT - Menu/Seleção</string>
+  <string name="button_start_desc">Botão START - Iniciar/Pausar</string>
+  <string name="button_menu_desc">Botão MENU - Menu principal</string>
+  <string name="button_pause_desc">Botão PAUSE - Pausar jogo</string>
+  <string name="button_analog_desc">Modo ANALOG - Alternar analógico/digital</string>
+
+  <!-- N64 Específicos -->
+  <string name="button_z_desc">Botão Z - Gatilho traseiro</string>
+  <string name="button_c_up_desc">C-Button Cima - Controle de câmera</string>
+  <string name="button_c_down_desc">C-Button Baixo - Controle de câmera</string>
+  <string name="button_c_left_desc">C-Button Esquerda - Controle de câmera</string>
+  <string name="button_c_right_desc">C-Button Direita - Controle de câmera</string>
+
+  <!-- PlayStation Específicos -->
+  <string name="button_triangle_desc">Triângulo - Ação superior</string>
+  <string name="button_circle_desc">Círculo - Confirmar/Voltar</string>
+  <string name="button_cross_desc">Cruz - Ação principal</string>
+  <string name="button_square_desc">Quadrado - Ação secundária</string>
+
+  <!-- Mega Drive Específicos -->
+  <string name="button_mode_desc">MODE - Alternar modo 3/6 botões</string>
+
+  <!-- ==================== MENSAGENS DO SISTEMA ==================== -->
+  <!-- Emulação -->
+  <string name="msg_loading_rom">Carregando ROM...</string>
+  <string name="msg_loading_core">Carregando núcleo do emulador...</string>
+  <string name="msg_emulation_started">Emulação iniciada com sucesso</string>
+  <string name="msg_emulation_paused">Emulação pausada</string>
+  <string name="msg_emulation_resumed">Emulação retomada</string>
+  <string name="msg_emulation_stopped">Emulação finalizada</string>
+  <string name="msg_rom_not_found">ROM não encontrada</string>
+  <string name="msg_core_not_supported">Núcleo não suportado para este console</string>
+
+  <!-- Save States -->
+  <string name="msg_save_success">Estado salvo com sucesso (Slot %1$d)</string>
+  <string name="msg_save_error">Erro ao salvar estado</string>
+  <string name="msg_load_success">Estado carregado com sucesso (Slot %1$d)</string>
+  <string name="msg_load_error">Erro ao carregar estado</string>
+  <string name="msg_no_save_found">Nenhum save encontrado no slot %1$d</string>
+
+  <!-- Performance -->
+  <string name="msg_performance_warning">Performance baixa. Reduzindo qualidade...</string>
+  <string name="msg_performance_recovered">Performance normalizada</string>
+  <string name="msg_fps_display">FPS: %1$d | RAM: %2$d MB</string>
+
+  <!-- ==================== ERROS ==================== -->
+  <string name="error_unknown">Erro desconhecido</string>
+  <string name="error_permission_denied">Permissão negada</string>
+  <string name="error_storage_full">Armazenamento cheio</string>
+  <string name="error_network">Erro de rede</string>
+  <string name="error_timeout">Tempo limite excedido</string>
+
+  <!-- ==================== CONSOLES ==================== -->
+  <string name="console_nes">Nintendo (NES)</string>
+  <string name="console_snes">Super Nintendo (SNES)</string>
+  <string name="console_n64">Nintendo 64</string>
+  <string name="console_gb">Game Boy</string>
+  <string name="console_gbc">Game Boy Color</string>
+  <string name="console_gba">Game Boy Advance</string>
+  <string name="console_ps1">PlayStation 1</string>
+  <string name="console_megadrive">Mega Drive / Genesis</string>
+  <string name="console_mastersystem">Master System</string>
+  <string name="console_gamegear">Game Gear</string>
+  <string name="console_neogeo">Neo Geo</string>
+  <string name="console_segacd">Sega CD</string>
+
+  <!-- ==================== TELAS DE SETTINGS ==================== -->
+  <!-- Geral -->
+  <string name="setting_general">Geral</string>
+  <string name="setting_theme">Tema</string>
+  <string name="setting_theme_light">Claro</string>
+  <string name="setting_theme_dark">Escuro</string>
+  <string name="setting_theme_system">Sistema</string>
+  <string name="setting_language">Idioma</string>
+
+  <!-- Emulação -->
+  <string name="setting_emulation">Emulação</string>
+  <string name="setting_fast_forward">Fast Forward</string>
+  <string name="setting_fast_forward_desc">Avanço rápido (2x velocidade)</string>
+  <string name="setting_rewind">Rewind</string>
+  <string name="setting_rewind_desc">Permite voltar no tempo (5 segundos)</string>
+  <string name="setting_auto_save">Auto Save</string>
+  <string name="setting_auto_save_desc">Salvar automaticamente ao fechar</string>
+  <string name="setting_frame_skip">Frame Skip</string>
+  <string name="setting_frame_skip_desc">Pular quadros para melhor performance</string>
+
+  <!-- Vídeo -->
+  <string name="setting_video">Vídeo</string>
+  <string name="setting_scanlines">Scanlines</string>
+  <string name="setting_scanlines_desc">Efeito CRT de TV antiga</string>
+  <string name="setting_bilinear_filter">Filtro Bilinear</string>
+  <string name="setting_bilinear_filter_desc">Suavização de imagem</string>
+  <string name="setting_aspect_ratio">Proporção da Tela</string>
+  <string name="setting_aspect_original">Original (4:3)</string>
+  <string name="setting_aspect_full">Tela Cheia (16:9)</string>
+  <string name="setting_aspect_custom">Personalizado</string>
+
+  <!-- Áudio -->
+  <string name="setting_audio">Áudio</string>
+  <string name="setting_volume">Volume</string>
+  <string name="setting_mute">Mudo</string>
+
+  <!-- Controles -->
+  <string name="setting_controls">Controles</string>
+  <string name="setting_haptic">Feedback Háptico</string>
+  <string name="setting_haptic_desc">Vibração ao pressionar botões</string>
+  <string name="setting_animate_buttons">Animar Botões</string>
+  <string name="setting_animate_buttons_desc">Animação ao pressionar</string>
+  <string name="setting_touch_controls">Controles Touch</string>
+  <string name="setting_on_screen_controls">Controles na Tela</string>
+  <string name="setting_opacity">Opacidade dos Controles</string>
+
+  <!-- ==================== ACCESSIBILITY ==================== -->
+  <string name="accessibility_button_pressed">Botão %1$s pressionado</string>
+  <string name="accessibility_button_released">Botão %1$s liberado</string>
+  <string name="accessibility_joystick_moved">Joystick movido para ângulo %1$.1f graus, intensidade %2$.0f por cento</string>
+  <string name="accessibility_load_screen">Tela de busca carregada. %1$d jogos disponíveis.</string>
+  <string name="accessibility_game_loaded">Jogo %1$s carregado. Emulação iniciada.</string>
+
+  <!-- ==================== CONTENT DESCRIPTIONS ==================== -->
+  <string name="cd_game_cover">Capa do jogo %1$s</string>
+  <string name="cd_console_icon">Ícone do console %1$s</string>
+  <string name="cd_favorite_button">Botão de favorito para %1$s</string>
+  <string name="cd_search_input">Campo de busca de jogos</string>
+  <string name="cd_scroll_to_top">Rolar para o topo da lista</string>
+
 </resources>

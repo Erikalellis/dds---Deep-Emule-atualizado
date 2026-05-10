@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!-- Analógico (18% width) -->
+    <com.deepdarkness.deepemule.controls.AnalogJoystickView
+        android:id="@+id/joystick_left"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintWidth_percent="0.22"
+        app:layout_constraintDimensionRatio="1:1"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        android:layout_marginStart="24dp" />
+
+    <!-- D-Pad Cruz (abaixo do analógico) -->
+    <com.deepdarkness.deepemule.controls.DigitalJoystickView
+        android:id="@+id/dpad"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintWidth_percent="0.22"
+        app:layout_constraintDimensionRatio="1:1"
+        app:layout_constraintTop_toBottomOf="@id/joystick_left"
+        app:layout_constraintStart_toStartOf="@id/joystick_left"
+        app:layout_constraintEnd_toEndOf="@id/joystick_left"
+        android:layout_marginTop="8dp" />
+
+    <!-- Botões C (Disposição em Cruz) -->
+    <Button
+        android:id="@+id/btn_c_up"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:text="C↑"
+        android:backgroundTint="#F1C40F"
+        app:layout_constraintEnd_toEndOf="@id/btn_c_right"
+        app:layout_constraintStart_toStartOf="@id/btn_c_left"
+        app:layout_constraintBottom_toTopOf="@id/btn_c_left" />
+
+    <Button
+        android:id="@+id/btn_c_left"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:text="C←"
+        android:backgroundTint="#F1C40F"
+        app:layout_constraintEnd_toStartOf="@id/btn_c_right"
+        app:layout_constraintTop_toTopOf="@id/btn_c_right"
+        app:layout_constraintBottom_toBottomOf="@id/btn_c_right"
+        android:layout_marginEnd="8dp" />
+
+    <Button
+        android:id="@+id/btn_c_right"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:text="C→"
+        android:backgroundTint="#F1C40F"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        android:layout_marginEnd="32dp" />
+
+    <Button
+        android:id="@+id/btn_c_down"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:text="C↓"
+        android:backgroundTint="#F1C40F"
+        app:layout_constraintEnd_toEndOf="@id/btn_c_right"
+        app:layout_constraintStart_toStartOf="@id/btn_c_left"
+        app:layout_constraintTop_toBottomOf="@id/btn_c_left" />
+
+    <!-- Botão A (Maior) -->
+    <Button
+        android:id="@+id/btn_a"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintWidth_percent="0.14"
+        app:layout_constraintDimensionRatio="1:1"
+        android:text="A"
+        android:backgroundTint="#3498DB"
+        app:layout_constraintEnd_toStartOf="@id/btn_c_left"
+        app:layout_constraintBottom_toBottomOf="parent"
+        android:layout_marginBottom="40dp"
+        android:layout_marginEnd="16dp"/>
+
+    <!-- Botão B (Menor) -->
+    <Button
+        android:id="@+id/btn_b"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintWidth_percent="0.11"
+        app:layout_constraintDimensionRatio="1:1"
+        android:text="B"
+        android:backgroundTint="#2ECC71"
+        app:layout_constraintEnd_toStartOf="@id/btn_a"
+        app:layout_constraintBottom_toBottomOf="@id/btn_a"
+        android:layout_marginEnd="8dp" />
+
+    <!-- Start e Z -->
+    <Button
+        android:id="@+id/btn_start"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="START"
+        android:backgroundTint="#E74C3C"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="16dp" />
+
+    <Button
+        android:id="@+id/btn_z"
+        android:layout_width="60dp"
+        android:layout_height="wrap_content"
+        android:text="Z"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        android:layout_margin="16dp" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

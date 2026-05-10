@@ -1,0 +1,81 @@
+/**
+ * Download automático de Overlays do Libretro/RetroArch
+ * Execute via: ./gradlew downloadGamepadOverlays
+ */
+
+// Adicione isso no final do arquivo: android/app/build.gradle
+
+tasks.register("downloadGamepadOverlays") {
+    doLast {
+        def overlayDestDir = file("$projectDir/src/main/assets/overlays")
+        def gitHubRawUrl = "https://raw.githubusercontent.com/libretro/common-overlays/master/gamepads"
+
+        // Consoles a baixar
+        def consolesToDownload = [
+            "NES": "NES_SNES",
+            "SNES": "NES_SNES",
+            "N64": "Nintendo-64",
+            "GameBoy": "Game-Boy",
+            "GBC": "Game-Boy-Color",
+            "PS1": "Sony-PlayStation",
+            "MegaDrive": "Sega-Genesis",
+            "MasterSystem": "Sega-Master-System",
+            "GameGear": "Game-Gear",
+            "NeoGeo": "Neo-Geo"
+        ]
+
+        // Cria diretório
+        if (!overlayDestDir.exists()) {
+            overlayDestDir.mkdirs()
+            println "Diretório criado: $overlayDestDir"
+        }
+
+        // Baixa overlays
+        consolesToDownload.each { console, folder ->
+            def consoleDir = file("$overlayDestDir/$console")
+            consoleDir.mkdirs()
+
+            println "📥 Baixando overlays para $console..."
+
+            // Tipos de arquivo a baixar
+            def filesToDownload = [
+                "Overlay.cfg",
+                "Overlay.png",
+                "Overlay_a.png",
+                "Overlay_b.png"
+            ]
+
+            filesToDownload.each { filename ->
+                def url = "$gitHubRawUrl/$folder/$filename"
+                def outFile = file("$consoleDir/$filename")
+
+                try {
+                    println "  ⬇️  $filename..."
+                    url.toURL().withInputStream { i ->
+                        outFile.withOutputStream { o ->
+                            o << i
+                        }
+                    }
+                    println "  ✅ $filename baixado com sucesso"
+                } catch (Exception e) {
+                    println "  ⚠️  Falha ao baixar $filename: ${e.message}"
+                    // Continua com próximo arquivo
+                }
+            }
+        }
+
+        println "✅ Download concluído!"
+    }
+}
+
+// Task alternativa para limpar overlays
+tasks.register("cleanGamepadOverlays") {
+    doLast {
+        def overlayDestDir = file("$projectDir/src/main/assets/overlays")
+        if (overlayDestDir.exists()) {
+            overlayDestDir.deleteDir()
+            println "✅ Overlays limpos"
+        }
+    }
+}
+

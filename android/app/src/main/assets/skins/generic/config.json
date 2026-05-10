@@ -1,0 +1,16 @@
+{
+  "name": "Generic Skin",
+  "type": "DARK",
+  "primaryColor": "#FFFFFF",
+  "secondaryColor": "#CCCCCC",
+  "backgroundColor": "#1a1a1a",
+  "textColor": "#FFFFFF",
+  "accentColor": "#00FFFF",
+  "buttonRadius": 25.0,
+  "buttonSpacing": 16.0,
+  "useImages": false,
+  "enableAnimations": true,
+  "animationDuration": 150,
+  "hapticFeedback": true,
+  "soundEffects": true
+}

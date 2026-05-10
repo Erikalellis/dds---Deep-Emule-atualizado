@@ -119,6 +119,9 @@ static std::mutex g_videoMutex;
 static std::mutex g_audioMutex;
 static std::mutex g_inputMutex;
 
+static bool g_isPaused = false;
+static bool g_isFastForward = false;
+
 static unsigned g_videoWidth = 0;
 static unsigned g_videoHeight = 0;
 static retro_pixel_format g_pixelFormat = RETRO_PIXEL_FORMAT_XRGB8888;
@@ -142,6 +145,9 @@ static constexpr size_t MAX_AUDIO_QUEUE_SAMPLES = 48000 * 2;
 static std::array<int16_t, 16> g_inputState{};
 static std::array<int16_t, 4> g_analogState{}; // Left X, Left Y, Right X, Right Y
 
+static int32_t g_audioFramesPerBurst = 0;
+static int32_t g_audioBufferSizeInBursts = 2;
+
 class LibretroAudioEngine : public oboe::AudioStreamDataCallback, public oboe::AudioStreamErrorCallback {
 public:
     oboe::Result start(int sampleRate) {
@@ -156,8 +162,15 @@ public:
         builder.setDataCallback(this);
         builder.setErrorCallback(this);
 
+        if (g_audioFramesPerBurst > 0) {
+            builder.setFramesPerCallback(g_audioFramesPerBurst);
+        }
+
         oboe::Result result = builder.openStream(mStream);
         if (result == oboe::Result::OK && mStream) {
+            if (g_audioBufferSizeInBursts > 0) {
+                mStream->setBufferSizeInFrames(mStream->getFramesPerBurst() * g_audioBufferSizeInBursts);
+            }
             mStream->requestStart();
         }
         return result;
@@ -752,6 +765,30 @@ Java_com_deepdarkness_deepemule_EmuladorLibretroNative_nativeSetInputState(
 }
 
 extern "C" JNIEXPORT void JNICALL
+Java_com_deepdarkness_deepemule_EmuladorLibretroNative_nativeBatchSetInputState(
+    JNIEnv* env,
+    jobject,
+    jbooleanArray states,
+    jintArray ids) {
+    jsize len = env->GetArrayLength(states);
+    if (len != env->GetArrayLength(ids)) return;
+
+    jboolean* statesPtr = env->GetBooleanArrayElements(states, nullptr);
+    jint* idsPtr = env->GetIntArrayElements(ids, nullptr);
+
+    std::lock_guard<std::mutex> lock(g_inputMutex);
+    for (jsize i = 0; i < len; i++) {
+        int button = idsPtr[i];
+        if (button >= 0 && button < static_cast<jint>(g_inputState.size())) {
+            g_inputState[button] = statesPtr[i] ? 1 : 0;
+        }
+    }
+
+    env->ReleaseBooleanArrayElements(states, statesPtr, JNI_ABORT);
+    env->ReleaseIntArrayElements(ids, idsPtr, JNI_ABORT);
+}
+
+extern "C" JNIEXPORT void JNICALL
 Java_com_deepdarkness_deepemule_EmuladorLibretroNative_nativeSetAnalogAxis(
     JNIEnv*,
     jobject,
@@ -771,6 +808,17 @@ Java_com_deepdarkness_deepemule_EmuladorLibretroNative_nativeSetAnalogAxis(
 }
 
 extern "C" JNIEXPORT void JNICALL
+Java_com_deepdarkness_deepemule_EmuladorLibretroNative_nativeSetPressureSensitivity(
+    JNIEnv*,
+    jobject,
+    jint button,
+    jint pressure) {
+    if (button < 0 || button >= static_cast<jint>(g_inputState.size())) return;
+    std::lock_guard<std::mutex> lock(g_inputMutex);
+    g_inputState[button] = (pressure > 10) ? 1 : 0;
+}
+
+extern "C" JNIEXPORT void JNICALL
 Java_com_deepdarkness_deepemule_EmuladorLibretroNative_nativeSetFilter(
     JNIEnv*,
     jobject,
@@ -785,6 +833,17 @@ Java_com_deepdarkness_deepemule_EmuladorLibretroNative_nativeSetVideoPlugin(
     jobject,
     jint pluginMode) {
     g_activePlugin = static_cast<VideoPluginMode>(pluginMode);
+}
+
+extern "C" JNIEXPORT void JNICALL
+Java_com_deepdarkness_deepemule_EmuladorLibretroNative_nativeCalibrateAudio(
+    JNIEnv*,
+    jobject,
+    jint framesPerBurst,
+    jint bufferSizeInBursts) {
+    g_audioFramesPerBurst = framesPerBurst;
+    g_audioBufferSizeInBursts = bufferSizeInBursts;
+    LOGI("Audio calibrated: framesPerBurst=%d, bufferSizeInBursts=%d", framesPerBurst, bufferSizeInBursts);
 }
 
 extern "C" JNIEXPORT jboolean JNICALL
@@ -861,5 +920,88 @@ Java_com_deepdarkness_deepemule_EmuladorLibretroNative_nativeLoadState(
     LOGE("Failed to unserialize state from: %s", pathChars);
   }
   return ok ? JNI_TRUE : JNI_FALSE;
+}
+
+extern "C" JNIEXPORT jbyteArray JNICALL
+Java_com_deepdarkness_deepemule_EmuladorLibretroNative_nativeSaveStateData(
+    JNIEnv* env,
+    jobject) {
+    std::lock_guard<std::mutex> lock(g_coreMutex);
+    if (g_coreHandle == nullptr || g_retroSerializeSize == nullptr || g_retroSerialize == nullptr) return nullptr;
+
+    size_t size = g_retroSerializeSize();
+    if (size == 0) return nullptr;
+
+    std::vector<uint8_t> buffer(size);
+    if (!g_retroSerialize(buffer.data(), size)) return nullptr;
+
+    jbyteArray result = env->NewByteArray(static_cast<jsize>(size));
+    env->SetByteArrayRegion(result, 0, static_cast<jsize>(size), reinterpret_cast<const jbyte*>(buffer.data()));
+    return result;
+}
+
+extern "C" JNIEXPORT jboolean JNICALL
+Java_com_deepdarkness_deepemule_EmuladorLibretroNative_nativeLoadStateData(
+    JNIEnv* env,
+    jobject,
+    jbyteArray data) {
+    std::lock_guard<std::mutex> lock(g_coreMutex);
+    if (g_coreHandle == nullptr || g_retroUnserialize == nullptr) return JNI_FALSE;
+
+    jsize size = env->GetArrayLength(data);
+    std::vector<uint8_t> buffer(static_cast<size_t>(size));
+    env->GetByteArrayRegion(data, 0, size, reinterpret_cast<jbyte*>(buffer.data()));
+
+    bool ok = g_retroUnserialize(buffer.data(), static_cast<size_t>(size));
+    return ok ? JNI_TRUE : JNI_FALSE;
+}
+
+extern "C" JNIEXPORT void JNICALL
+Java_com_deepdarkness_deepemule_EmuladorLibretroNative_nativeReset(
+    JNIEnv*,
+    jobject) {
+    std::lock_guard<std::mutex> lock(g_coreMutex);
+    if (g_retroInit) {
+        g_retroDeinit();
+        g_retroInit();
+    }
+}
+
+extern "C" JNIEXPORT void JNICALL
+Java_com_deepdarkness_deepemule_EmuladorLibretroNative_nativePause(
+    JNIEnv*,
+    jobject) {
+    g_isPaused = true;
+}
+
+extern "C" JNIEXPORT void JNICALL
+Java_com_deepdarkness_deepemule_EmuladorLibretroNative_nativeResume(
+    JNIEnv*,
+    jobject) {
+    g_isPaused = false;
+}
+
+extern "C" JNIEXPORT void JNICALL
+Java_com_deepdarkness_deepemule_EmuladorLibretroNative_nativeShutdown(
+    JNIEnv*,
+    jobject) {
+    // Unload core ja faz a maior parte
+}
+
+extern "C" JNIEXPORT void JNICALL
+Java_com_deepdarkness_deepemule_EmuladorLibretroNative_nativeOnSurfaceChanged(
+    JNIEnv*,
+    jobject,
+    jint width,
+    jint height) {
+    // ANativeWindow_setBuffersGeometry ja trata isso no callback de video
+}
+
+extern "C" JNIEXPORT void JNICALL
+Java_com_deepdarkness_deepemule_EmuladorLibretroNative_nativeSetFastForward(
+    JNIEnv*,
+    jobject,
+    jboolean enabled) {
+    g_isFastForward = enabled;
 }
 

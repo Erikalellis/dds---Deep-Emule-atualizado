@@ -1,17 +1,120 @@
-<resources xmlns:tools="http://schemas.android.com/tools">
-  <style name="AppTheme" parent="Theme.AppCompat.Light.NoActionBar">
-    <item name="android:textColor">@android:color/black</item>
-    <item name="android:editTextStyle">@style/ResetEditText</item>
-    <item name="android:editTextBackground">@drawable/rn_edit_text_material</item>
-    <item name="colorPrimary">@color/colorPrimary</item>
-    <item name="android:statusBarColor">#ffffff</item>
-  </style>
-  <style name="ResetEditText" parent="@android:style/Widget.EditText">
-    <item name="android:padding">0dp</item>
-    <item name="android:textColorHint">#c8c8c8</item>
-    <item name="android:textColor">@android:color/black</item>
-  </style>
-  <style name="Theme.App.SplashScreen" parent="AppTheme">
-    <item name="android:windowBackground">@drawable/splashscreen</item>
-  </style>
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- ==================== TEMA PRINCIPAL ==================== -->
+    <style name="AppTheme" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="colorPrimary">@color/colorPrimary</item>
+        <item name="colorPrimaryDark">@color/colorPrimaryDark</item>
+        <item name="colorAccent">@color/colorAccent</item>
+        <item name="android:statusBarColor">@color/colorPrimaryDark</item>
+        <item name="android:windowBackground">@color/background_dark</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:editTextStyle">@style/ResetEditText</item>
+        <item name="android:editTextBackground">@drawable/rn_edit_text_material</item>
+    </style>
+
+    <!-- Tema para Splash Screen -->
+    <style name="Theme.App.SplashScreen" parent="AppTheme">
+        <item name="android:windowBackground">@drawable/splashscreen</item>
+        <item name="android:windowFullscreen">true</item>
+    </style>
+
+    <!-- Reset EditText -->
+    <style name="ResetEditText" parent="@android:style/Widget.EditText">
+        <item name="android:padding">0dp</item>
+        <item name="android:textColorHint">#c8c8c8</item>
+        <item name="android:textColor">@color/text_primary</item>
+    </style>
+
+    <!-- Estilos de Controle (Recriando para compatibilidade) -->
+    <style name="ControlButtonStyle" parent="Widget.AppCompat.Button">
+        <item name="android:textColor">@color/text_primary</item>
+    </style>
+
+    <style name="GameBoyButtonStyle" parent="ControlButtonStyle">
+        <item name="android:textSize">22sp</item>
+    </style>
+
+    <style name="GameBoySystemStyle" parent="ControlButtonStyle">
+        <item name="android:textSize">12sp</item>
+    </style>
+
+    <style name="GameGearButtonStyle" parent="ControlButtonStyle">
+        <item name="android:textSize">20sp</item>
+    </style>
+
+    <style name="GameGearSystemStyle" parent="ControlButtonStyle">
+        <item name="android:textSize">10sp</item>
+    </style>
+
+    <style name="MasterSystemButtonStyle" parent="ControlButtonStyle">
+        <item name="android:textSize">20sp</item>
+    </style>
+
+    <style name="MasterSystemSystemStyle" parent="ControlButtonStyle">
+        <item name="android:textSize">10sp</item>
+    </style>
+
+    <style name="MegaDriveButtonTopStyle" parent="ControlButtonStyle">
+        <item name="android:textSize">14sp</item>
+    </style>
+
+    <style name="MegaDriveButtonBottomStyle" parent="ControlButtonStyle">
+        <item name="android:textSize">18sp</item>
+    </style>
+
+    <style name="MegaDriveSystemStyle" parent="ControlButtonStyle">
+        <item name="android:textSize">10sp</item>
+    </style>
+
+    <style name="N64ButtonStyle" parent="ControlButtonStyle">
+        <item name="android:textSize">18sp</item>
+    </style>
+
+    <style name="N64CButtonStyle" parent="ControlButtonStyle">
+        <item name="android:textSize">14sp</item>
+    </style>
+
+    <style name="N64ZButtonStyle" parent="ControlButtonStyle">
+        <item name="android:textSize">16sp</item>
+    </style>
+
+    <style name="N64SystemStyle" parent="ControlButtonStyle">
+        <item name="android:textSize">10sp</item>
+    </style>
+
+    <style name="NeoGeoButtonStyle" parent="ControlButtonStyle">
+        <item name="android:textSize">18sp</item>
+    </style>
+
+    <style name="NeoGeoSystemStyle" parent="ControlButtonStyle">
+        <item name="android:textSize">10sp</item>
+    </style>
+
+    <style name="NesButtonStyle" parent="ControlButtonStyle">
+        <item name="android:textSize">18sp</item>
+    </style>
+
+    <style name="NesSystemStyle" parent="ControlButtonStyle">
+        <item name="android:textSize">10sp</item>
+    </style>
+
+    <style name="PsButtonStyle" parent="ControlButtonStyle">
+        <item name="android:textSize">18sp</item>
+    </style>
+
+    <style name="PsShoulderStyle" parent="ControlButtonStyle">
+        <item name="android:textSize">14sp</item>
+    </style>
+
+    <style name="PsSystemStyle" parent="ControlButtonStyle">
+        <item name="android:textSize">10sp</item>
+    </style>
+
+    <style name="ShoulderButtonStyle" parent="ControlButtonStyle">
+    </style>
+
+    <style name="SystemButtonStyle" parent="ControlButtonStyle">
+    </style>
+
 </resources>

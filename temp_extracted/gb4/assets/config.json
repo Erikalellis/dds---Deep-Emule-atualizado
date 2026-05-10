@@ -1,0 +1,264 @@
+{
+  "versionNameDisable": "",
+  "listAds": {
+    "open_app_resume": [
+      {
+        "spaceName": "AppOpen_Resume",
+        "ids": [
+          "ca-app-pub-8187491187762346/4659903184"
+        ],
+        "status": true
+      }
+    ],
+    "interstitial": [
+      {
+        "spaceName": "ADMOB_Interstitial_IDchung",
+        "ids": [
+          "ca-app-pub-8187491187762346/1679430010"
+        ],
+        "status": true
+      },
+      {
+        "spaceName": "ADMOB_Interstitial_Play",
+        "ids": [
+          "ca-app-pub-8187491187762346/6080883724"
+        ],
+        "status": true
+      }
+    ],
+    "interstitial_splash": [
+      {
+        "spaceName": "ADMOB_Interstitial_Splash",
+        "ids": [
+          "ca-app-pub-8187491187762346/5075749544"
+        ],
+        "status": true
+      }
+    ],
+    "native": [
+      {
+        "spaceName": "ADMOB_Native_Theme",
+        "ids": [
+          "ca-app-pub-8187491187762346/9951930066"
+        ],
+        "status": true
+      },
+      {
+        "spaceName": "ADMOB_Native_Recent",
+        "ids": [
+          "ca-app-pub-8187491187762346/4396080939"
+        ],
+        "status": true
+      },
+      {
+        "spaceName": "ADMOB_Native_Favourite",
+        "ids": [
+          "ca-app-pub-8187491187762346/5719898756"
+        ],
+        "status": true
+      },
+      {
+        "spaceName": "ADMOB_Native_Categories",
+        "ids": [
+          "ca-app-pub-8187491187762346/2585317579"
+        ],
+        "status": true
+      },
+      {
+        "spaceName": "ADMOB_Native_Tutorial",
+        "ids": [
+          "ca-app-pub-8187491187762346/4560093190"
+        ],
+        "status": true
+      },
+      {
+        "spaceName": "Native_Get Started Onboard",
+        "ids": [
+          "ca-app-pub-8187491187762346/8914353323"
+        ],
+        "status": true
+      },
+      {
+        "spaceName": "ADMOB_Native_Language",
+        "ids": [
+          "ca-app-pub-8187491187762346/2540516669"
+        ],
+        "status": true
+      },
+      {
+        "spaceName": "ADMOB_Native_Reload",
+        "ids": [
+          "ca-app-pub-8187491187762346/4783536629"
+        ],
+        "status": true
+      },
+      {
+        "spaceName": "Native_Preview",
+        "ids": [
+          "ca-app-pub-8187491187762346/3662026649"
+        ],
+        "status": true
+      },
+      {
+        "spaceName": "Native_How_To_Download",
+        "ids": [
+          "ca-app-pub-8187491187762346/3627954742"
+        ],
+        "status": true
+      },
+      {
+        "spaceName": "Native_Full_Inter",
+        "ids": [
+          "ca-app-pub-8187491187762346/2800114269"
+        ],
+        "status": true
+      },
+      {
+        "spaceName": "Native_Game_Informations",
+        "ids": [
+          "ca-app-pub-8187491187762346/4693534459"
+        ],
+        "status": true
+      },
+      {
+        "spaceName": "Native_Full_Inter_2",
+        "ids": [
+          "ca-app-pub-8187491187762346/3217324659"
+        ],
+        "status": true
+      },
+      {
+        "spaceName": "Native_Full_Reward_1",
+        "ids": [
+          "ca-app-pub-8187491187762346/7911054613"
+        ],
+        "status": true
+      },
+      {
+        "spaceName": "Native_Full_Reward_2",
+        "ids": [
+          "ca-app-pub-8187491187762346/4937600435"
+        ],
+        "status": true
+      },
+      {
+        "spaceName": "Native_Favorites_FO",
+        "ids": [
+          "ca-app-pub-8187491187762346/6738825125"
+        ],
+        "status": true
+      }
+    ],
+    "native_collapsible": [
+      {
+        "spaceName": "ADMOB_Collapnative_Recent",
+        "ids": [
+          "ca-app-pub-8187491187762346/4559732464"
+        ],
+        "status": true
+      },
+      {
+        "spaceName": "ADMOB_Collapnative_Favourite",
+        "ids": [
+          "ca-app-pub-8187491187762346/7032980421"
+        ],
+        "status": true
+      },
+      {
+        "spaceName": "ADMOB_Collapnative_Settings",
+        "ids": [
+          "ca-app-pub-8187491187762346/1933569123"
+        ],
+        "status": true
+      },
+      {
+        "spaceName": "ADMOB_Collapnative_Categories",
+        "ids": [
+          "ca-app-pub-8187491187762346/8290221778"
+        ],
+        "status": true
+      },
+      {
+        "spaceName": "CollapsibleNative_Home",
+        "ids": [
+          "ca-app-pub-8187491187762346/5041241905"
+        ],
+        "status": true
+      },
+      {
+        "spaceName": "CollapsibleNative_Import Game",
+        "ids": [
+          "ca-app-pub-8187491187762346/4547666661"
+        ],
+        "status": true
+      },
+      {
+        "spaceName": "Native_Collap_Guide_Detail",
+        "ids": [
+          "ca-app-pub-8187491187762346/3662026649"
+        ],
+        "status": true
+      },
+      {
+        "spaceName": "Native_Collap_Setting",
+        "ids": [
+          "ca-app-pub-8187491187762346/8722781634"
+        ],
+        "status": true
+      },
+      {
+        "spaceName": "Native_Collap_Reload",
+        "ids": [
+          "ca-app-pub-8187491187762346/2157373283"
+        ],
+        "status": true
+      }
+    ],
+    "banner_adaptive": [
+      {
+        "spaceName": "ADMOB_Banner_Tutorial",
+        "ids": [
+          "ca-app-pub-8187491187762346/8498977472"
+        ],
+        "status": true
+      },
+      {
+        "spaceName": "ADMOB_Banner_Language",
+        "ids": [
+          "ca-app-pub-8187491187762346/1272235900"
+        ],
+        "status": true
+      },
+      {
+        "spaceName": "Banner_Play",
+        "ids": [
+          "ca-app-pub-8187491187762346/8185834166"
+        ],
+        "status": true
+      }
+    ],
+    "reward": [
+      {
+        "spaceName": "ADMOB_Reward_Getfreeuse",
+        "ids": [
+          "ca-app-pub-8187491187762346/9366348343"
+        ],
+        "status": true
+      },
+      {
+        "spaceName": "ADMOB_Reward_Savestates",
+        "ids": [
+          "ca-app-pub-8187491187762346/1136504537"
+        ],
+        "status": true
+      },
+      {
+        "spaceName": "Reward_UnlockGame",
+        "ids": [
+          "ca-app-pub-8187491187762346/7912462840"
+        ],
+        "status": true
+      }
+    ]
+  }
+}

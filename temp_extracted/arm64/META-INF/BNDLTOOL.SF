@@ -1,0 +1,20 @@
+Signature-Version: 1.0
+Created-By: 1.0 (Android)
+SHA1-Digest-Manifest: K5jMNSiqJsnMCTE8aCmUeSgdJPc=
+X-Android-APK-Signed: 2, 3
+
+Name: AndroidManifest.xml
+SHA1-Digest: teg6aixuVnOhMvWz1TEOhcYBi0E=
+
+Name: lib/arm64-v8a/libandroidx.graphics.path.so
+SHA1-Digest: qdPELWZ8G0EiUHhBZOMomwUjY54=
+
+Name: lib/arm64-v8a/libgenesis_plus_gx_libretro_android.so
+SHA1-Digest: 01f7BTThpIi1IUeMQl0Y7AxM9Cc=
+
+Name: lib/arm64-v8a/liblibretrodroid.so
+SHA1-Digest: 4yJWx+Ac8yowqloAK1aj+8SFkq8=
+
+Name: stamp-cert-sha256
+SHA1-Digest: Bs40BvDZ1xrbgQrPTD2x5w/NfHQ=
+

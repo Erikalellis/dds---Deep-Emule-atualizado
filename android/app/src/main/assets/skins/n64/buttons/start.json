@@ -1,0 +1,8 @@
+{
+  "buttonId": "start",
+  "text": "START",
+  "animation": "SCALE",
+  "scale": 0.95,
+  "color": "#888888",
+  "pressedColor": "#444444"
+}

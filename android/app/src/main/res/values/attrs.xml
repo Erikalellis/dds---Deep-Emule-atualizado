@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Atributos para os controles customizados -->
+    <declare-styleable name="AnalogJoystickView">
+        <attr name="joystick_ripple" format="boolean" />
+        <attr name="joystick_alpha" format="float" />
+        <attr name="joystick_haptic" format="boolean" />
+        <attr name="joystick_deadzone" format="float" />
+        <attr name="joystick_mode" format="string" />
+        <attr name="joystick_visual_style" format="string" />
+        <attr name="joystick_response_curve" format="string" />
+    </declare-styleable>
+
+    <declare-styleable name="DigitalJoystickView">
+        <attr name="dpad_style" format="string" />
+        <attr name="dpad_haptic" format="boolean" />
+        <attr name="dpad_alpha" format="float" />
+    </declare-styleable>
+</resources>

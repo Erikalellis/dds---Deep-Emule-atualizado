@@ -1,0 +1,8310 @@
+{
+  "version": 1,
+  "roms": [
+    {
+      "romHashCRC": "AEB4B262",
+      "romID": 15861,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "C19AE368",
+      "romID": 15862,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "36407C82",
+      "romID": 15863,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "537F04B6",
+      "romID": 15864,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "2BBEE127",
+      "romID": 15865,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "E5A24999",
+      "romID": 15866,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "1A6F45DC",
+      "romID": 15867,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "F2C58BF7",
+      "romID": 15868,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "3D45DE4F",
+      "romID": 15869,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "065F6021",
+      "romID": 15870,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "FDC80BFC",
+      "romID": 15871,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "F4B44B82",
+      "romID": 15872,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "7AD115FF",
+      "romID": 15873,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "8809D666",
+      "romID": 15874,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "29FF58AE",
+      "romID": 15875,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "95FF7C3E",
+      "romID": 15876,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "B906B992",
+      "romID": 15877,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "71F58614",
+      "romID": 15878,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "3A173E1F",
+      "romID": 15879,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "2803A5CA",
+      "romID": 15880,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "42CF9B5B",
+      "romID": 15881,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "E0D5E18A",
+      "romID": 15882,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "355E8C39",
+      "romID": 15883,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "0CAAA4AC",
+      "romID": 15884,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "24F1A3BB",
+      "romID": 15885,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "55F13A00",
+      "romID": 15886,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "EF02D57B",
+      "romID": 15887,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "D4403913",
+      "romID": 15888,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "A00DA987",
+      "romID": 15889,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "1A3EAF57",
+      "romID": 15890,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "A3A7A8B5",
+      "romID": 15891,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "39EB74EB",
+      "romID": 15892,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "A451F9A1",
+      "romID": 15893,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "CFAA9BCE",
+      "romID": 15894,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "9377F1B5",
+      "romID": 15895,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "CCAFE00E",
+      "romID": 15896,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "4FF37E66",
+      "romID": 15897,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "F3D65BAA",
+      "romID": 15898,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "9E2D5B91",
+      "romID": 15899,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "2041885E",
+      "romID": 15900,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "B3DB0C71",
+      "romID": 15901,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "4582817B",
+      "romID": 15902,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "FB5AACF0",
+      "romID": 15903,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "ED427EA9",
+      "romID": 15904,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "8C60EF73",
+      "romID": 15905,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "D1845E8F",
+      "romID": 15906,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "5B0678FB",
+      "romID": 15907,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "8A5ED856",
+      "romID": 15908,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "C3A52529",
+      "romID": 15909,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "778A0F00",
+      "romID": 15910,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "47DBA0AC",
+      "romID": 15911,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "A3B00D6E",
+      "romID": 15912,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "B327FD1B",
+      "romID": 15913,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "0496E06C",
+      "romID": 15914,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "90FA1539",
+      "romID": 15915,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "F5AC8DE5",
+      "romID": 15916,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "28165BD1",
+      "romID": 15917,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "4D476722",
+      "romID": 15918,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "D28D5C40",
+      "romID": 15919,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "154D59BB",
+      "romID": 15920,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "9952FA85",
+      "romID": 15921,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "224256C7",
+      "romID": 15922,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "3BBF700D",
+      "romID": 15923,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "E755DD51",
+      "romID": 15924,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "86224D86",
+      "romID": 15925,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "92B6F255",
+      "romID": 15926,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "E9742041",
+      "romID": 15927,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "10BE1D93",
+      "romID": 15928,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "2C6CBD77",
+      "romID": 15929,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "400F4BA7",
+      "romID": 15930,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "8AED2090",
+      "romID": 15931,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "E389D7E7",
+      "romID": 15932,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "41C5FB4F",
+      "romID": 15933,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "BC4D9B20",
+      "romID": 15934,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "58E297DF",
+      "romID": 15935,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "35B995EF",
+      "romID": 15936,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "D49F8444",
+      "romID": 15937,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "4D89E66B",
+      "romID": 15938,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "F1B72CDD",
+      "romID": 15939,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "9970C422",
+      "romID": 15940,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "C9A57E07",
+      "romID": 15941,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "7F112CD8",
+      "romID": 15942,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "4735FEE6",
+      "romID": 15943,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "45C8B5B7",
+      "romID": 15944,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "4FF1D83F",
+      "romID": 15945,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "7CD8169E",
+      "romID": 15946,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "E833067E",
+      "romID": 15947,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "B3C05418",
+      "romID": 15948,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "0677C210",
+      "romID": 15949,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "1A3DA8C5",
+      "romID": 15950,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "8C822884",
+      "romID": 15951,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "AC5BC26A",
+      "romID": 15952,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "0158DC53",
+      "romID": 15953,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "1F07577F",
+      "romID": 15954,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "8C64445E",
+      "romID": 15955,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "069C27C1",
+      "romID": 15956,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "707017E5",
+      "romID": 15957,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "EAC8DED6",
+      "romID": 15958,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "60AF0F76",
+      "romID": 15959,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "EAA2ACB7",
+      "romID": 15960,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "E3E8421E",
+      "romID": 15961,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "B2E7CC49",
+      "romID": 15962,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "459B891C",
+      "romID": 15963,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "66A388C3",
+      "romID": 15964,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "2737F92E",
+      "romID": 15965,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "975693CE",
+      "romID": 15966,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "B1E268DA",
+      "romID": 15967,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "F5C3C54F",
+      "romID": 15968,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "B362B705",
+      "romID": 15969,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "81C9662B",
+      "romID": 15970,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "10E0BA69",
+      "romID": 15971,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "4052E845",
+      "romID": 15972,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "BFF227C6",
+      "romID": 15973,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "0CF2ACBE",
+      "romID": 15974,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "42E3EFDC",
+      "romID": 15975,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "5D09236F",
+      "romID": 15976,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "321BB6BD",
+      "romID": 15977,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "DE27357B",
+      "romID": 15978,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "63FBF497",
+      "romID": 15979,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "1EFA9D53",
+      "romID": 15980,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "D37A37C6",
+      "romID": 15981,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "CF1FF00A",
+      "romID": 15982,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "9EDDEB3D",
+      "romID": 15983,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "D7B4FEBF",
+      "romID": 15984,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "61C60C35",
+      "romID": 15985,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "CAA044A1",
+      "romID": 15986,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "017410AE",
+      "romID": 15987,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "8B723D01",
+      "romID": 15988,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "4A3225C0",
+      "romID": 15989,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "4AA03E4E",
+      "romID": 15990,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "A76C4A29",
+      "romID": 15991,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "312FA0F2",
+      "romID": 15992,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "0FEAA8BF",
+      "romID": 15993,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "FD2B35E3",
+      "romID": 15994,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "409E5D14",
+      "romID": 15995,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "D10E103A",
+      "romID": 15996,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "8239DD17",
+      "romID": 15997,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "4646C694",
+      "romID": 15998,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "0CA5BB64",
+      "romID": 15999,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "BEFB6FAE",
+      "romID": 16000,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "13E7B519",
+      "romID": 16001,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "C7B6435E",
+      "romID": 16002,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "F5D7B948",
+      "romID": 16003,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "81ED5335",
+      "romID": 16004,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "F3AF46CD",
+      "romID": 16005,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "1F86237B",
+      "romID": 16006,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "F842240B",
+      "romID": 16007,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "C3D6A5D4",
+      "romID": 16008,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "C4728225",
+      "romID": 16009,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "C61ED2ED",
+      "romID": 16010,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "64446B77",
+      "romID": 16011,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "3ED83362",
+      "romID": 16012,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "A582F45A",
+      "romID": 16013,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "D4DC5188",
+      "romID": 16014,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "DD10DD1A",
+      "romID": 16015,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "95B0EA2B",
+      "romID": 16016,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "5E246938",
+      "romID": 16017,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "74C65A49",
+      "romID": 16018,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "08F78C70",
+      "romID": 16019,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "C11E4BA1",
+      "romID": 16020,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "4385E366",
+      "romID": 16021,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "5E2966F1",
+      "romID": 16022,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "F9F2BCEB",
+      "romID": 16023,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "7222EBB3",
+      "romID": 16024,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "3575A030",
+      "romID": 16025,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "B4FFB6CE",
+      "romID": 16026,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "649607D1",
+      "romID": 16027,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "ADF6476C",
+      "romID": 16028,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "C6AAC589",
+      "romID": 16029,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "20D1AD4C",
+      "romID": 16030,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "D1E66017",
+      "romID": 16031,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "1A7A2BEC",
+      "romID": 16032,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "DBC4340C",
+      "romID": 16033,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "CCF52828",
+      "romID": 16034,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "00F225AC",
+      "romID": 16035,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "9BA5A063",
+      "romID": 16036,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "077084A6",
+      "romID": 16037,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "F7775A09",
+      "romID": 16038,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "90F5C2B7",
+      "romID": 16039,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "408CF5C3",
+      "romID": 16040,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "FE52F7E1",
+      "romID": 16041,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "FA3024AF",
+      "romID": 16042,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "98D502CD",
+      "romID": 16043,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "7E9A8D32",
+      "romID": 16044,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "B467432E",
+      "romID": 16045,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "D45CB46F",
+      "romID": 16046,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "A8731CB4",
+      "romID": 16047,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "28C4A006",
+      "romID": 16048,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "86151BF1",
+      "romID": 16049,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "F8BEFF56",
+      "romID": 16050,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "3E30D365",
+      "romID": 16051,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "44E3BFFF",
+      "romID": 16052,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "97ADD5BD",
+      "romID": 16053,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "ACD9F5FC",
+      "romID": 16054,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "365305A2",
+      "romID": 16055,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "D4E4B4E8",
+      "romID": 16056,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "E56023A0",
+      "romID": 16057,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "0C1DEB47",
+      "romID": 16058,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "776FF6FF",
+      "romID": 16059,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "BDC8F02C",
+      "romID": 16060,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "13BDF374",
+      "romID": 16061,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "69796E93",
+      "romID": 16062,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "4F327B3A",
+      "romID": 16063,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "8FDAA9BB",
+      "romID": 16064,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "9B1C96C0",
+      "romID": 16065,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "44F4FA05",
+      "romID": 16066,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "43B1B672",
+      "romID": 16067,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "AD217654",
+      "romID": 16068,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "43225612",
+      "romID": 16069,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "BAAC59C0",
+      "romID": 16070,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "E0639CA2",
+      "romID": 16071,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "61BA8199",
+      "romID": 16072,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "7672EFA5",
+      "romID": 16073,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "BF2CBD3A",
+      "romID": 16074,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "CE8333C6",
+      "romID": 16075,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "BA4E9FD0",
+      "romID": 16076,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "FB1EA6DF",
+      "romID": 16077,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "84CD103A",
+      "romID": 16078,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "4DD4E4A5",
+      "romID": 16079,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "21283B14",
+      "romID": 16080,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "046A48DE",
+      "romID": 16081,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "50217C80",
+      "romID": 16082,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "883E33DB",
+      "romID": 16083,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "1BF92520",
+      "romID": 16084,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "253512CF",
+      "romID": 16085,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "B496DE28",
+      "romID": 16086,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "2E2EA687",
+      "romID": 16087,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "3FB045C2",
+      "romID": 16088,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "BD9EECF4",
+      "romID": 16089,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "F39E4BF2",
+      "romID": 16090,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "5BC0DBB8",
+      "romID": 16091,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "FF634B28",
+      "romID": 16092,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "B2FE74D8",
+      "romID": 16093,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "250E3EC3",
+      "romID": 16094,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "B97B735D",
+      "romID": 16095,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "9C3973A4",
+      "romID": 16096,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "91A144B8",
+      "romID": 16097,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "813A7D62",
+      "romID": 16098,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "06918C17",
+      "romID": 16099,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "6D8C2206",
+      "romID": 16100,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "81F939DE",
+      "romID": 16101,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "7CD40BEA",
+      "romID": 16102,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "F8AC454A",
+      "romID": 16103,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "BFD24BE8",
+      "romID": 16104,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "D6A3B324",
+      "romID": 16105,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "408B1CDB",
+      "romID": 16106,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "1ADE9488",
+      "romID": 16107,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "73F948B1",
+      "romID": 16108,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "B12C1BC1",
+      "romID": 16109,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "1AAF7707",
+      "romID": 16110,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "9CBF44D3",
+      "romID": 16111,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "35BFF1FD",
+      "romID": 16112,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "7753A296",
+      "romID": 16113,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "67C309C6",
+      "romID": 16114,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "B9075385",
+      "romID": 16115,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "2EBB90A3",
+      "romID": 16116,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "172C5DBB",
+      "romID": 16117,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "65B64413",
+      "romID": 16118,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "96A42431",
+      "romID": 16119,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "03163D7A",
+      "romID": 16120,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "D783C244",
+      "romID": 16121,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "DC678F6D",
+      "romID": 16122,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "CD07462F",
+      "romID": 16123,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "E439B101",
+      "romID": 16124,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "1318E923",
+      "romID": 16125,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "2EFCB6EE",
+      "romID": 16126,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "17DA0354",
+      "romID": 16127,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "7A6027B8",
+      "romID": 16128,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "13746716",
+      "romID": 16129,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "C579F45E",
+      "romID": 16130,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "2AB26380",
+      "romID": 16131,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "0EBAA4A8",
+      "romID": 16132,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "5F09FA41",
+      "romID": 16133,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "F024C1A1",
+      "romID": 16134,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "E869EFB1",
+      "romID": 16135,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "A80D18AA",
+      "romID": 16136,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "C593D31C",
+      "romID": 16137,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "D012A47A",
+      "romID": 16138,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "538AAA5D",
+      "romID": 16139,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "B9CE9051",
+      "romID": 16140,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "97FC42D2",
+      "romID": 16141,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "CC73F3A9",
+      "romID": 16142,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "AFFB4B00",
+      "romID": 16143,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "514C53E2",
+      "romID": 16144,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "4B195FC0",
+      "romID": 16145,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "41858F6F",
+      "romID": 16146,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "4ABA1D6A",
+      "romID": 16147,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "6CF7A4DF",
+      "romID": 16148,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "A4FBF9A9",
+      "romID": 16149,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "13795DCA",
+      "romID": 16150,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "EBABBC70",
+      "romID": 16151,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "87B636A2",
+      "romID": 16152,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "01E719C8",
+      "romID": 16153,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "76120E96",
+      "romID": 16154,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "AB0D1269",
+      "romID": 16155,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "0EAA4740",
+      "romID": 16156,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "1FDC66B0",
+      "romID": 16157,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "10829EA1",
+      "romID": 16158,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "4602584F",
+      "romID": 16159,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "5A652458",
+      "romID": 16160,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "E040F0DA",
+      "romID": 16161,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "5659F379",
+      "romID": 16162,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "A2EC8C67",
+      "romID": 16163,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "A2990031",
+      "romID": 16164,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "25DFE62A",
+      "romID": 16165,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "0464ACA4",
+      "romID": 16166,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "7A33B0CB",
+      "romID": 16167,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "DCB76FB7",
+      "romID": 16168,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "98D224A5",
+      "romID": 16169,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "9177088C",
+      "romID": 16170,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "56164B00",
+      "romID": 16171,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "512B7599",
+      "romID": 16172,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "76F2BED8",
+      "romID": 16173,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "894686F0",
+      "romID": 16174,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "7C6B0646",
+      "romID": 16175,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "B95E25C9",
+      "romID": 16176,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "317C9491",
+      "romID": 16177,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "35CBD237",
+      "romID": 16178,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "982242D3",
+      "romID": 16179,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "A9804DCC",
+      "romID": 16180,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "73DC0DD8",
+      "romID": 16181,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "5FF71877",
+      "romID": 16182,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "57FFAD7A",
+      "romID": 16183,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "C287343D",
+      "romID": 16184,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "67A9860B",
+      "romID": 16185,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "1E740145",
+      "romID": 16186,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "4C4CAAD8",
+      "romID": 16187,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "D3F300AC",
+      "romID": 16188,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "C632E5AF",
+      "romID": 16189,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "EF887533",
+      "romID": 16190,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "1312CF22",
+      "romID": 16191,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "4608F53A",
+      "romID": 16192,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "5FE351B8",
+      "romID": 16193,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "70155B5B",
+      "romID": 16194,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "ADFDE883",
+      "romID": 16195,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "CA72973C",
+      "romID": 16196,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "860E749A",
+      "romID": 16197,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "DC9F02DB",
+      "romID": 16198,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "202ABAA8",
+      "romID": 16199,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "30006EBD",
+      "romID": 16200,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "B2DD857F",
+      "romID": 16201,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "5F9B9A48",
+      "romID": 16202,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "E32F0B1C",
+      "romID": 16203,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "11194414",
+      "romID": 16204,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "EEED1130",
+      "romID": 16205,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "D98C623C",
+      "romID": 16206,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "054F5D53",
+      "romID": 16207,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "B36AB75C",
+      "romID": 16208,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "A8BFDBD6",
+      "romID": 16209,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "27E59E35",
+      "romID": 16210,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "8352B1D0",
+      "romID": 16211,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "70680706",
+      "romID": 16212,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "4D0E5273",
+      "romID": 16213,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "C7CA517F",
+      "romID": 16214,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "EFE850E5",
+      "romID": 16215,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "FDEED51D",
+      "romID": 16216,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "AF8F3371",
+      "romID": 16217,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "F035C737",
+      "romID": 16218,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "01BC1604",
+      "romID": 16219,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "46924DC3",
+      "romID": 16220,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "81F0C3CF",
+      "romID": 16221,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "58037BC6",
+      "romID": 16222,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "A33EB522",
+      "romID": 16223,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "D8D2EFD7",
+      "romID": 16224,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "841EDBC0",
+      "romID": 16225,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "E2E21B72",
+      "romID": 16226,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "6BD2ACCB",
+      "romID": 16227,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "4DEA40BA",
+      "romID": 16228,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "39790728",
+      "romID": 16229,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "B58AE71D",
+      "romID": 16230,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "AF4A9CD7",
+      "romID": 16231,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "360C1B20",
+      "romID": 16232,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "47E0A64E",
+      "romID": 16233,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "BA3554BC",
+      "romID": 16234,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "39D01C8C",
+      "romID": 16235,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "246F0BDA",
+      "romID": 16236,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "5C25E934",
+      "romID": 16237,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "3DFEEB77",
+      "romID": 16238,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "D03CDB53",
+      "romID": 16239,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "9DCDC894",
+      "romID": 16240,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "9BFC279C",
+      "romID": 16241,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "A0B54CBC",
+      "romID": 16242,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "A243816D",
+      "romID": 16243,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "3519C422",
+      "romID": 16244,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "DF3ACF59",
+      "romID": 16245,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "1C07B337",
+      "romID": 16246,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "AF235FDF",
+      "romID": 16247,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "D57F8BA7",
+      "romID": 16248,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "7B1BF89C",
+      "romID": 16249,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "CCB21F98",
+      "romID": 16250,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "8DB60749",
+      "romID": 16251,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "3C517975",
+      "romID": 16252,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "6C6F4B89",
+      "romID": 16253,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "45547390",
+      "romID": 16254,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "6520304D",
+      "romID": 16255,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "062D439C",
+      "romID": 16256,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "070A1CEB",
+      "romID": 16257,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "6091C36E",
+      "romID": 16258,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "390918C6",
+      "romID": 16259,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "5F553E29",
+      "romID": 16260,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "E24AC6B2",
+      "romID": 16261,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "48467542",
+      "romID": 16262,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "E10A25C0",
+      "romID": 16263,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "9821D0A3",
+      "romID": 16264,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "E5517B77",
+      "romID": 16265,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "96D8440C",
+      "romID": 16266,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "1D08828C",
+      "romID": 16267,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "A427814A",
+      "romID": 16268,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "AB12849A",
+      "romID": 16269,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "F50BE478",
+      "romID": 16270,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "61E9C309",
+      "romID": 16271,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "D13AECDC",
+      "romID": 16272,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "E72F8A36",
+      "romID": 16273,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "B9512F5E",
+      "romID": 16274,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "E0665F06",
+      "romID": 16275,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "66AA3C64",
+      "romID": 16276,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "48F1A42E",
+      "romID": 16277,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "B0416C60",
+      "romID": 16278,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "6A5CF104",
+      "romID": 16279,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "4FEF37C8",
+      "romID": 16280,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "33B1979F",
+      "romID": 16281,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "349BB68D",
+      "romID": 16282,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "C642FDF4",
+      "romID": 16283,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "1B569DC2",
+      "romID": 16284,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "880BF311",
+      "romID": 16285,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "B599B9F9",
+      "romID": 16286,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "10EC03F3",
+      "romID": 16287,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "70EDF964",
+      "romID": 16288,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "22E6FC04",
+      "romID": 16289,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "1BF67A07",
+      "romID": 16290,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "EA6E421A",
+      "romID": 16291,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "FD4F5A01",
+      "romID": 16292,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "E98EE370",
+      "romID": 16293,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "412C4D60",
+      "romID": 16294,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "D6A880A4",
+      "romID": 16295,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "FB55C785",
+      "romID": 16296,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "DD19B2B3",
+      "romID": 16297,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "9CF552C2",
+      "romID": 16298,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "FBDD4520",
+      "romID": 16299,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "74CEE0A7",
+      "romID": 16300,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "2269ED6B",
+      "romID": 16301,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "5D30BEFB",
+      "romID": 16302,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "963F4969",
+      "romID": 16303,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "1AA628B0",
+      "romID": 16304,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "FC43DF2D",
+      "romID": 16305,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "D351B242",
+      "romID": 16306,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "46447E7A",
+      "romID": 16307,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "BB43F0DE",
+      "romID": 16308,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "98D49170",
+      "romID": 16309,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "2E730A91",
+      "romID": 16310,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "1B1754CB",
+      "romID": 16311,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "5F0BD984",
+      "romID": 16312,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "E91AED05",
+      "romID": 16313,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "7867DA3A",
+      "romID": 16314,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "8D40D64F",
+      "romID": 16315,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "6A382B60",
+      "romID": 16316,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "7B2E416D",
+      "romID": 16317,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "F73F6BEC",
+      "romID": 16318,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "250111DF",
+      "romID": 16319,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "FAC29677",
+      "romID": 16320,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "C6D4A240",
+      "romID": 16321,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "96947F57",
+      "romID": 16322,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "BDDBB763",
+      "romID": 16323,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "B389D036",
+      "romID": 16324,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "012591F9",
+      "romID": 16325,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "BAD30FFA",
+      "romID": 16326,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "A33D5803",
+      "romID": 16327,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "5F51983B",
+      "romID": 16328,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "39BE80EC",
+      "romID": 16329,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "48AD505D",
+      "romID": 16330,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "EB7E36C3",
+      "romID": 16331,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "2351CE61",
+      "romID": 16332,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "570B5024",
+      "romID": 16333,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "0655074D",
+      "romID": 16334,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "6F311C83",
+      "romID": 16335,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "B790E3B4",
+      "romID": 16336,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "23A9616D",
+      "romID": 16337,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "33CD2B65",
+      "romID": 16338,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "4291C8AB",
+      "romID": 16339,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "BEF9A4F4",
+      "romID": 16340,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "920A3031",
+      "romID": 16341,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "21845D61",
+      "romID": 16342,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "7C982C59",
+      "romID": 16343,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "2A1DA08C",
+      "romID": 16344,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "36248F90",
+      "romID": 16345,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "95513985",
+      "romID": 16346,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "D0EE6434",
+      "romID": 16347,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "CCD73738",
+      "romID": 16348,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "863E0950",
+      "romID": 16349,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "EA2E48C0",
+      "romID": 16350,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "CDF5678F",
+      "romID": 16351,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "DA4AB3CD",
+      "romID": 16352,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "B5AE351D",
+      "romID": 16353,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "42E27845",
+      "romID": 16354,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "A82F05F0",
+      "romID": 16355,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "4762062A",
+      "romID": 16356,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "731FA4A1",
+      "romID": 16357,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "F2AF886E",
+      "romID": 16358,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "175C7E63",
+      "romID": 16359,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "7AE5E248",
+      "romID": 16360,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "5D8BF68B",
+      "romID": 16361,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "83E7B8AE",
+      "romID": 16362,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "8641A2AB",
+      "romID": 16363,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "D15F5C3C",
+      "romID": 16364,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "CAE883C5",
+      "romID": 16365,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "05650B7A",
+      "romID": 16366,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "14DBCE4A",
+      "romID": 16367,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "5F293E4C",
+      "romID": 16368,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "CDAD7E6B",
+      "romID": 16369,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "C185C819",
+      "romID": 16370,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "F0FF078E",
+      "romID": 16371,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "2D965364",
+      "romID": 16372,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "BF3E3FA4",
+      "romID": 16373,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "2AF4427F",
+      "romID": 16374,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "B0B5E3C9",
+      "romID": 16375,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "F9872055",
+      "romID": 16376,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "F9D60510",
+      "romID": 16377,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "3BF46DCE",
+      "romID": 16378,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "3D36135B",
+      "romID": 16379,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "F1ECC4DF",
+      "romID": 16380,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "05CC7369",
+      "romID": 16381,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "131F36A6",
+      "romID": 16382,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "87A281AE",
+      "romID": 16383,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "E1FDC787",
+      "romID": 16384,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "BD556381",
+      "romID": 16385,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "00419DA3",
+      "romID": 16386,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "792DF93B",
+      "romID": 16387,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "D31BD910",
+      "romID": 16388,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "4F2561D5",
+      "romID": 16389,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "5C218C6A",
+      "romID": 16390,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "FD234CCD",
+      "romID": 16391,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "E4F50206",
+      "romID": 16392,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "6C415016",
+      "romID": 16393,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "2C06BB64",
+      "romID": 16394,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "665D7DF9",
+      "romID": 16395,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "E8182B90",
+      "romID": 16396,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "E62EA1BB",
+      "romID": 16397,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "725E0A18",
+      "romID": 16398,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "C7862EA3",
+      "romID": 16399,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "4E1CC833",
+      "romID": 16400,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "ABE9C415",
+      "romID": 16401,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "E89D1E66",
+      "romID": 16402,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "7F45719B",
+      "romID": 16403,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "8C2670DE",
+      "romID": 16404,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "30CF37D0",
+      "romID": 16405,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "5AA0F3A0",
+      "romID": 16406,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "14744883",
+      "romID": 16407,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "8C5C93B8",
+      "romID": 16408,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "6E3621D5",
+      "romID": 16409,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "7EF8B162",
+      "romID": 16410,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "9778C181",
+      "romID": 16411,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "C4820A03",
+      "romID": 16412,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "7E6BEF15",
+      "romID": 16413,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "F60EF143",
+      "romID": 16414,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "DA1440C9",
+      "romID": 16415,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "866ED9D0",
+      "romID": 16416,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "1CFD0383",
+      "romID": 16417,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "6F90B502",
+      "romID": 16418,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "B813CF0D",
+      "romID": 16419,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "03405102",
+      "romID": 16420,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "1B69241F",
+      "romID": 16421,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "3225BAAF",
+      "romID": 16422,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "EA9C4878",
+      "romID": 16423,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "ED10BC9E",
+      "romID": 16424,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "A4F2F011",
+      "romID": 16425,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "BD1B9A04",
+      "romID": 16426,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "C9FC876D",
+      "romID": 16427,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "76E6D20D",
+      "romID": 16428,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "DCFFA327",
+      "romID": 16429,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "F6B6A9D8",
+      "romID": 16430,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "1ACBE608",
+      "romID": 16431,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "31449113",
+      "romID": 16432,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "8E5E13BA",
+      "romID": 16433,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "CF30ACEC",
+      "romID": 16434,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "184018F9",
+      "romID": 16435,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "4CF676B3",
+      "romID": 16436,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "A605B65B",
+      "romID": 16437,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "17BE551C",
+      "romID": 16438,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "85B23606",
+      "romID": 16439,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "1B6585E7",
+      "romID": 16440,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "AA0D4387",
+      "romID": 16441,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "3A235FB9",
+      "romID": 16442,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "CBF87C14",
+      "romID": 16443,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "630F07C6",
+      "romID": 16444,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "2C48E712",
+      "romID": 16445,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "A154433A",
+      "romID": 16446,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "796882B8",
+      "romID": 16447,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "DECDF740",
+      "romID": 16448,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "A0CF4366",
+      "romID": 16449,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "DECCC874",
+      "romID": 16450,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "04F02687",
+      "romID": 16451,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "A1F1CFE7",
+      "romID": 16452,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "72253BDB",
+      "romID": 16453,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "F27C576A",
+      "romID": 16454,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "DB124BBB",
+      "romID": 16455,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "5BAF53D7",
+      "romID": 16456,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "83BB2799",
+      "romID": 16457,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "0053BFD6",
+      "romID": 16458,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "E04FFC2B",
+      "romID": 16459,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "F653C508",
+      "romID": 16460,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "1F6E574A",
+      "romID": 16461,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "623A920F",
+      "romID": 16462,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "84A5A2DC",
+      "romID": 16463,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "3599A3FD",
+      "romID": 16464,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "EB8F4374",
+      "romID": 16465,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "9625C434",
+      "romID": 16466,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "70626304",
+      "romID": 16467,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "4E384EF0",
+      "romID": 16468,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "AD6C2050",
+      "romID": 16469,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "D97D1699",
+      "romID": 16470,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "9BB3B180",
+      "romID": 16471,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "B1DE7D5E",
+      "romID": 16472,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "25AFB4F7",
+      "romID": 16473,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "81B7725D",
+      "romID": 16474,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "77B416E4",
+      "romID": 16475,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "453C405E",
+      "romID": 16476,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "2D5B7A11",
+      "romID": 16477,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "EC229156",
+      "romID": 16478,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "9FE71002",
+      "romID": 16479,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "E35E25FB",
+      "romID": 16480,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "0ABED379",
+      "romID": 16481,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "5545E909",
+      "romID": 16482,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "87BBCF2A",
+      "romID": 16483,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "291A3E4B",
+      "romID": 16484,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "4E614548",
+      "romID": 16485,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "D0E7B466",
+      "romID": 16486,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "26F64B2A",
+      "romID": 16487,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "F4ABEDBA",
+      "romID": 16488,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "98794702",
+      "romID": 16489,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "D91B52B8",
+      "romID": 16490,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "B5EF97C6",
+      "romID": 16491,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "8A1B19AD",
+      "romID": 16492,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "1EA07AF2",
+      "romID": 16493,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "7CFADC16",
+      "romID": 16494,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "AB2ABC8E",
+      "romID": 16495,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "56CFF3F1",
+      "romID": 16496,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "25E2F9D2",
+      "romID": 16497,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "13F924D2",
+      "romID": 16498,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "E7F48D30",
+      "romID": 16499,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "CEE98813",
+      "romID": 16500,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "2CF6926C",
+      "romID": 16501,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "1CF3238B",
+      "romID": 16502,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "0AEF5B1F",
+      "romID": 16503,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "E9829B22",
+      "romID": 16504,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "85BCC1C7",
+      "romID": 16505,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "8AA6A1DD",
+      "romID": 16506,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "A45DA893",
+      "romID": 16507,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "F2363A4A",
+      "romID": 16508,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "90FB8818",
+      "romID": 16509,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "046E3945",
+      "romID": 16510,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "CA323B3E",
+      "romID": 16511,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "CA534B1A",
+      "romID": 16512,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "0460611C",
+      "romID": 16513,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "22D77E6D",
+      "romID": 16514,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "4D3DDD7C",
+      "romID": 16515,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "8837E896",
+      "romID": 16516,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "DA9E25AA",
+      "romID": 16517,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "8D46F4DA",
+      "romID": 16518,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "EA342ED8",
+      "romID": 16519,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "E649F784",
+      "romID": 16520,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "D09B1EF1",
+      "romID": 16521,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "7362C3F4",
+      "romID": 16522,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "94CDCE8D",
+      "romID": 16523,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "3FB6D92E",
+      "romID": 16524,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "B9709A99",
+      "romID": 16525,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "0CD540D4",
+      "romID": 16526,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "A5D29735",
+      "romID": 16527,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "BA7A870B",
+      "romID": 16528,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "23534949",
+      "romID": 16529,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "CF890EED",
+      "romID": 16530,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "7B31DEEF",
+      "romID": 16531,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "448341F6",
+      "romID": 16532,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "EC8E5783",
+      "romID": 16533,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "98B4AA1B",
+      "romID": 16534,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "2A60EBE9",
+      "romID": 16535,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "B2233E87",
+      "romID": 16536,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "1B7C96C0",
+      "romID": 16537,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "81A2C800",
+      "romID": 16538,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "391866A1",
+      "romID": 16539,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "EFFC0FA6",
+      "romID": 16540,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "55934D1B",
+      "romID": 16541,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "631CC8E9",
+      "romID": 16542,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "9BDC230C",
+      "romID": 16543,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "BC37401A",
+      "romID": 16544,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "CE36E6CC",
+      "romID": 16545,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "21A0E749",
+      "romID": 16546,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "B8E7668A",
+      "romID": 16547,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "F390D406",
+      "romID": 16548,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "7A94FD49",
+      "romID": 16549,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "3AF7E74E",
+      "romID": 16550,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "EE1638AC",
+      "romID": 16551,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "2CFC9F61",
+      "romID": 16552,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "F516E7D9",
+      "romID": 16553,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "AA68A92E",
+      "romID": 16554,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "22E1F04A",
+      "romID": 16555,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "E487088C",
+      "romID": 16556,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "248CD09E",
+      "romID": 16557,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "1AFCC1DA",
+      "romID": 16558,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "755D0B8A",
+      "romID": 16559,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "F764005E",
+      "romID": 16560,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "56976261",
+      "romID": 16561,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "AFFD56BC",
+      "romID": 16562,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "83B6B6BA",
+      "romID": 16563,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "DE48DCE3",
+      "romID": 16564,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "61276D21",
+      "romID": 16565,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "3F848A92",
+      "romID": 16566,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "0E33FC75",
+      "romID": 16567,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "70483D03",
+      "romID": 16568,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "FBBB5B97",
+      "romID": 16569,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "10FEDB8F",
+      "romID": 16570,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "60D4CEDB",
+      "romID": 16571,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "5DE7D917",
+      "romID": 16572,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "E3C65277",
+      "romID": 16573,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "B6EA5016",
+      "romID": 16574,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "0CAA0593",
+      "romID": 16575,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "4967C9F9",
+      "romID": 16576,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "7F891DFC",
+      "romID": 16577,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "15357DDE",
+      "romID": 16578,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "BBFAAD77",
+      "romID": 16579,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "A7CACD59",
+      "romID": 16580,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "679557BC",
+      "romID": 16581,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "72F11771",
+      "romID": 16582,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "B97CCA1C",
+      "romID": 16583,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "F015C2AD",
+      "romID": 16584,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "68C70362",
+      "romID": 16585,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "6A1A4579",
+      "romID": 16586,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "DE59A3A3",
+      "romID": 16587,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "741EB624",
+      "romID": 16588,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "F25F1E49",
+      "romID": 16589,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "51D9A84A",
+      "romID": 16590,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "CA2BF99D",
+      "romID": 16591,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "E5FDD28B",
+      "romID": 16592,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "4BFE045C",
+      "romID": 16593,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "70C3428D",
+      "romID": 16594,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "224FF103",
+      "romID": 16595,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "2ADB0364",
+      "romID": 16596,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "52C7252B",
+      "romID": 16597,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "237076A4",
+      "romID": 16598,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "6D0CBCB2",
+      "romID": 16599,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "BEB715DC",
+      "romID": 16600,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "C8F8C0E0",
+      "romID": 16601,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "5696A5BC",
+      "romID": 16602,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "B5E09338",
+      "romID": 16603,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "1B86E623",
+      "romID": 16604,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "238BF5DB",
+      "romID": 16605,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "1F14EFC6",
+      "romID": 16606,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "17BED25F",
+      "romID": 16607,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "7BA49EDB",
+      "romID": 16608,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "140A284C",
+      "romID": 16609,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "2997B7D4",
+      "romID": 16610,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "1D8EE010",
+      "romID": 16611,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "A3CF6E9C",
+      "romID": 16612,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "1E2F74CF",
+      "romID": 16613,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "DDD02BA4",
+      "romID": 16614,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "12E35994",
+      "romID": 16615,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "D14B811B",
+      "romID": 16616,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "DB0BE0C2",
+      "romID": 16617,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "F126918B",
+      "romID": 16618,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "C4B4E112",
+      "romID": 16619,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "E051EA62",
+      "romID": 16620,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "DD82C401",
+      "romID": 16621,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "1A5D4412",
+      "romID": 16622,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "E43E853D",
+      "romID": 16623,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "F11060A5",
+      "romID": 16624,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "1CCBC782",
+      "romID": 16625,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "10BB359B",
+      "romID": 16626,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "CAE0E3A6",
+      "romID": 16627,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "24A7F28C",
+      "romID": 16628,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "79EBA28A",
+      "romID": 16629,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "775BC464",
+      "romID": 16630,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "7F1DC0AA",
+      "romID": 16631,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "F664EB6C",
+      "romID": 16632,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "2B8C8CCE",
+      "romID": 16633,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "0273E564",
+      "romID": 16634,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "2307B905",
+      "romID": 16635,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "E09BBD70",
+      "romID": 16636,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "C76558DF",
+      "romID": 16637,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "5D162D21",
+      "romID": 16638,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "CD7EEEB7",
+      "romID": 16639,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "48993DC3",
+      "romID": 16640,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "D51EE8C2",
+      "romID": 16641,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "91354820",
+      "romID": 16642,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "12AD6178",
+      "romID": 16643,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "B804A105",
+      "romID": 16644,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "D055A462",
+      "romID": 16645,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "36459B59",
+      "romID": 16646,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "45B3A34B",
+      "romID": 16647,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "1BD9FEF1",
+      "romID": 16648,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "4B07A105",
+      "romID": 16649,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "6AB6A8DA",
+      "romID": 16650,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "FEBCFD06",
+      "romID": 16651,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "04EF4899",
+      "romID": 16652,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "7BF477E8",
+      "romID": 16653,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "3EF4135D",
+      "romID": 16654,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "08ECE367",
+      "romID": 16655,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "54AB3BEB",
+      "romID": 16656,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "4BD6667D",
+      "romID": 16657,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "30D59F2F",
+      "romID": 16658,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "B4247D98",
+      "romID": 16659,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "B66FB80D",
+      "romID": 16660,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "E8D10DB9",
+      "romID": 16661,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "FE3E7E4F",
+      "romID": 16662,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "DB753224",
+      "romID": 16663,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "A60D8619",
+      "romID": 16664,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "DCF6E8B2",
+      "romID": 16665,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "78C2F046",
+      "romID": 16666,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "FE898CC9",
+      "romID": 16667,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "B1D15D0F",
+      "romID": 16668,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "2148D56D",
+      "romID": 16669,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "AB9FED30",
+      "romID": 16670,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "3B3231ED",
+      "romID": 16671,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "76DF2AE2",
+      "romID": 16672,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "FAB33CC2",
+      "romID": 16673,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "6240F579",
+      "romID": 16674,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "A0837741",
+      "romID": 16675,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "936B85F7",
+      "romID": 16676,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "42DC03E4",
+      "romID": 16677,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "A8DF1C4C",
+      "romID": 16678,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "6A70791B",
+      "romID": 16679,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "11CE1F9E",
+      "romID": 16680,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "08C2AF21",
+      "romID": 16681,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "40F17BB3",
+      "romID": 16682,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "23180CF7",
+      "romID": 16683,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "629E5963",
+      "romID": 16684,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "CB5A8B85",
+      "romID": 16685,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "7FC1BDF0",
+      "romID": 16686,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "30B512EE",
+      "romID": 16687,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "50081A0B",
+      "romID": 16688,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "7FFBD1AD",
+      "romID": 16689,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "E5CF560D",
+      "romID": 16690,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "01C22A5D",
+      "romID": 16691,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "42BFB7EB",
+      "romID": 16692,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "B3ABB15E",
+      "romID": 16693,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "23319D0D",
+      "romID": 16694,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "7492B1DE",
+      "romID": 16695,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "8F3F6E4D",
+      "romID": 16696,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "187C6AF6",
+      "romID": 16697,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "C0DCE0E5",
+      "romID": 16698,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "70B0A5D7",
+      "romID": 16699,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "59CCABB2",
+      "romID": 16700,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "3D239046",
+      "romID": 16701,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "F509145F",
+      "romID": 16702,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "6EF7104A",
+      "romID": 16703,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "7F96E663",
+      "romID": 16704,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "715158A9",
+      "romID": 16705,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "254A4972",
+      "romID": 16706,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "AA941CBC",
+      "romID": 16707,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "DE50CA8E",
+      "romID": 16708,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "6078B310",
+      "romID": 16709,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "BD89FD09",
+      "romID": 16710,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "38174F40",
+      "romID": 16711,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "A719542E",
+      "romID": 16712,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "14A8064D",
+      "romID": 16713,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "C10268DA",
+      "romID": 16714,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "DFBCC3FA",
+      "romID": 16715,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "36A3AAA4",
+      "romID": 16716,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "33F19AB6",
+      "romID": 16717,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "1AA3A207",
+      "romID": 16718,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "AF6DE3E8",
+      "romID": 16719,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "DD638AF6",
+      "romID": 16720,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "A9E013D8",
+      "romID": 16721,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "0786EA0B",
+      "romID": 16722,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "2BFCAA3E",
+      "romID": 16723,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "AF041BE6",
+      "romID": 16724,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "24431625",
+      "romID": 16725,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "7B852653",
+      "romID": 16726,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "B638B6A3",
+      "romID": 16727,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "8EA4717B",
+      "romID": 16728,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "58A7F7B4",
+      "romID": 16729,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "8FDE18AB",
+      "romID": 16730,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "2A97E6AF",
+      "romID": 16731,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "DCE29C9D",
+      "romID": 16732,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "3529180F",
+      "romID": 16733,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "50FD5D93",
+      "romID": 16734,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "F9CE1AB8",
+      "romID": 16735,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "B2F2A69B",
+      "romID": 16736,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "93BE47CF",
+      "romID": 16737,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "24F87987",
+      "romID": 16738,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "8774BC79",
+      "romID": 16739,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "088BA825",
+      "romID": 16740,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "99C348BA",
+      "romID": 16741,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "AA7006D6",
+      "romID": 16742,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "C4674ADF",
+      "romID": 16743,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "EDB4D4AA",
+      "romID": 16744,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "176B0338",
+      "romID": 16745,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "A6C6305A",
+      "romID": 16746,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "10FA248F",
+      "romID": 16747,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "EB8360E6",
+      "romID": 16748,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "E9FFCB37",
+      "romID": 16749,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "66018ABC",
+      "romID": 16750,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "779C1244",
+      "romID": 16751,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "49DE0062",
+      "romID": 16752,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "7024843A",
+      "romID": 16753,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "23473A8A",
+      "romID": 16754,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "EAE8C000",
+      "romID": 16755,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "EEA19BCE",
+      "romID": 16756,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "4416CE39",
+      "romID": 16757,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "160B7090",
+      "romID": 16758,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "6643A308",
+      "romID": 16759,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "ED0C1303",
+      "romID": 16760,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "081012F0",
+      "romID": 16761,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "F49C3A86",
+      "romID": 16762,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "BD090C67",
+      "romID": 16763,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "D2A9BF92",
+      "romID": 16764,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "96ED2E5D",
+      "romID": 16765,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "CBE2C1F6",
+      "romID": 16766,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "EAD69824",
+      "romID": 16767,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "1C77AD21",
+      "romID": 16768,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "1233A229",
+      "romID": 16769,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "B58E4A81",
+      "romID": 16770,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "F73EC54C",
+      "romID": 16771,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "E490DC4A",
+      "romID": 16772,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "0D486ED5",
+      "romID": 16773,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "94542EAF",
+      "romID": 16774,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "D5A37CAB",
+      "romID": 16775,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "CE0B1FE1",
+      "romID": 16776,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "09FBB30E",
+      "romID": 16777,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "9438F5DD",
+      "romID": 16778,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "E8EE917E",
+      "romID": 16779,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "8135702C",
+      "romID": 16780,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "F067C103",
+      "romID": 16781,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "7B64CD98",
+      "romID": 16782,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "E6C0218B",
+      "romID": 16783,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "2641653F",
+      "romID": 16784,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "CBBF4262",
+      "romID": 16785,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "F361D0BF",
+      "romID": 16786,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "6BC57B2C",
+      "romID": 16787,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "3FE3D63B",
+      "romID": 16788,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "31DE5A94",
+      "romID": 16789,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "06DA3217",
+      "romID": 16790,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "C3655A59",
+      "romID": 16791,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "A8D828A0",
+      "romID": 16792,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "0D7F74BA",
+      "romID": 16793,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "44EE5F20",
+      "romID": 16794,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "30BF8637",
+      "romID": 16795,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "96C01FC6",
+      "romID": 16796,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "1381B313",
+      "romID": 16797,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "B9BC07BC",
+      "romID": 16798,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "B56A8220",
+      "romID": 16799,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "924E57D3",
+      "romID": 16800,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "339594B4",
+      "romID": 16801,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "AF639376",
+      "romID": 16802,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "E9C925B8",
+      "romID": 16803,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "9E470FB9",
+      "romID": 16804,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "67CCB1CA",
+      "romID": 16805,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "9F19D6DF",
+      "romID": 16806,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "E16B102C",
+      "romID": 16807,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "1C0DD42F",
+      "romID": 16808,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "E7CBA1D8",
+      "romID": 16809,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "2453350C",
+      "romID": 16810,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "41AC8003",
+      "romID": 16811,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "C6E3DD23",
+      "romID": 16812,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "2DA36E01",
+      "romID": 16813,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "C5BA7BBF",
+      "romID": 16814,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "FE6F2350",
+      "romID": 16815,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "FDD9A8D2",
+      "romID": 16816,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "EE7D9F4A",
+      "romID": 16817,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "5CB3536A",
+      "romID": 16818,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "0EAC7440",
+      "romID": 16819,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "E32E17E2",
+      "romID": 16820,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "D2ECDDFA",
+      "romID": 16821,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "E164A09F",
+      "romID": 16822,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "EDE636B9",
+      "romID": 16823,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "D9D4C6E2",
+      "romID": 16824,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "5DF382F7",
+      "romID": 16825,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "FE7A7ED1",
+      "romID": 16826,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "74BBA09B",
+      "romID": 16827,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "3C427882",
+      "romID": 16828,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "9D137E7F",
+      "romID": 16829,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "3D8147E6",
+      "romID": 16830,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "29895E3D",
+      "romID": 16831,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "75A96D4E",
+      "romID": 16832,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "79A180E2",
+      "romID": 16833,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "9E57D92E",
+      "romID": 16834,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "E14250AE",
+      "romID": 16835,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "0A44819B",
+      "romID": 16836,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "1DE28BB1",
+      "romID": 16837,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "9D4B447A",
+      "romID": 16838,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "3D9318A7",
+      "romID": 16839,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "95823C43",
+      "romID": 16840,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "6CFC7297",
+      "romID": 16841,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "05A486E9",
+      "romID": 16842,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "5A8ABE51",
+      "romID": 16843,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "D1E2324B",
+      "romID": 16844,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "AA8B19BC",
+      "romID": 16845,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "94E505B2",
+      "romID": 16846,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "9EF5BBD1",
+      "romID": 16847,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "8CA45ACD",
+      "romID": 16848,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "9698BBDE",
+      "romID": 16849,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "C1F0B4E1",
+      "romID": 16850,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "0489FF8E",
+      "romID": 16851,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "E82B8606",
+      "romID": 16852,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "16B2D816",
+      "romID": 16853,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "C05B7A4A",
+      "romID": 16854,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "AEB3F65F",
+      "romID": 16855,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "F0BFAD42",
+      "romID": 16856,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "E6688B66",
+      "romID": 16857,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "904FA047",
+      "romID": 16858,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "0D07D0EF",
+      "romID": 16859,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "A3A724AA",
+      "romID": 16860,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "FAFA5B6F",
+      "romID": 16861,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "1A076F83",
+      "romID": 16862,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "BEC8EB5A",
+      "romID": 16863,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "C334F308",
+      "romID": 16864,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "3D9AD465",
+      "romID": 16865,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "6B5916D2",
+      "romID": 16866,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "1F83BEB2",
+      "romID": 16867,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "D40C76D6",
+      "romID": 16868,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "C6B42B0F",
+      "romID": 16869,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "2E9B4C23",
+      "romID": 16870,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "6C48C06F",
+      "romID": 16871,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "FE236442",
+      "romID": 16872,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "FB36E1F3",
+      "romID": 16873,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "B024882E",
+      "romID": 16874,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "94596174",
+      "romID": 16875,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "11C79320",
+      "romID": 16876,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "13ABC2B2",
+      "romID": 16877,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "4261EA9B",
+      "romID": 16878,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "DFB94F1B",
+      "romID": 16879,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "25B7063E",
+      "romID": 16880,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "56087CFF",
+      "romID": 16881,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "B5804771",
+      "romID": 16882,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "28014BDC",
+      "romID": 16883,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "CD4128D8",
+      "romID": 16884,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "0A62DE34",
+      "romID": 16885,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "0C45B9F7",
+      "romID": 16886,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "ED50E75C",
+      "romID": 16887,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "0A525641",
+      "romID": 16888,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "D48A8B02",
+      "romID": 16889,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "1E0E0831",
+      "romID": 16890,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "C9198E19",
+      "romID": 16891,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "F917E34F",
+      "romID": 16892,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "165E7987",
+      "romID": 16893,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "6DDD1C6D",
+      "romID": 16894,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "83D56F64",
+      "romID": 16895,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "BD74B31E",
+      "romID": 16896,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "97C26818",
+      "romID": 16897,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "B41B77CF",
+      "romID": 16898,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "8C00AD61",
+      "romID": 16899,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "553289B3",
+      "romID": 16900,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "FB599B86",
+      "romID": 16901,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "7ADF232F",
+      "romID": 16902,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "BDBA113E",
+      "romID": 16903,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "303B889F",
+      "romID": 16904,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "FCCBF69B",
+      "romID": 16905,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "2884C6D1",
+      "romID": 16906,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "5AA53CBC",
+      "romID": 16907,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "505314B6",
+      "romID": 16908,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "425E6A87",
+      "romID": 16909,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "13C181A4",
+      "romID": 16910,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "61DE6FE0",
+      "romID": 16911,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "3AB44D46",
+      "romID": 16912,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "17255224",
+      "romID": 16913,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "E6669A61",
+      "romID": 16914,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "A73ABD27",
+      "romID": 16915,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "CC8B2B69",
+      "romID": 16916,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "A948AB7E",
+      "romID": 16917,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "BC597D48",
+      "romID": 16918,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "8BA7E6C5",
+      "romID": 16919,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "11E9C3F2",
+      "romID": 16920,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "D704784B",
+      "romID": 16921,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "70132168",
+      "romID": 16922,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "5D5C9ADE",
+      "romID": 16923,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "138A104E",
+      "romID": 16924,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "729EDD17",
+      "romID": 16925,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "695CD8B8",
+      "romID": 16926,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "20F168A6",
+      "romID": 16927,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "7F26614E",
+      "romID": 16928,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "51AD7797",
+      "romID": 16929,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "25B7B2AA",
+      "romID": 16930,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "7BDEC762",
+      "romID": 16931,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "D2D2D437",
+      "romID": 16932,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "306D839E",
+      "romID": 16933,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "C9DDAC72",
+      "romID": 16934,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "8329820A",
+      "romID": 16935,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "153A3AFA",
+      "romID": 16936,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "88C8DD94",
+      "romID": 16937,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "1801098B",
+      "romID": 16938,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "74736A80",
+      "romID": 16939,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "BEAFCE84",
+      "romID": 16940,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "4EB4D5E4",
+      "romID": 16941,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "4840348C",
+      "romID": 16942,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "FECF9B94",
+      "romID": 16943,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "8F4E1005",
+      "romID": 16944,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "D737CF3D",
+      "romID": 16945,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "2E6EEC7E",
+      "romID": 16946,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "D02D3282",
+      "romID": 16947,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "77B5B10B",
+      "romID": 16948,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "F839A811",
+      "romID": 16949,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "C74DCB35",
+      "romID": 16950,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "4D47A647",
+      "romID": 16951,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "2232F03D",
+      "romID": 16952,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "9C4DD057",
+      "romID": 16953,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "16EAD64C",
+      "romID": 16954,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "B8C04804",
+      "romID": 16955,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "55915915",
+      "romID": 16956,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "A9A0083D",
+      "romID": 16957,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "EBACFB5A",
+      "romID": 16958,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "C7EE8965",
+      "romID": 16959,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "56512EE5",
+      "romID": 16960,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "FCB86336",
+      "romID": 16961,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "D9503BA5",
+      "romID": 16962,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "C276C220",
+      "romID": 16963,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "2E515F82",
+      "romID": 16964,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "558E35E0",
+      "romID": 16965,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "05F27994",
+      "romID": 16966,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "FE91AB7E",
+      "romID": 16967,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "4D35EBE4",
+      "romID": 16968,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "5FB0C5D4",
+      "romID": 16969,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "7BB60C3F",
+      "romID": 16970,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "FAE3D720",
+      "romID": 16971,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "41FCC497",
+      "romID": 16972,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "5650780B",
+      "romID": 16973,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "80416D0D",
+      "romID": 16974,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "D975E93C",
+      "romID": 16975,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "9700139B",
+      "romID": 16976,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "6511AA61",
+      "romID": 16977,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "CE464F0E",
+      "romID": 16978,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "DEA53D19",
+      "romID": 16979,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "B6626083",
+      "romID": 16980,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "15785956",
+      "romID": 16981,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "9A5723B6",
+      "romID": 16982,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "7B29C209",
+      "romID": 16983,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "0876E992",
+      "romID": 16984,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "A0015440",
+      "romID": 16985,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "EC6CD5F0",
+      "romID": 16986,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "34FB7B27",
+      "romID": 16987,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "85A93F8D",
+      "romID": 16988,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "D444E1F0",
+      "romID": 16989,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "2487049F",
+      "romID": 16990,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "BBAD77A4",
+      "romID": 16991,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "FDF23EFF",
+      "romID": 16992,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "C67DDB14",
+      "romID": 16993,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "BC5A0562",
+      "romID": 16994,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "6ABAB577",
+      "romID": 16995,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "D1C8C1C5",
+      "romID": 16996,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "8EEDFD51",
+      "romID": 16997,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "A6EFEC47",
+      "romID": 16998,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "85C956EF",
+      "romID": 16999,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "4D87235E",
+      "romID": 17000,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "83699E34",
+      "romID": 17001,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "C440F292",
+      "romID": 17002,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "3ACE429B",
+      "romID": 17003,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "965B2628",
+      "romID": 17004,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "64FB13AA",
+      "romID": 17005,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "306861A2",
+      "romID": 17006,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "3D842478",
+      "romID": 17007,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "7E41C8FE",
+      "romID": 17008,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "0E0107F1",
+      "romID": 17009,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "61F90A8A",
+      "romID": 17010,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "0894D8FB",
+      "romID": 17011,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "054CF5F6",
+      "romID": 17012,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "F1E22F43",
+      "romID": 17013,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "3960A00F",
+      "romID": 17014,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "44F66BFF",
+      "romID": 17015,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "77BBD841",
+      "romID": 17016,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "14E3FB7B",
+      "romID": 17017,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "5BB8B2D4",
+      "romID": 17018,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "C972014F",
+      "romID": 17019,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "0EA2AE36",
+      "romID": 17020,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "3B5CC398",
+      "romID": 17021,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "CD7E53D0",
+      "romID": 17022,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "437BA326",
+      "romID": 17023,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "A8DE6AEA",
+      "romID": 17024,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "0F56785A",
+      "romID": 17025,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "5B85DEED",
+      "romID": 17026,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "08FA5A3F",
+      "romID": 17027,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "2FB4EABA",
+      "romID": 17028,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "7BB9DD9B",
+      "romID": 17029,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "360B2610",
+      "romID": 17030,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "1AEF72EA",
+      "romID": 17031,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "0BB511BD",
+      "romID": 17032,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "25B05480",
+      "romID": 17033,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "78E92143",
+      "romID": 17034,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "BC79B6ED",
+      "romID": 17035,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "5DF93F11",
+      "romID": 17036,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "2ABAE889",
+      "romID": 17037,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "07FEDAF1",
+      "romID": 17038,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "61069069",
+      "romID": 17039,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "16113A72",
+      "romID": 17040,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "F9B396B8",
+      "romID": 17041,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "04E3BCCA",
+      "romID": 17042,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "0A4F48C3",
+      "romID": 17043,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "713D377B",
+      "romID": 17044,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "EBE9AD10",
+      "romID": 17045,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "BD385C27",
+      "romID": 17046,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "0CD09D31",
+      "romID": 17047,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "2DEDE3DB",
+      "romID": 17048,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "D32199F7",
+      "romID": 17049,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "FBB92909",
+      "romID": 17050,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "68865F6F",
+      "romID": 17051,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "154ACA2D",
+      "romID": 17052,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "EBE9E840",
+      "romID": 17053,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "499955F2",
+      "romID": 17054,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "72DD884F",
+      "romID": 17055,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "A6D7E02D",
+      "romID": 17056,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "40F4AACC",
+      "romID": 17057,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "5EA0C97D",
+      "romID": 17058,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "6A3F5AE2",
+      "romID": 17059,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "496AF51C",
+      "romID": 17060,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "CE67143A",
+      "romID": 17061,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "E0594ABE",
+      "romID": 17062,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "9378FBCD",
+      "romID": 17063,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "83CB46D1",
+      "romID": 17064,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "4815E075",
+      "romID": 17065,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "0288F3E1",
+      "romID": 17066,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "3EE2BBC4",
+      "romID": 17067,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "4D2785BC",
+      "romID": 17068,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "0B6D3EB5",
+      "romID": 17069,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "5381506F",
+      "romID": 17070,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "7E729693",
+      "romID": 17071,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "4148F816",
+      "romID": 17072,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "C51F40CB",
+      "romID": 17073,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "0A22DF04",
+      "romID": 17074,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "48EE66CB",
+      "romID": 17075,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "D8C9AC6D",
+      "romID": 17076,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "3E9E010C",
+      "romID": 17077,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "61E458C3",
+      "romID": 17078,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "E19DA6E5",
+      "romID": 17079,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "AF9F275D",
+      "romID": 17080,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "36E08145",
+      "romID": 17081,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "336BBF3E",
+      "romID": 17082,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "C8620574",
+      "romID": 17083,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "DB70E8CA",
+      "romID": 17084,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "24D7507C",
+      "romID": 17085,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "5F872737",
+      "romID": 17086,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "C2E05ACB",
+      "romID": 17087,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "F785F9D7",
+      "romID": 17088,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "D6695695",
+      "romID": 17089,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "AF9F9D9C",
+      "romID": 17090,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "7FF5529F",
+      "romID": 17091,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "B28BDD69",
+      "romID": 17092,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "88B30EFF",
+      "romID": 17093,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "543BED30",
+      "romID": 17094,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "11B56228",
+      "romID": 17095,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "3C14E15A",
+      "romID": 17096,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "A77E4E9F",
+      "romID": 17097,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "A84D28A1",
+      "romID": 17098,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "A30EBDB1",
+      "romID": 17099,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "08DC1EAD",
+      "romID": 17100,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "43797455",
+      "romID": 17101,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "9ED4C323",
+      "romID": 17102,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "332B9ECD",
+      "romID": 17103,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "0658F691",
+      "romID": 17104,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "D20F385B",
+      "romID": 17105,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "44A2CA44",
+      "romID": 17106,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "8C70B84E",
+      "romID": 17107,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "95B5E8D7",
+      "romID": 17108,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "7FADA88D",
+      "romID": 17109,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "62D8A0E7",
+      "romID": 17110,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "ACD08CE8",
+      "romID": 17111,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "AFE05EEE",
+      "romID": 17112,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "F9394E97",
+      "romID": 17113,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "24AB4C3A",
+      "romID": 17114,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "7B905383",
+      "romID": 17115,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "39FAAA70",
+      "romID": 17116,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "6A632503",
+      "romID": 17117,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "F4951D1F",
+      "romID": 17118,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "9BC192CE",
+      "romID": 17119,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "AEA0786D",
+      "romID": 17120,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "E9960371",
+      "romID": 17121,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "B1524979",
+      "romID": 17122,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "677206CB",
+      "romID": 17123,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "944135CA",
+      "romID": 17124,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "CBE6C1EA",
+      "romID": 17125,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "BB1FC9CE",
+      "romID": 17126,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "A143A8C5",
+      "romID": 17127,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "E9310D3B",
+      "romID": 17128,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "E5C9CBB0",
+      "romID": 17129,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "EDC0FB28",
+      "romID": 17130,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "BB83B528",
+      "romID": 17131,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "22ADBD66",
+      "romID": 17132,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "D63E9F2D",
+      "romID": 17133,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "6BDB14ED",
+      "romID": 17134,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "914EC662",
+      "romID": 17135,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "056A6E03",
+      "romID": 17136,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "F5442334",
+      "romID": 17137,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "9FC340A7",
+      "romID": 17138,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "B88A710D",
+      "romID": 17139,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "83E1FE76",
+      "romID": 17140,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "11B5B590",
+      "romID": 17141,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "70AB775F",
+      "romID": 17142,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "8FA0B6E6",
+      "romID": 17143,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "4A4414EA",
+      "romID": 17144,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "D9A364FF",
+      "romID": 17145,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "6634B130",
+      "romID": 17146,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "2559E03C",
+      "romID": 17147,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "2D1766E9",
+      "romID": 17148,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "00F05D07",
+      "romID": 17149,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "9FB70301",
+      "romID": 17150,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "31B83D22",
+      "romID": 17151,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "BC61AA50",
+      "romID": 17152,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "0DEB79C2",
+      "romID": 17153,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "BDAD1CBC",
+      "romID": 17154,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "FBE254EA",
+      "romID": 17155,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "B8261FF5",
+      "romID": 17156,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "8E2BCEAF",
+      "romID": 17157,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "2B75B52F",
+      "romID": 17158,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "0B670A3E",
+      "romID": 17159,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "D4B122F9",
+      "romID": 17160,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "A771E1A4",
+      "romID": 17161,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "EF840EF2",
+      "romID": 17162,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "272153FB",
+      "romID": 17163,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "D550C928",
+      "romID": 17164,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "1217DBEA",
+      "romID": 17165,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "8DC8AB23",
+      "romID": 17166,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "E587069E",
+      "romID": 17167,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "D0E7A0B6",
+      "romID": 17168,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "10E4EC63",
+      "romID": 17169,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "C4052F18",
+      "romID": 17170,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "04F388E6",
+      "romID": 17171,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "FBF0D54F",
+      "romID": 17172,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "39AB50A5",
+      "romID": 17173,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "0B440FED",
+      "romID": 17174,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "1110B0DB",
+      "romID": 17175,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "FA20D011",
+      "romID": 17176,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "BFC11649",
+      "romID": 17177,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "EE1603C5",
+      "romID": 17178,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "4631F941",
+      "romID": 17179,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "4F39783C",
+      "romID": 17180,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "13FE08A1",
+      "romID": 17181,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "56D41136",
+      "romID": 17182,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "2E487EE3",
+      "romID": 17183,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "1A58D5FE",
+      "romID": 17184,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "B1DEDFAD",
+      "romID": 17185,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "E01FA526",
+      "romID": 17186,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "90EF991E",
+      "romID": 17187,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "3B78135F",
+      "romID": 17188,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "D5BB15D9",
+      "romID": 17189,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "B9D099A4",
+      "romID": 17190,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "859173F2",
+      "romID": 17191,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "E85E5270",
+      "romID": 17192,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "42589B79",
+      "romID": 17193,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "CC5D7AB2",
+      "romID": 17194,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "C10B270E",
+      "romID": 17195,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "E8CED28D",
+      "romID": 17196,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "7638EA91",
+      "romID": 17197,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "DC3C6C45",
+      "romID": 17198,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "3A1022D1",
+      "romID": 17199,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "9C13D25C",
+      "romID": 17200,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "D7D53DC1",
+      "romID": 17201,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "0FF33054",
+      "romID": 17202,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "AC30C297",
+      "romID": 17203,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "FA451982",
+      "romID": 17204,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "C17ACEE5",
+      "romID": 17205,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "99CA1BFB",
+      "romID": 17206,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "4820A161",
+      "romID": 17207,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "D50A166F",
+      "romID": 17208,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "11645D6E",
+      "romID": 17209,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "767780D7",
+      "romID": 17210,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "927975BE",
+      "romID": 17211,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "AB2C52B0",
+      "romID": 17212,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "CB2201A3",
+      "romID": 17213,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "3877D107",
+      "romID": 17214,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "B870C2F7",
+      "romID": 17215,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "599BE386",
+      "romID": 17216,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "1335DDAA",
+      "romID": 17217,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "1FE2D90B",
+      "romID": 17218,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "F43793FF",
+      "romID": 17219,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "55BAEC6E",
+      "romID": 17220,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "EA13CB1D",
+      "romID": 17221,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "B1823595",
+      "romID": 17222,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "90F9BAB3",
+      "romID": 17223,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "BE91B28A",
+      "romID": 17224,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "725018EE",
+      "romID": 17225,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "8F2FDADA",
+      "romID": 17226,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "F04765BA",
+      "romID": 17227,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "4346E11A",
+      "romID": 17228,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "C47E8AEA",
+      "romID": 17229,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "5B412816",
+      "romID": 17230,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "1EE5BCE3",
+      "romID": 17231,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "5C7E5EA6",
+      "romID": 17232,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "4A9C62F9",
+      "romID": 17233,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "A61A0F0C",
+      "romID": 17234,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "F22412B6",
+      "romID": 17235,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "682C192F",
+      "romID": 17236,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "165DEFBF",
+      "romID": 17237,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "D8EEB2BD",
+      "romID": 17238,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "8BD77836",
+      "romID": 17239,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "B13087EE",
+      "romID": 17240,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "85102799",
+      "romID": 17241,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "9B5C28EA",
+      "romID": 17242,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "543A5869",
+      "romID": 17243,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "5CD0E1D4",
+      "romID": 17244,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "7DB434BA",
+      "romID": 17245,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "65AC1D2B",
+      "romID": 17246,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "82013EF6",
+      "romID": 17247,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "58EDB3F3",
+      "romID": 17248,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "9CB8468F",
+      "romID": 17249,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "EA1BC9AB",
+      "romID": 17250,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "37DC0108",
+      "romID": 17251,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "89FC54CE",
+      "romID": 17252,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "9D9C786B",
+      "romID": 17253,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "95BBF87B",
+      "romID": 17254,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "2F75E896",
+      "romID": 17255,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "94255703",
+      "romID": 17256,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "5E6FE52C",
+      "romID": 17257,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "A1264F17",
+      "romID": 17258,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "F96FE15B",
+      "romID": 17259,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "BAF20F81",
+      "romID": 17260,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "F5C0C8D0",
+      "romID": 17261,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "05DC3FFC",
+      "romID": 17262,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "CDDF62D3",
+      "romID": 17263,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "E9A54EED",
+      "romID": 17264,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "C8BB0257",
+      "romID": 17265,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "5BD0882D",
+      "romID": 17266,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "62009F8C",
+      "romID": 17267,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "62100099",
+      "romID": 17268,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "0E901F45",
+      "romID": 17269,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "A0CAF97E",
+      "romID": 17270,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "4E65E483",
+      "romID": 17271,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "7459AD06",
+      "romID": 17272,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "88FDD060",
+      "romID": 17273,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "227A1178",
+      "romID": 17274,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "BD5933EE",
+      "romID": 17275,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "21F27D34",
+      "romID": 17276,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "90C6E20C",
+      "romID": 17277,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "32FB633D",
+      "romID": 17278,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "0A0E67D8",
+      "romID": 17279,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "AAE4089F",
+      "romID": 17280,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "5F86DDC9",
+      "romID": 17281,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "53913991",
+      "romID": 17282,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "79F33EB6",
+      "romID": 17283,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "CAF8EB2C",
+      "romID": 17284,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "5E93C8B0",
+      "romID": 17285,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "733D2EB3",
+      "romID": 17286,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "966D5286",
+      "romID": 17287,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "3CD2B7E6",
+      "romID": 17288,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "1B003498",
+      "romID": 17289,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "679C41DE",
+      "romID": 17290,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "8843F2C9",
+      "romID": 17291,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "95B5484D",
+      "romID": 17292,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "9B08E4E4",
+      "romID": 17293,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "44817E92",
+      "romID": 17294,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "54CF8C29",
+      "romID": 17295,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "1DB99045",
+      "romID": 17296,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "15F4D302",
+      "romID": 17297,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "31A629BE",
+      "romID": 17298,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "F9BDF8C5",
+      "romID": 17299,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "4CE90DB0",
+      "romID": 17300,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "289DA2C5",
+      "romID": 17301,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "1A406299",
+      "romID": 17302,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "9B1561B3",
+      "romID": 17303,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "E75EC3E0",
+      "romID": 17304,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "1B3F399A",
+      "romID": 17305,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "8D606480",
+      "romID": 17306,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "E7E3C05B",
+      "romID": 17307,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "5463F50F",
+      "romID": 17308,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "ECA6CFFA",
+      "romID": 17309,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "24408C73",
+      "romID": 17310,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "425132F0",
+      "romID": 17311,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "7EBA7A5C",
+      "romID": 17312,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "A4F48A1A",
+      "romID": 17313,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "4B5F52AC",
+      "romID": 17314,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "DFF045EB",
+      "romID": 17315,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "D6724B84",
+      "romID": 17316,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "4243CAF3",
+      "romID": 17317,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "4CA3A8FB",
+      "romID": 17318,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "1227B2B2",
+      "romID": 17319,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "2F9FAA1D",
+      "romID": 17320,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "A26D3AE0",
+      "romID": 17321,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "D10FBA51",
+      "romID": 17322,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "C83FFA1B",
+      "romID": 17323,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "5C523C0B",
+      "romID": 17324,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "652E8B7D",
+      "romID": 17325,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "7A588F4B",
+      "romID": 17326,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "D1B36786",
+      "romID": 17327,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "4081B9F2",
+      "romID": 17328,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "AA021BDD",
+      "romID": 17329,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "47B0A871",
+      "romID": 17330,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "E1B36850",
+      "romID": 17331,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "B9992E1C",
+      "romID": 17332,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "3044460C",
+      "romID": 17333,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "39351146",
+      "romID": 17334,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "4FB50304",
+      "romID": 17335,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "24629C78",
+      "romID": 17336,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "BD3074D2",
+      "romID": 17337,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "62BAD606",
+      "romID": 17338,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "B8CE98B3",
+      "romID": 17339,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "8360B66A",
+      "romID": 17340,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "E19FBC93",
+      "romID": 17341,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "FFE7B3C7",
+      "romID": 17342,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "11FD46CE",
+      "romID": 17343,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "829FE313",
+      "romID": 17344,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "8E89A9F3",
+      "romID": 17345,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "CBC9951B",
+      "romID": 17346,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "AABB349F",
+      "romID": 17347,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "96184F4F",
+      "romID": 17348,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "BBE69017",
+      "romID": 17349,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "F1748E91",
+      "romID": 17350,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "BECFC39B",
+      "romID": 17351,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "015F2713",
+      "romID": 17352,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "18C09468",
+      "romID": 17353,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "B23C4166",
+      "romID": 17354,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "EA57B668",
+      "romID": 17355,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "0C661369",
+      "romID": 17356,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "F8288DE1",
+      "romID": 17357,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "634D67A6",
+      "romID": 17358,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "2C708248",
+      "romID": 17359,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "D757F924",
+      "romID": 17360,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "6DD47554",
+      "romID": 17361,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "B6D90A10",
+      "romID": 17362,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "721B5744",
+      "romID": 17363,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "EE988BD9",
+      "romID": 17364,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "A744921E",
+      "romID": 17365,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "C511E8D2",
+      "romID": 17366,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "ECFB5CB4",
+      "romID": 17367,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "7290770D",
+      "romID": 17368,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "D83369D9",
+      "romID": 17369,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "9D451F72",
+      "romID": 17370,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "83DB6E58",
+      "romID": 17371,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "83B4D5FB",
+      "romID": 17372,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "4EDAEC59",
+      "romID": 17373,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "FB3CA1E6",
+      "romID": 17374,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "352EBD49",
+      "romID": 17375,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "9920E7B7",
+      "romID": 17376,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "CF690A75",
+      "romID": 17377,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "A7255BA8",
+      "romID": 17378,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "AD9D0EC0",
+      "romID": 17379,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "13BC5B72",
+      "romID": 17380,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "4D49A166",
+      "romID": 17381,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "59A2A368",
+      "romID": 17382,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "91B57D2B",
+      "romID": 17383,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "C49E3A0A",
+      "romID": 17384,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "A315C8AA",
+      "romID": 17385,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "D38B3354",
+      "romID": 17386,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "C1A24088",
+      "romID": 17387,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "ADA2B0EF",
+      "romID": 17388,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "512ADE32",
+      "romID": 17389,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "E400DFC3",
+      "romID": 17390,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "BAFC375F",
+      "romID": 17391,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "59C71866",
+      "romID": 17392,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "F2E69CE7",
+      "romID": 17393,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "937380F3",
+      "romID": 17394,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "A95D0949",
+      "romID": 17395,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "9624D4EF",
+      "romID": 17396,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "53A293B5",
+      "romID": 17397,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "7E1A324A",
+      "romID": 17398,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "8DB9F378",
+      "romID": 17399,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "D63473AA",
+      "romID": 17400,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "3AFA2D7B",
+      "romID": 17401,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "B0C5E3F7",
+      "romID": 17402,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "2F35516E",
+      "romID": 17403,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "1B173F09",
+      "romID": 17404,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "8AF4552D",
+      "romID": 17405,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "56F0DBB2",
+      "romID": 17406,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "1E369AE2",
+      "romID": 17407,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "80F1035C",
+      "romID": 17408,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "0A46539B",
+      "romID": 17409,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "C9B6EDB3",
+      "romID": 17410,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "143697ED",
+      "romID": 17411,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "5BE10C6A",
+      "romID": 17412,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "CD8C472A",
+      "romID": 17413,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "4B680285",
+      "romID": 17414,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "51C80498",
+      "romID": 17415,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "C2C13B81",
+      "romID": 17416,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "D2CF6EBE",
+      "romID": 17417,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "B9895365",
+      "romID": 17418,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "1BDD02B8",
+      "romID": 17419,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "C8D8EFC3",
+      "romID": 17420,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "EEF372E8",
+      "romID": 17421,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "7D4450AD",
+      "romID": 17422,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "EA19D4A4",
+      "romID": 17423,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "D523B552",
+      "romID": 17424,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "7EB6B86B",
+      "romID": 17425,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "8084B4D1",
+      "romID": 17426,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "0C1A49E5",
+      "romID": 17427,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "D68E9C00",
+      "romID": 17428,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "3E0C9DAF",
+      "romID": 17429,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "F9142AEE",
+      "romID": 17430,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "B791A435",
+      "romID": 17431,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "9FEBC760",
+      "romID": 17432,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "210A2FCD",
+      "romID": 17433,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "DBC3ED1C",
+      "romID": 17434,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "F57C7068",
+      "romID": 17435,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "C5834437",
+      "romID": 17436,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "FA537A45",
+      "romID": 17437,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "654A4684",
+      "romID": 17438,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "DF036B62",
+      "romID": 17439,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "F09353B4",
+      "romID": 17440,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "C99FAD92",
+      "romID": 17441,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "EB5B1CBF",
+      "romID": 17442,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "D2437BB7",
+      "romID": 17443,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "C24BC5E4",
+      "romID": 17444,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "1592F5B0",
+      "romID": 17445,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "45A50F96",
+      "romID": 17446,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "9350E754",
+      "romID": 17447,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "C1DD1C8E",
+      "romID": 17448,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "6065774D",
+      "romID": 17449,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "C1E21C1A",
+      "romID": 17450,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "DACA01C3",
+      "romID": 17451,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "53434BAB",
+      "romID": 17452,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "DD95F829",
+      "romID": 17453,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "B01C3D70",
+      "romID": 17454,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "BF272BCB",
+      "romID": 17455,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "BF84EDE6",
+      "romID": 17456,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "0171B47F",
+      "romID": 17457,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "56E3CEFF",
+      "romID": 17458,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "0F4D22EC",
+      "romID": 17459,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "CB9EE238",
+      "romID": 17460,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "577F680F",
+      "romID": 17461,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "921EBD1C",
+      "romID": 17462,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "121C6A49",
+      "romID": 17463,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "57C1D5EC",
+      "romID": 17464,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "25130077",
+      "romID": 17465,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "04EE8272",
+      "romID": 17466,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "05B1AB53",
+      "romID": 17467,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "6E3EDC7C",
+      "romID": 17468,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "B9A8B299",
+      "romID": 17469,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "1D191694",
+      "romID": 17470,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "1CDEE87B",
+      "romID": 17471,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "2D162A85",
+      "romID": 17472,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "D563E07F",
+      "romID": 17473,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "880A916E",
+      "romID": 17474,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "4EF5D411",
+      "romID": 17475,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "B69DC53E",
+      "romID": 17476,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "B929D6C5",
+      "romID": 17477,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "A5D023F9",
+      "romID": 17478,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "719D6155",
+      "romID": 17479,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "F71B21B4",
+      "romID": 17480,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "0B78CA97",
+      "romID": 17481,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "710BC628",
+      "romID": 17482,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "57E8ABFD",
+      "romID": 17483,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "AB22D002",
+      "romID": 17484,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "59ABE7F9",
+      "romID": 17485,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "8E49A92E",
+      "romID": 17486,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "DD2F38B5",
+      "romID": 17487,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "DA5A4BFE",
+      "romID": 17488,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "095B9A15",
+      "romID": 17489,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "6604A79E",
+      "romID": 17490,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "204F97D8",
+      "romID": 17491,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "44F6BE35",
+      "romID": 17492,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "52DA4E76",
+      "romID": 17493,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "EA27976E",
+      "romID": 17494,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "71CEAC6F",
+      "romID": 17495,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "7DC98176",
+      "romID": 17496,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "FE3FB8EE",
+      "romID": 17497,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "637FE8F3",
+      "romID": 17498,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "ED5D12EA",
+      "romID": 17499,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "74ED7607",
+      "romID": 17500,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "45FF0B4B",
+      "romID": 17501,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "423968DF",
+      "romID": 17502,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "23F603F5",
+      "romID": 17503,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "7E203D2B",
+      "romID": 17504,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "89B744A3",
+      "romID": 17505,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "76C62A8B",
+      "romID": 17506,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "7BEA6194",
+      "romID": 17507,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "179A1AA2",
+      "romID": 17508,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "2BF3626F",
+      "romID": 17509,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "CB2939F1",
+      "romID": 17510,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "1EE58B03",
+      "romID": 17511,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "724D6965",
+      "romID": 17512,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "2FDAC6AB",
+      "romID": 17513,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "A899BEFA",
+      "romID": 17514,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "1A761E67",
+      "romID": 17515,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "C6A1C567",
+      "romID": 17516,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "AFF46765",
+      "romID": 17517,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "1F558107",
+      "romID": 17518,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "11E367A1",
+      "romID": 17519,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "af050c46",
+      "romID": 17520,
+      "systemID": 33
+    },
+    {
+      "romHashCRC": "63522553",
+      "romID": 17521,
+      "systemID": 33
+    }
+  ]
+}

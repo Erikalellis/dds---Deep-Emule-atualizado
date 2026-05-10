@@ -1,0 +1,8 @@
+{
+  "buttonId": "a",
+  "text": "A",
+  "animation": "SCALE",
+  "scale": 0.95,
+  "color": "#FF0000",
+  "pressedColor": "#8B0000"
+}

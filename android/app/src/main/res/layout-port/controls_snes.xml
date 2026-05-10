@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <com.deepdarkness.deepemule.controls.AnalogJoystickView
+        android:id="@+id/joystick_left"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintWidth_percent="0.22"
+        app:layout_constraintDimensionRatio="1:1"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        android:layout_marginStart="24dp" />
+
+    <!-- ABXY em Losango -->
+    <Button
+        android:id="@+id/btn_x"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintWidth_percent="0.10"
+        app:layout_constraintDimensionRatio="1:1"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toTopOf="@+id/btn_a"
+        android:layout_marginEnd="72dp"
+        android:text="X"
+        android:backgroundTint="#3498DB" />
+
+    <Button
+        android:id="@+id/btn_a"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintWidth_percent="0.10"
+        app:layout_constraintDimensionRatio="1:1"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        android:layout_marginEnd="24dp"
+        android:layout_marginBottom="64dp"
+        android:text="A"
+        android:backgroundTint="#E74C3C" />
+
+    <Button
+        android:id="@+id/btn_b"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintWidth_percent="0.10"
+        app:layout_constraintDimensionRatio="1:1"
+        app:layout_constraintEnd_toStartOf="@+id/btn_a"
+        app:layout_constraintTop_toBottomOf="@+id/btn_a"
+        android:layout_marginEnd="-24dp"
+        android:layout_marginTop="8dp"
+        android:text="B"
+        android:backgroundTint="#F1C40F" />
+
+    <Button
+        android:id="@+id/btn_y"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintWidth_percent="0.10"
+        app:layout_constraintDimensionRatio="1:1"
+        app:layout_constraintEnd_toStartOf="@+id/btn_x"
+        app:layout_constraintTop_toTopOf="@+id/btn_x"
+        app:layout_constraintBottom_toBottomOf="@+id/btn_x"
+        android:layout_marginEnd="8dp"
+        android:text="Y"
+        android:backgroundTint="#2ECC71" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

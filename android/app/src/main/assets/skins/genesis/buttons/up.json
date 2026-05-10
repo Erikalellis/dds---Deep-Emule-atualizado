@@ -1,0 +1,8 @@
+{
+  "buttonId": "up",
+  "text": "UP",
+  "animation": "SCALE",
+  "scale": 0.95,
+  "color": "#888888",
+  "pressedColor": "#444444"
+}
