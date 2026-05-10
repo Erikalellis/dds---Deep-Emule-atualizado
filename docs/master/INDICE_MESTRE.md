@@ -1,18 +1,15 @@
-# 🗺️ Índice Mestre de Documentação - Deep Emule (v3.0)
+# 🏁 Índice Mestre de Documentação - Deep Emule v3.1
 
-Este é o guia central para o estado atual do projeto. Toda a informação aqui reflete o código que está pronto para ser instalado e testado.
+Utilize este guia central para navegar por toda a tecnologia e operação do projeto.
 
-## 🚀 1. Visão Geral e Prontidão
-- [**Estado Atual do Sistema**](ESTADO_ATUAL_SISTEMA.md): Resumo de tudo o que está pronto e funcional.
-- [README](../../README.md): Visão geral rápida e instalação inicial.
+## 🏛️ Documentação Principal
+1. [**Manual Técnico Master**](01_MANUAL_TECNICO_MASTER.md): Arquitetura, Segurança e Motores.
+2. [**Guia Operacional Beta**](02_GUIA_OPERACIONAL_BETA.md): Build do APK, Firebase e Ativações.
+3. [**Roadmap e Evolução**](03_ROADMAP_E_PROXIMOS_PASSOS.md): Planos para o futuro e melhorias pendentes.
 
-## 🛠️ 2. Guias Técnicos Operacionais
-- [**Guia de Build e Assets**](GUIA_BUILD_E_ASSETS.md): Comandos essenciais para gerar o APK e gerenciar recursos.
-- [**Sistema Beta e Acesso**](GUIA_SISTEMA_BETA.md): Como gerenciar os 50 testadores e importar códigos no Firebase.
-
-## 🏗️ 3. Engenharia e Estrutura
-- [**Arquitetura do Sistema**](ARQUITETURA_SISTEMA.md): Explicação técnica do funcionamento JS + C++ (Libretro).
-- [**Análise de Próximos Passos**](ANALISE_PLENO_FUNCIONAMENTO.md): O que falta aprimorar para sair da fase beta.
+## 🔗 Atalhos Rápidos
+- [**Lista de Códigos Beta (TXT)**](beta_codes.txt): Para enviar aos testadores.
+- [**Guia de Build Rápido (README)**](../../README.md): Instalação e primeiros passos.
 
 ---
-*Nota: Se você procura rascunhos antigos, planos de 48h ou históricos de desenvolvimento, tudo foi movido para a pasta [docs/legacy/](../legacy/).*
+*Para ver planos de ação antigos ou rascunhos de versões anteriores, consulte a pasta [docs/legacy/](../legacy/).*
