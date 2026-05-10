@@ -40,6 +40,9 @@ public class BluetoothHIDManager {
     private boolean isScanning = false;
     private boolean isCaptureMode = false;
 
+    // Perfis persistentes por endereço MAC
+    private Map<String, String> deviceProfiles = new HashMap<>();
+
     // Mapeamento de controles conectados
     private Map<Integer, GameController> activeControllers = new HashMap<>();
     private int nextControllerId = 0;

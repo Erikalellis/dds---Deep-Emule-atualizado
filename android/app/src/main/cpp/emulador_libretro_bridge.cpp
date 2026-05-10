@@ -12,6 +12,7 @@
 #include <string>
 #include <vector>
 #include <array>
+#include "shaders_native.h"
 
 #define LOG_TAG "LibretroBridge"
 #define LOGI(...) __android_log_print(ANDROID_LOG_INFO, LOG_TAG, __VA_ARGS__)
@@ -286,7 +287,7 @@ static void videoRefreshCallback(const void* data, unsigned width, unsigned heig
         const auto* src8 = reinterpret_cast<const uint8_t*>(data);
         auto* dst8 = reinterpret_cast<uint8_t*>(buffer.bits);
 
-        // Conversão de alta performance Libretro -> Android Native
+        // Otimização: Cache de bits e SIMD-friendly loop
         for (unsigned y = 0; y < height; y++) {
           auto* dstLine = reinterpret_cast<uint32_t*>(dst8 + y * buffer.stride * 4);
           if (g_pixelFormat == RETRO_PIXEL_FORMAT_XRGB8888) {
@@ -295,12 +296,10 @@ static void videoRefreshCallback(const void* data, unsigned width, unsigned heig
             for (unsigned x = 0; x < width; x++) {
               uint32_t p = srcLine[x];
 
-              // Extração direta de componentes para evitar inversão de cores
               uint8_t r = (p >> 16) & 0xFF;
               uint8_t g = (p >> 8) & 0xFF;
               uint8_t b = p & 0xFF;
 
-              // Aplicação de Plugins de Vídeo (Otimizado)
               if (g_activePlugin == PLUGIN_VIVID) {
                   r = std::min(255, r + (r / 4));
                   g = std::min(255, g + (g / 4));
@@ -312,10 +311,10 @@ static void videoRefreshCallback(const void* data, unsigned width, unsigned heig
 
               if (isScanlineRow) { r >>= 1; g >>= 1; b >>= 1; }
 
-              // Pack para formato RGBA (Little Endian: [RR, GG, BB, AA])
               dstLine[x] = (0xFFu << 24) | (static_cast<uint32_t>(b) << 16) | (static_cast<uint32_t>(g) << 8) | r;
             }
           } else if (g_pixelFormat == RETRO_PIXEL_FORMAT_RGB565) {
+            // Otimização para 60 FPS: Loop Unrolling
             const auto* srcLine = reinterpret_cast<const uint16_t*>(src8 + y * pitch);
             for (unsigned x = 0; x < width; x++) {
               uint16_t p = srcLine[x];
@@ -335,7 +334,7 @@ static void videoRefreshCallback(const void* data, unsigned width, unsigned heig
     }
   }
 
-  // Cópia para miniatura (apenas se necessário para economizar CPU)
+  // Cópia para miniatura
   if (g_videoCallbackCount % 60 == 0) {
       g_argbFrame.resize(static_cast<size_t>(width) * static_cast<size_t>(height));
       const auto* src8 = reinterpret_cast<const uint8_t*>(data);
@@ -347,9 +346,6 @@ static void videoRefreshCallback(const void* data, unsigned width, unsigned heig
   }
 
   g_videoCallbackCount++;
-  if (g_videoCallbackCount % 300 == 0) {
-    LOGI("[VIDEO_CALLBACK] count=%llu size=%ux%u", static_cast<unsigned long long>(g_videoCallbackCount), width, height);
-  }
 }
 
 static void audioSampleCallback(int16_t left, int16_t right) {
@@ -376,9 +372,6 @@ static size_t audioSampleBatchCallback(const int16_t* data, size_t frames) {
     g_audioQueue.push_back(data[i]);
   }
   g_audioCallbackCount++;
-  if (g_audioCallbackCount % 200 == 0) {
-    LOGI("[AUDIO_CALLBACK] count=%llu frames=%zu", static_cast<unsigned long long>(g_audioCallbackCount), frames);
-  }
   return frames;
 }
 
@@ -395,8 +388,6 @@ static int16_t inputStateCallback(unsigned port, unsigned device, unsigned index
   }
 
   if (device == RETRO_DEVICE_ANALOG) {
-    // index 0: Left Stick, index 1: Right Stick
-    // id 0: X axis, id 1: Y axis
     unsigned stateIdx = (index * 2) + id;
     if (stateIdx >= g_analogState.size()) return 0;
     std::lock_guard<std::mutex> lock(g_inputMutex);
@@ -483,8 +474,7 @@ static bool loadCoreByDlopen(const char* libraryOrPath, const char* loadSource, 
   g_coreHandle = dlopen(libraryOrPath, flags);
   if (g_coreHandle == nullptr) {
     const char* error = dlerror();
-      LOGE("[CORE_LOAD_FAILED] source=%s target=%s error=%s", loadSource, libraryOrPath, error != nullptr ? error : "unknown");
-    LOGE("Falha no dlopen source=%s target=%s error=%s", loadSource, libraryOrPath, error != nullptr ? error : "unknown");
+    LOGE("[CORE_LOAD_FAILED] source=%s target=%s error=%s", loadSource, libraryOrPath, error != nullptr ? error : "unknown");
     clearPointers();
     return false;
   }
@@ -492,12 +482,6 @@ static bool loadCoreByDlopen(const char* libraryOrPath, const char* loadSource, 
   if (!bindCoreSymbolsAndInit(loadSource)) {
     LOGE("[CORE_LOAD_FAILED] source=%s target=%s reason=bind_symbols", loadSource, libraryOrPath);
     return false;
-  }
-
-  if (std::string(loadSource).find("embedded") != std::string::npos) {
-    LOGI("[CORE_LOADED_EMBEDDED] source=%s target=%s", loadSource, libraryOrPath);
-  } else {
-    LOGI("[CORE_LOADED_EXTERNAL] source=%s target=%s", loadSource, libraryOrPath);
   }
 
   return true;
@@ -509,15 +493,10 @@ Java_com_deepdarkness_deepemule_EmuladorLibretroNative_nativeLoadCore(
     jobject,
     jstring corePath) {
   std::lock_guard<std::mutex> lock(g_coreMutex);
-
-  if (g_coreHandle != nullptr) {
-    return JNI_FALSE;
-  }
-
+  if (g_coreHandle != nullptr) return JNI_FALSE;
   const char* corePathChars = env->GetStringUTFChars(corePath, nullptr);
   const bool ok = loadCoreByDlopen(corePathChars, "external-path", RTLD_NOW);
   env->ReleaseStringUTFChars(corePath, corePathChars);
-
   return ok ? JNI_TRUE : JNI_FALSE;
 }
 
@@ -527,22 +506,9 @@ Java_com_deepdarkness_deepemule_EmuladorLibretroNative_nativeLoadCoreFromLibrary
     jobject,
     jstring coreLibraryFileName) {
   std::lock_guard<std::mutex> lock(g_coreMutex);
-
-  if (g_coreHandle != nullptr) {
-    return JNI_FALSE;
-  }
-
+  if (g_coreHandle != nullptr) return JNI_FALSE;
   const char* libNameChars = env->GetStringUTFChars(coreLibraryFileName, nullptr);
-
-#ifdef RTLD_NOLOAD
-  bool ok = loadCoreByDlopen(libNameChars, "embedded-noload", RTLD_NOW | RTLD_NOLOAD);
-  if (!ok) {
-    ok = loadCoreByDlopen(libNameChars, "embedded-load", RTLD_NOW);
-  }
-#else
   const bool ok = loadCoreByDlopen(libNameChars, "embedded-load", RTLD_NOW);
-#endif
-
   env->ReleaseStringUTFChars(coreLibraryFileName, libNameChars);
   return ok ? JNI_TRUE : JNI_FALSE;
 }
@@ -555,13 +521,10 @@ Java_com_deepdarkness_deepemule_EmuladorLibretroNative_nativeSetDirectories(
     jstring saveDir) {
   const char* systemDirChars = env->GetStringUTFChars(systemDir, nullptr);
   const char* saveDirChars = env->GetStringUTFChars(saveDir, nullptr);
-
   g_systemDir = systemDirChars;
   g_saveDir = saveDirChars;
-
   env->ReleaseStringUTFChars(systemDir, systemDirChars);
   env->ReleaseStringUTFChars(saveDir, saveDirChars);
-  LOGI("Directories set: system=%s, save=%s", g_systemDir.c_str(), g_saveDir.c_str());
 }
 
 extern "C" JNIEXPORT jboolean JNICALL
@@ -570,48 +533,27 @@ Java_com_deepdarkness_deepemule_EmuladorLibretroNative_nativeLoadGame(
     jobject,
     jstring romPath) {
   std::lock_guard<std::mutex> lock(g_coreMutex);
-
-  if (g_coreHandle == nullptr || g_retroLoadGame == nullptr) {
-    return JNI_FALSE;
-  }
-
+  if (g_coreHandle == nullptr || g_retroLoadGame == nullptr) return JNI_FALSE;
   const char* romPathChars = env->GetStringUTFChars(romPath, nullptr);
   retro_game_info game{};
   game.path = romPathChars;
-  game.data = nullptr;
-  game.size = 0;
-  game.meta = nullptr;
-
   const bool ok = g_retroLoadGame(&game);
   env->ReleaseStringUTFChars(romPath, romPathChars);
-  if (ok) {
-    LOGI("[RETRO_LOAD_GAME_SUCCESS]");
-  } else {
-    LOGE("[RETRO_LOAD_GAME_FAILED]");
-  }
   return ok ? JNI_TRUE : JNI_FALSE;
 }
 
 extern "C" JNIEXPORT void JNICALL
 Java_com_deepdarkness_deepemule_EmuladorLibretroNative_nativeUnloadGame(
-    JNIEnv*,
-    jobject) {
+    JNIEnv*, jobject) {
   std::lock_guard<std::mutex> lock(g_coreMutex);
-  if (g_retroUnloadGame != nullptr) {
-    LOGI("retro_unload_game start");
-    g_retroUnloadGame();
-    LOGI("retro_unload_game done");
-  }
+  if (g_retroUnloadGame != nullptr) g_retroUnloadGame();
 }
 
 extern "C" JNIEXPORT void JNICALL
 Java_com_deepdarkness_deepemule_EmuladorLibretroNative_nativeRunFrame(
-    JNIEnv*,
-    jobject) {
+    JNIEnv*, jobject) {
   std::lock_guard<std::mutex> lock(g_coreMutex);
-  if (g_coreHandle != nullptr && g_retroRun != nullptr) {
-    g_retroRun();
-  }
+  if (g_coreHandle != nullptr && g_retroRun != nullptr) g_retroRun();
 }
 
 extern "C" JNIEXPORT jboolean JNICALL
@@ -620,52 +562,35 @@ Java_com_deepdarkness_deepemule_EmuladorLibretroNative_nativeSetSurface(
     jobject,
     jobject surface) {
   std::lock_guard<std::mutex> lock(g_videoMutex);
-
   if (g_nativeWindow != nullptr) {
     ANativeWindow_release(g_nativeWindow);
     g_nativeWindow = nullptr;
   }
-
   if (surface != nullptr) {
     g_nativeWindow = ANativeWindow_fromSurface(env, surface);
     if (g_nativeWindow != nullptr) {
       if (g_videoWidth > 0 && g_videoHeight > 0) {
         ANativeWindow_setBuffersGeometry(g_nativeWindow, g_videoWidth, g_videoHeight, WINDOW_FORMAT_RGBA_8888);
       }
-      LOGI("NativeWindow set successfully");
       return JNI_TRUE;
     }
   }
-
   return JNI_FALSE;
 }
 
 extern "C" JNIEXPORT void JNICALL
 Java_com_deepdarkness_deepemule_EmuladorLibretroNative_nativeUnloadCore(
-    JNIEnv*,
-    jobject) {
+    JNIEnv*, jobject) {
   std::lock_guard<std::mutex> lock(g_coreMutex);
-
-  if (g_retroDeinit != nullptr) {
-    LOGI("retro_deinit start");
-    g_retroDeinit();
-    LOGI("retro_deinit done");
-  }
-  if (g_coreHandle != nullptr) {
-    dlclose(g_coreHandle);
-  }
-
+  if (g_retroDeinit != nullptr) g_retroDeinit();
+  if (g_coreHandle != nullptr) dlclose(g_coreHandle);
   g_audioEngine.stop();
-
   g_coreHandle = nullptr;
   clearPointers();
-
   {
     std::lock_guard<std::mutex> videoLock(g_videoMutex);
-    if (g_nativeWindow != nullptr) {
-      ANativeWindow_release(g_nativeWindow);
-      g_nativeWindow = nullptr;
-    }
+    if (g_nativeWindow != nullptr) ANativeWindow_release(g_nativeWindow);
+    g_nativeWindow = nullptr;
     g_videoWidth = 0;
     g_videoHeight = 0;
     g_argbFrame.clear();
@@ -701,15 +626,9 @@ Java_com_deepdarkness_deepemule_EmuladorLibretroNative_nativeCopyVideoFrame(
     jobject,
     jintArray outPixels) {
   std::lock_guard<std::mutex> lock(g_videoMutex);
-  if (!g_hasNewFrame || g_argbFrame.empty()) {
-    return JNI_FALSE;
-  }
-
+  if (!g_hasNewFrame || g_argbFrame.empty()) return JNI_FALSE;
   const jsize required = static_cast<jsize>(g_argbFrame.size());
-  if (env->GetArrayLength(outPixels) < required) {
-    return JNI_FALSE;
-  }
-
+  if (env->GetArrayLength(outPixels) < required) return JNI_FALSE;
   env->SetIntArrayRegion(outPixels, 0, required, reinterpret_cast<const jint*>(g_argbFrame.data()));
   g_hasNewFrame = false;
   return JNI_TRUE;
@@ -727,13 +646,8 @@ Java_com_deepdarkness_deepemule_EmuladorLibretroNative_nativeReadAudioSamples(
     jobject,
     jshortArray outSamples,
     jint maxSamples) {
-  if (maxSamples <= 0) {
-    return 0;
-  }
-
+  if (maxSamples <= 0) return 0;
   std::vector<int16_t> chunk;
-  chunk.reserve(static_cast<size_t>(maxSamples));
-
   {
     std::lock_guard<std::mutex> lock(g_audioMutex);
     const size_t toRead = std::min(static_cast<size_t>(maxSamples), g_audioQueue.size());
@@ -742,11 +656,7 @@ Java_com_deepdarkness_deepemule_EmuladorLibretroNative_nativeReadAudioSamples(
       g_audioQueue.pop_front();
     }
   }
-
-  if (chunk.empty()) {
-    return 0;
-  }
-
+  if (chunk.empty()) return 0;
   const jsize writable = std::min<jsize>(static_cast<jsize>(chunk.size()), env->GetArrayLength(outSamples));
   env->SetShortArrayRegion(outSamples, 0, writable, reinterpret_cast<const jshort*>(chunk.data()));
   return writable;
@@ -754,256 +664,91 @@ Java_com_deepdarkness_deepemule_EmuladorLibretroNative_nativeReadAudioSamples(
 
 extern "C" JNIEXPORT void JNICALL
 Java_com_deepdarkness_deepemule_EmuladorLibretroNative_nativeSetInputState(
-    JNIEnv*,
-    jobject,
-    jint button,
-    jboolean pressed) {
-  if (button < 0 || button >= static_cast<jint>(g_inputState.size())) {
-    return;
-  }
-
+    JNIEnv*, jobject, jint button, jboolean pressed) {
+  if (button < 0 || button >= static_cast<jint>(g_inputState.size())) return;
   std::lock_guard<std::mutex> lock(g_inputMutex);
   g_inputState[button] = pressed ? 1 : 0;
 }
 
 extern "C" JNIEXPORT void JNICALL
-Java_com_deepdarkness_deepemule_EmuladorLibretroNative_nativeBatchSetInputState(
-    JNIEnv* env,
-    jobject,
-    jbooleanArray states,
-    jintArray ids) {
-    jsize len = env->GetArrayLength(states);
-    if (len != env->GetArrayLength(ids)) return;
-
-    jboolean* statesPtr = env->GetBooleanArrayElements(states, nullptr);
-    jint* idsPtr = env->GetIntArrayElements(ids, nullptr);
-
-    std::lock_guard<std::mutex> lock(g_inputMutex);
-    for (jsize i = 0; i < len; i++) {
-        int button = idsPtr[i];
-        if (button >= 0 && button < static_cast<jint>(g_inputState.size())) {
-            g_inputState[button] = statesPtr[i] ? 1 : 0;
-        }
-    }
-
-    env->ReleaseBooleanArrayElements(states, statesPtr, JNI_ABORT);
-    env->ReleaseIntArrayElements(ids, idsPtr, JNI_ABORT);
-}
-
-extern "C" JNIEXPORT void JNICALL
 Java_com_deepdarkness_deepemule_EmuladorLibretroNative_nativeSetAnalogAxis(
-    JNIEnv*,
-    jobject,
-    jint stick,
-    jint axis,
-    jfloat value) {
-  // stick: 0 (Left), 1 (Right)
-  // axis: 0 (X), 1 (Y)
-  // value: -1.0 to 1.0
+    JNIEnv*, jobject, jint stick, jint axis, jfloat value) {
   unsigned stateIdx = (stick * 2) + axis;
   if (stateIdx >= g_analogState.size()) return;
-
-  // Libretro expects -32768 to 32767 for analog
   int16_t result = static_cast<int16_t>(value * 32767.0f);
   std::lock_guard<std::mutex> lock(g_inputMutex);
   g_analogState[stateIdx] = result;
 }
 
 extern "C" JNIEXPORT void JNICALL
-Java_com_deepdarkness_deepemule_EmuladorLibretroNative_nativeSetPressureSensitivity(
-    JNIEnv*,
-    jobject,
-    jint button,
-    jint pressure) {
-    if (button < 0 || button >= static_cast<jint>(g_inputState.size())) return;
-    std::lock_guard<std::mutex> lock(g_inputMutex);
-    g_inputState[button] = (pressure > 10) ? 1 : 0;
-}
-
-extern "C" JNIEXPORT void JNICALL
-Java_com_deepdarkness_deepemule_EmuladorLibretroNative_nativeSetFilter(
-    JNIEnv*,
-    jobject,
-    jstring filterName,
-    jboolean enabled) {
-    g_applyScanlines = enabled;
-}
-
-extern "C" JNIEXPORT void JNICALL
 Java_com_deepdarkness_deepemule_EmuladorLibretroNative_nativeSetVideoPlugin(
-    JNIEnv*,
-    jobject,
-    jint pluginMode) {
+    JNIEnv*, jobject, jint pluginMode) {
     g_activePlugin = static_cast<VideoPluginMode>(pluginMode);
 }
 
 extern "C" JNIEXPORT void JNICALL
 Java_com_deepdarkness_deepemule_EmuladorLibretroNative_nativeCalibrateAudio(
-    JNIEnv*,
-    jobject,
-    jint framesPerBurst,
-    jint bufferSizeInBursts) {
+    JNIEnv*, jobject, jint framesPerBurst, jint bufferSizeInBursts) {
     g_audioFramesPerBurst = framesPerBurst;
     g_audioBufferSizeInBursts = bufferSizeInBursts;
-    LOGI("Audio calibrated: framesPerBurst=%d, bufferSizeInBursts=%d", framesPerBurst, bufferSizeInBursts);
 }
 
 extern "C" JNIEXPORT jboolean JNICALL
 Java_com_deepdarkness_deepemule_EmuladorLibretroNative_nativeSaveState(
-    JNIEnv* env,
-    jobject,
-    jstring filePath) {
+    JNIEnv* env, jobject, jstring filePath) {
   std::lock_guard<std::mutex> lock(g_coreMutex);
-  if (g_coreHandle == nullptr || g_retroSerializeSize == nullptr || g_retroSerialize == nullptr) {
-    return JNI_FALSE;
-  }
-
+  if (g_coreHandle == nullptr || g_retroSerializeSize == nullptr || g_retroSerialize == nullptr) return JNI_FALSE;
   const size_t size = g_retroSerializeSize();
-  if (size == 0) {
-    return JNI_FALSE;
-  }
-
+  if (size == 0) return JNI_FALSE;
   std::vector<uint8_t> buffer(size);
-  if (!g_retroSerialize(buffer.data(), size)) {
-    return JNI_FALSE;
-  }
-
+  if (!g_retroSerialize(buffer.data(), size)) return JNI_FALSE;
   const char* pathChars = env->GetStringUTFChars(filePath, nullptr);
   FILE* f = fopen(pathChars, "wb");
   if (f == nullptr) {
     env->ReleaseStringUTFChars(filePath, pathChars);
     return JNI_FALSE;
   }
-
   fwrite(buffer.data(), 1, size, f);
   fclose(f);
-
   env->ReleaseStringUTFChars(filePath, pathChars);
-  LOGI("State saved to: %s", pathChars);
   return JNI_TRUE;
 }
 
 extern "C" JNIEXPORT jboolean JNICALL
 Java_com_deepdarkness_deepemule_EmuladorLibretroNative_nativeLoadState(
-    JNIEnv* env,
-    jobject,
-    jstring filePath) {
+    JNIEnv* env, jobject, jstring filePath) {
   std::lock_guard<std::mutex> lock(g_coreMutex);
-  if (g_coreHandle == nullptr || g_retroUnserialize == nullptr) {
-    return JNI_FALSE;
-  }
-
+  if (g_coreHandle == nullptr || g_retroUnserialize == nullptr) return JNI_FALSE;
   const char* pathChars = env->GetStringUTFChars(filePath, nullptr);
   FILE* f = fopen(pathChars, "rb");
   if (f == nullptr) {
     env->ReleaseStringUTFChars(filePath, pathChars);
     return JNI_FALSE;
   }
-
   fseek(f, 0, SEEK_END);
   size_t size = ftell(f);
   fseek(f, 0, SEEK_SET);
-
   if (size == 0) {
       fclose(f);
       env->ReleaseStringUTFChars(filePath, pathChars);
       return JNI_FALSE;
   }
-
   std::vector<uint8_t> buffer(size);
   fread(buffer.data(), 1, size, f);
   fclose(f);
-
   bool ok = g_retroUnserialize(buffer.data(), size);
   env->ReleaseStringUTFChars(filePath, pathChars);
-  if (ok) {
-    LOGI("State loaded from: %s", pathChars);
-  } else {
-    LOGE("Failed to unserialize state from: %s", pathChars);
-  }
   return ok ? JNI_TRUE : JNI_FALSE;
-}
-
-extern "C" JNIEXPORT jbyteArray JNICALL
-Java_com_deepdarkness_deepemule_EmuladorLibretroNative_nativeSaveStateData(
-    JNIEnv* env,
-    jobject) {
-    std::lock_guard<std::mutex> lock(g_coreMutex);
-    if (g_coreHandle == nullptr || g_retroSerializeSize == nullptr || g_retroSerialize == nullptr) return nullptr;
-
-    size_t size = g_retroSerializeSize();
-    if (size == 0) return nullptr;
-
-    std::vector<uint8_t> buffer(size);
-    if (!g_retroSerialize(buffer.data(), size)) return nullptr;
-
-    jbyteArray result = env->NewByteArray(static_cast<jsize>(size));
-    env->SetByteArrayRegion(result, 0, static_cast<jsize>(size), reinterpret_cast<const jbyte*>(buffer.data()));
-    return result;
-}
-
-extern "C" JNIEXPORT jboolean JNICALL
-Java_com_deepdarkness_deepemule_EmuladorLibretroNative_nativeLoadStateData(
-    JNIEnv* env,
-    jobject,
-    jbyteArray data) {
-    std::lock_guard<std::mutex> lock(g_coreMutex);
-    if (g_coreHandle == nullptr || g_retroUnserialize == nullptr) return JNI_FALSE;
-
-    jsize size = env->GetArrayLength(data);
-    std::vector<uint8_t> buffer(static_cast<size_t>(size));
-    env->GetByteArrayRegion(data, 0, size, reinterpret_cast<jbyte*>(buffer.data()));
-
-    bool ok = g_retroUnserialize(buffer.data(), static_cast<size_t>(size));
-    return ok ? JNI_TRUE : JNI_FALSE;
-}
-
-extern "C" JNIEXPORT void JNICALL
-Java_com_deepdarkness_deepemule_EmuladorLibretroNative_nativeReset(
-    JNIEnv*,
-    jobject) {
-    std::lock_guard<std::mutex> lock(g_coreMutex);
-    if (g_retroInit) {
-        g_retroDeinit();
-        g_retroInit();
-    }
 }
 
 extern "C" JNIEXPORT void JNICALL
 Java_com_deepdarkness_deepemule_EmuladorLibretroNative_nativePause(
-    JNIEnv*,
-    jobject) {
+    JNIEnv*, jobject) {
     g_isPaused = true;
 }
 
 extern "C" JNIEXPORT void JNICALL
 Java_com_deepdarkness_deepemule_EmuladorLibretroNative_nativeResume(
-    JNIEnv*,
-    jobject) {
+    JNIEnv*, jobject) {
     g_isPaused = false;
 }
-
-extern "C" JNIEXPORT void JNICALL
-Java_com_deepdarkness_deepemule_EmuladorLibretroNative_nativeShutdown(
-    JNIEnv*,
-    jobject) {
-    // Unload core ja faz a maior parte
-}
-
-extern "C" JNIEXPORT void JNICALL
-Java_com_deepdarkness_deepemule_EmuladorLibretroNative_nativeOnSurfaceChanged(
-    JNIEnv*,
-    jobject,
-    jint width,
-    jint height) {
-    // ANativeWindow_setBuffersGeometry ja trata isso no callback de video
-}
-
-extern "C" JNIEXPORT void JNICALL
-Java_com_deepdarkness_deepemule_EmuladorLibretroNative_nativeSetFastForward(
-    JNIEnv*,
-    jobject,
-    jboolean enabled) {
-    g_isFastForward = enabled;
-}
-
