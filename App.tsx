@@ -1,6 +1,6 @@
 import 'react-native-gesture-handler';
 import "./global.css";
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
@@ -15,11 +15,13 @@ import Configuracoes from './app/(tabs)/configuracoes';
 import DetalhesJogo from './app/detalhes-jogo';
 import Emulador from './app/emulador';
 import Busca from './app/busca';
+import BetaScreen from './app/beta';
 
-// Componentes
+// Componentes e Libs
 import RomPreloadSplash from './components/RomPreloadSplash';
 import { IconSymbol } from './components/ui/icon-symbol';
 import { ProvedorEmulacao } from './lib/contexto-emulacao';
+import { betaManager } from './lib/betaAccess';
 
 const Stack = createNativeStackNavigator();
 const Tab = createBottomTabNavigator();
@@ -69,29 +71,59 @@ function TabNavigator() {
 
 export default function App() {
   const [romPreloadComplete, setRomPreloadComplete] = useState(false);
+  const [hasBetaAccess, setHasBetaAccess] = useState<boolean | null>(null);
+
+  useEffect(() => {
+    const checkBeta = async () => {
+      const access = await betaManager.checkAccess();
+      setHasBetaAccess(access);
+    };
+    checkBeta();
+  }, []);
+
+  // Enquanto verifica o acesso beta
+  if (hasBetaAccess === null) {
+    return (
+      <View style={{ flex: 1, backgroundColor: '#000', justifyContent: 'center', alignItems: 'center' }}>
+        <ActivityIndicator size="large" color="#00F0FF" />
+      </View>
+    );
+  }
+
+  // Se não tem acesso, mostra tela de validação
+  if (!hasBetaAccess) {
+    return (
+      <SafeAreaProvider>
+        <BetaScreen onValidated={() => setHasBetaAccess(true)} />
+      </SafeAreaProvider>
+    );
+  }
+
+  // Se tem acesso, procede para o preload e o app
+  if (!romPreloadComplete) {
+    return (
+      <RomPreloadSplash
+        onComplete={() => {
+          setRomPreloadComplete(true);
+        }}
+      />
+    );
+  }
 
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
       <SafeAreaProvider>
-        {!romPreloadComplete ? (
-          <RomPreloadSplash
-            onComplete={() => {
-              setRomPreloadComplete(true);
-            }}
-          />
-        ) : (
-          <ProvedorEmulacao>
-            <NavigationContainer>
-              <StatusBar barStyle="light-content" backgroundColor="#000" />
-              <Stack.Navigator screenOptions={{ headerShown: false }}>
-                <Stack.Screen name="Tabs" component={TabNavigator} />
-                <Stack.Screen name="DetalhesJogo" component={DetalhesJogo} />
-                <Stack.Screen name="Emulador" component={Emulador} />
-                <Stack.Screen name="Busca" component={Busca} />
-              </Stack.Navigator>
-            </NavigationContainer>
-          </ProvedorEmulacao>
-        )}
+        <ProvedorEmulacao>
+          <NavigationContainer>
+            <StatusBar barStyle="light-content" backgroundColor="#000" />
+            <Stack.Navigator screenOptions={{ headerShown: false }}>
+              <Stack.Screen name="Tabs" component={TabNavigator} />
+              <Stack.Screen name="DetalhesJogo" component={DetalhesJogo} />
+              <Stack.Screen name="Emulador" component={Emulador} />
+              <Stack.Screen name="Busca" component={Busca} />
+            </Stack.Navigator>
+          </NavigationContainer>
+        </ProvedorEmulacao>
       </SafeAreaProvider>
     </GestureHandlerRootView>
   );

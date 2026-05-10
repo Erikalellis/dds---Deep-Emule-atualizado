@@ -1,24 +1,27 @@
-import { useColorScheme } from "react-native";
+import { useColorScheme } from 'react-native';
 
-const themeColors = {
-  primary: "#00F0FF",
-  secondary: "#00FF33",
-  accent: "#FF0000",
-  background: "#0A0A0A",
-  surface: "#1A1A2E",
-  foreground: "#FFFFFF",
-  muted: "#808080",
-  border: "#333333",
-  success: "#00FF33",
-  warning: "#FF8800",
-  error: "#FF0000",
-};
+/**
+ * Deep Emule 2026 - Hook de Cores Dinâmicas
+ * @module useColors
+ */
+export const useColors = () => {
+  const scheme = useColorScheme();
+  const isDark = scheme === 'dark';
 
-export function useColors() {
-  const colorScheme = useColorScheme();
-  
+  // Design System Cyberpunk Neon
   return {
-    ...themeColors,
-    isDark: colorScheme === "dark",
+    primary: '#00F0FF',   // Neon Blue
+    secondary: '#FF00AA', // Neon Pink
+    accent: '#00FF66',    // Neon Green
+    background: isDark ? '#0A0A0A' : '#F0F0F0',
+    text: isDark ? '#FFFFFF' : '#000000',
+    textMuted: isDark ? '#888888' : '#666666',
+    border: isDark ? '#1A1A1A' : '#DDDDDD',
+    card: isDark ? '#121212' : '#FFFFFF',
+    surface: isDark ? '#1A1A2E' : '#EEEEEE',
+    error: '#FF4444',
+    success: '#00FF66',
+    warning: '#FFBB00',
+    isDark
   };
-}
+};

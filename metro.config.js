@@ -1,13 +1,33 @@
-const { getDefaultConfig } = require("@react-native/metro-config");
+const { getDefaultConfig, mergeConfig } = require("@react-native/metro-config");
 const { withNativeWind } = require("nativewind/metro");
 const fs = require("fs");
+const path = require("path");
 
-const config = getDefaultConfig(__dirname);
+const defaultConfig = getDefaultConfig(__dirname);
 const realProjectRoot = fs.realpathSync.native ? fs.realpathSync.native(__dirname) : fs.realpathSync(__dirname);
 
-// On Windows, builds executed from a mapped drive (subst) can resolve files to the real path.
-// Keep both roots watched to avoid Metro SHA-1 resolution failures.
-config.projectRoot = realProjectRoot;
-config.watchFolders = Array.from(new Set([...(config.watchFolders || []), __dirname, realProjectRoot]));
+const config = {
+  resolver: {
+    sourceExts: [...defaultConfig.resolver.sourceExts, 'cjs', 'mjs'],
+    resolveRequest: (context, moduleName, platform) => {
+      // Resolver alias @/ para a raiz do projeto
+      if (moduleName.startsWith('@/')) {
+        const modulePath = path.join(realProjectRoot, moduleName.replace('@/', './'));
+        return context.resolveRequest(context, modulePath, platform);
+      }
+      return context.resolveRequest(context, moduleName, platform);
+    },
+  },
+  projectRoot: realProjectRoot,
+  watchFolders: Array.from(new Set([...(defaultConfig.watchFolders || []), __dirname, realProjectRoot])),
+  transformer: {
+    getTransformOptions: async () => ({
+      transform: {
+        experimentalImportSupport: false,
+        inlineRequires: true,
+      },
+    }),
+  },
+};
 
-module.exports = withNativeWind(config, { input: "./global.css" });
+module.exports = withNativeWind(mergeConfig(defaultConfig, config), { input: "./global.css" });
