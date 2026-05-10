@@ -38,6 +38,7 @@ public class BluetoothHIDManager {
     private List<BluetoothDevice> connectedDevices = new ArrayList<>();
     private Map<String, Integer> devicePlayerMap = new HashMap<>();
     private boolean isScanning = false;
+    private boolean isCaptureMode = false;
 
     // Mapeamento de controles conectados
     private Map<Integer, GameController> activeControllers = new HashMap<>();
@@ -135,10 +136,19 @@ public class BluetoothHIDManager {
         }
     }
 
+    public void setCaptureMode(boolean enabled) {
+        this.isCaptureMode = enabled;
+    }
+
     public boolean processKeyEvent(KeyEvent event, int playerId) {
         if (callback == null) return false;
         int action = event.getAction();
         boolean pressed = (action == KeyEvent.ACTION_DOWN);
+
+        if (isCaptureMode && pressed) {
+            callback.onRawKeyEvent(event.getKeyCode(), event.getScanCode());
+            return true;
+        }
 
         com.deepdarkness.deepemule.bluetooth.ButtonResult result = BluetoothHIDMapper.mapKeyEvent(event);
 

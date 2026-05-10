@@ -23,7 +23,7 @@ import java.util.concurrent.atomic.AtomicReference
 import kotlin.concurrent.thread
 
 class EmuladorLibretroModule(private val appContext: ReactApplicationContext) :
-  ReactContextBaseJavaModule(appContext) {
+  ReactContextBaseJavaModule(appContext), com.deepdarkness.deepemule.bluetooth.InputCallback {
 
   companion object {
     private const val TAG = "EmuladorLibretro"
@@ -115,9 +115,11 @@ class EmuladorLibretroModule(private val appContext: ReactApplicationContext) :
 
       // Calibração de áudio específica para cores pesados
       if (coreSolicitado.contains("pcsx_rearmed")) {
-          EmuladorLibretroNative.nativeCalibrateAudio(0, 3) // 3 bursts para estabilidade no PS1
+          EmuladorLibretroNative.nativeCalibrateAudio(0, 4) // 4 bursts para estabilidade extrema no PS1
+      } else if (coreSolicitado.contains("mupen64plus")) {
+          EmuladorLibretroNative.nativeCalibrateAudio(0, 4) // N64 também precisa de mais buffer
       } else {
-          EmuladorLibretroNative.nativeCalibrateAudio(0, 2) // Default 2 bursts
+          EmuladorLibretroNative.nativeCalibrateAudio(0, 3) // Default 3 bursts para intermediários
       }
 
       if (!EmuladorLibretroNative.nativeLoadGame(romFile.absolutePath)) {
@@ -125,6 +127,7 @@ class EmuladorLibretroModule(private val appContext: ReactApplicationContext) :
       }
 
       iniciarLoop()
+      BluetoothHIDManager.getInstance(appContext).setInputCallback(this)
 
       // Lançar Activity Nativa
       val intent = Intent(appContext, EmulationActivity::class.java).apply {
@@ -191,8 +194,12 @@ class EmuladorLibretroModule(private val appContext: ReactApplicationContext) :
   @ReactMethod
   fun retomar() = retomarInterno()
 
-  @ReactMethod
   fun parar() = pararInterno()
+
+  @ReactMethod
+  fun setCaptureMode(enabled: Boolean) {
+      BluetoothHIDManager.getInstance(appContext).setCaptureMode(enabled)
+  }
 
   @ReactMethod
   fun salvarEstado(slot: Int, promise: Promise) {
@@ -263,6 +270,23 @@ class EmuladorLibretroModule(private val appContext: ReactApplicationContext) :
     
     // 3. Tentar caminho direto fornecido
     return EmuladorLibretroNative.nativeLoadCore(resolverArquivo(entradaCore)?.absolutePath ?: entradaCore)
+  }
+
+  override fun onRawKeyEvent(keyCode: Int, scanCode: Int) {
+    val map = Arguments.createMap().apply {
+      putInt("keyCode", keyCode)
+      putInt("scanCode", scanCode)
+    }
+    appContext.getJSModule(DeviceEventManagerModule.RCTDeviceEventEmitter::class.java)
+      .emit("gamepadRawKey", map)
+  }
+
+  override fun onButtonPress(buttonId: Int, pressed: Boolean) {
+    definirInput(buttonId, pressed)
+  }
+
+  override fun onAnalogMove(stickId: Int, axis: Int, value: Float) {
+    EmuladorLibretroNative.nativeSetAnalogAxis(stickId, axis, value)
   }
 
   @ReactMethod

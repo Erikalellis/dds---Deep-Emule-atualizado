@@ -146,7 +146,7 @@ static std::array<int16_t, 16> g_inputState{};
 static std::array<int16_t, 4> g_analogState{}; // Left X, Left Y, Right X, Right Y
 
 static int32_t g_audioFramesPerBurst = 0;
-static int32_t g_audioBufferSizeInBursts = 2;
+static int32_t g_audioBufferSizeInBursts = 3; // Aumentado para 3 por padrão para melhor sincronia
 
 class LibretroAudioEngine : public oboe::AudioStreamDataCallback, public oboe::AudioStreamErrorCallback {
 public:
@@ -168,10 +168,12 @@ public:
 
         oboe::Result result = builder.openStream(mStream);
         if (result == oboe::Result::OK && mStream) {
-            if (g_audioBufferSizeInBursts > 0) {
-                mStream->setBufferSizeInFrames(mStream->getFramesPerBurst() * g_audioBufferSizeInBursts);
-            }
+            // Buffer adaptativo para eliminar estalos em dispositivos variados
+            int32_t burstSize = mStream->getFramesPerBurst();
+            int32_t targetSize = burstSize * (g_audioBufferSizeInBursts > 0 ? g_audioBufferSizeInBursts : 3);
+            mStream->setBufferSizeInFrames(targetSize);
             mStream->requestStart();
+            LOGI("Oboe started: burst=%d, buffer=%d", burstSize, targetSize);
         }
         return result;
     }

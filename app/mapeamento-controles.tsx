@@ -18,6 +18,10 @@ import { useNavigation } from '@react-navigation/native';
 import { useColors } from '@/hooks/use-colors';
 import { ScreenContainer } from '@/components/screen-container';
 import { IconSymbol } from '@/components/ui/icon-symbol';
+import { NativeModules, NativeEventEmitter } from 'react-native';
+
+const { EmuladorLibretro } = NativeModules;
+const eventEmitter = new NativeEventEmitter(EmuladorLibretro);
 
 interface MappingItem {
   id: string;
@@ -47,18 +51,26 @@ export default function MapeamentoControles() {
   const [mappings, setMappings] = useState<MappingItem[]>(DEFAULT_MAPPING);
   const [awaitingKey, setAwaitingKey] = useState<string | null>(null);
 
-  const startMapping = (id: string) => {
-    setAwaitingKey(id);
-    // Aqui no futuro dispararíamos um listener nativo
-    Alert.alert('Aguardando...', 'Pressione o botão no seu controle agora.');
+  useEffect(() => {
+    // Ativar captura nativa de teclas
+    NativeModules.EmuladorLibretro.setCaptureMode(true);
 
-    // Simulação para demo (em produção isso viria do NativeEventEmitter)
-    setTimeout(() => {
-        if (id === awaitingKey) {
-            updateMapping(id, 96, 'Botão 1');
+    const subscription = eventEmitter.addListener('gamepadRawKey', (event) => {
+        if (awaitingKey) {
+            updateMapping(awaitingKey, event.keyCode, `Key ${event.keyCode}`);
             setAwaitingKey(null);
         }
-    }, 2000);
+    });
+
+    return () => {
+        subscription.remove();
+        NativeModules.EmuladorLibretro.setCaptureMode(false);
+    };
+  }, [awaitingKey]);
+
+  const startMapping = (id: string) => {
+    setAwaitingKey(id);
+    Alert.alert('Mapeando', 'Pressione o botão físico agora.');
   };
 
   const updateMapping = (id: string, code: number, name: string) => {
