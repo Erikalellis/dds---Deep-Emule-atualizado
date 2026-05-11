@@ -93,6 +93,10 @@ class EmulationActivity : AppCompatActivity(),
             override fun onAnalogMove(stickId: Int, axis: Int, value: Float) {
                 sendAnalogInput(stickId, axis, value)
             }
+            override fun onRawKeyEvent(keyCode: Int, scanCode: Int) {
+                // Durante o jogo não fazemos nada com a tecla bruta,
+                // apenas o mapeamento usa isso.
+            }
         })
     }
 

@@ -5,6 +5,9 @@ const path = require("path");
 const defaultConfig = getDefaultConfig(__dirname);
 
 const config = {
+  maxWorkers: 1, // Reduzir uso de memória limitando workers
+  projectRoot: __dirname,
+  watchFolders: [__dirname],
   resolver: {
     sourceExts: [...defaultConfig.resolver.sourceExts, 'cjs', 'mjs'],
     resolveRequest: (context, moduleName, platform) => {
