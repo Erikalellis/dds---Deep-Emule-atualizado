@@ -3,13 +3,22 @@ module.exports = function (api) {
   const moduleResolver = require('babel-plugin-module-resolver');
   const moduleResolverPlugin = moduleResolver.default || moduleResolver;
   return {
-    presets: ['module:@react-native/babel-preset', 'nativewind/babel'],
+    presets: [
+      ['module:@react-native/babel-preset', {
+        runtime: "automatic",
+        importSource: "nativewind"
+      }],
+      'nativewind/babel',
+    ],
     plugins: [
       [
         moduleResolverPlugin,
         {
           alias: {
             '@': './',
+            'react-native-vector-icons': './crash_fix/react-native-vector-icons',
+            '@expo/vector-icons': './crash_fix/react-native-vector-icons',
+            'expo-font': './crash_fix/expo-font-mock.js',
           },
         },
       ],

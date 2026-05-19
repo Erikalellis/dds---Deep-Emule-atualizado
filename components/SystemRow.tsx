@@ -119,71 +119,37 @@ export const SystemRow = memo(function SystemRow({
   if (rowData.length === 0) return null;
 
   return (
-    <View className="mb-8">
-      {/* Header com título e botão */}
-      <View className="mb-4 flex-row items-center justify-between" style={{ paddingHorizontal: horizontalPadding }}>
-        {/* Ícone e título do sistema */}
+    <View className="mb-10">
+      {/* Header Estilo Xbox */}
+      <View className="mb-6 flex-row items-end justify-between px-8">
         <TouchableOpacity
           activeOpacity={0.7}
           onPress={handleSystemPress}
           className="flex-row items-center"
         >
-          <View
-            className="w-12 h-12 rounded-2xl items-center justify-center mr-3 overflow-hidden"
-            style={{
-              backgroundColor: surfaceColor,
-              borderWidth: 1,
-              borderColor: borderColor,
-            }}
-          >
-            <LinearGradient
-              colors={[primaryColor, primaryColor + '80']}
-              style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 }}
-              start={{ x: 0, y: 0 }}
-              end={{ x: 1, y: 1 }}
-            />
-            {system.iconSource ? (
-              <Image source={system.iconSource} className="w-6 h-6 z-10" resizeMode="contain" />
-            ) : (
-              <Text className="text-xl z-10" style={{ color: Colors.text }}>{system.icon}</Text>
-            )}
+          <View className="mr-3">
+             <Text className="text-3xl">{system.icon}</Text>
           </View>
 
           <View>
-            <Text className="font-black" style={{ color: Colors.text, ...Typography.title }}>
+            <Text className="text-white font-black text-xl uppercase tracking-tight italic">
               {system.label}
             </Text>
-            <View className="flex-row items-center gap-2">
-              <Text className="uppercase" style={{ color: Colors.textMuted, ...Typography.small, fontWeight: '700' }}>
-                {games.length} jogo{games.length !== 1 ? 's' : ''}
-              </Text>
-              {games.length > maxItems && (
-                <View className="px-2 py-0.5 rounded-full" style={{ backgroundColor: surfaceColor }}>
-                  <Text className="text-[8px] font-bold uppercase" style={{ color: primaryColor }}>
-                    +{games.length - maxItems}
-                  </Text>
-                </View>
-              )}
-            </View>
+            <Text className="text-primary font-black text-[10px] uppercase tracking-widest -mt-1">
+              {games.length} JOGOS DISPONÍVEIS
+            </Text>
           </View>
         </TouchableOpacity>
 
-        {/* Botão Ver todos */}
         {onPressSeeAll && (
           <TouchableOpacity
             onPress={handleSeeAllPress}
-            className="px-4 py-2 rounded-full flex-row items-center gap-2"
-            style={{
-              borderWidth: 1,
-              borderColor: borderColor,
-              backgroundColor: surfaceColor
-            }}
+            className="pb-1"
             activeOpacity={0.7}
           >
-            <Text className="uppercase" style={{ color: primaryColor, ...Typography.small, fontWeight: '700' }}>
-              Ver todos
+            <Text className="text-zinc-500 font-black text-[10px] uppercase tracking-widest">
+              Explorar tudo
             </Text>
-            <IconSymbol name="arrow-forward" size={14} color={primaryColor} />
           </TouchableOpacity>
         )}
       </View>
@@ -195,8 +161,8 @@ export const SystemRow = memo(function SystemRow({
         data={rowData}
         keyExtractor={(item, index) => `${item.id}_${index}`}
         contentContainerStyle={{
-          paddingHorizontal: horizontalPadding,
-          gap: Spacing.md
+          paddingHorizontal: 32,
+          gap: 16
         }}
         showsHorizontalScrollIndicator={false}
         windowSize={5}
@@ -205,7 +171,7 @@ export const SystemRow = memo(function SystemRow({
         updateCellsBatchingPeriod={50}
         removeClippedSubviews={Platform.OS === 'android'}
         decelerationRate="fast"
-        snapToInterval={width * 0.4 + Spacing.md}
+        snapToInterval={width * 0.4 + 16}
         snapToAlignment="start"
         renderItem={({ item, index }) => (
           <RomCard
@@ -226,38 +192,6 @@ export const SystemRow = memo(function SystemRow({
         )}
         scrollEventThrottle={16}
       />
-
-      {/* Gradiente de fade nas bordas (efeito visual) */}
-      {rowData.length > 3 && (
-        <>
-          <LinearGradient
-            colors={['rgba(0,0,0,0)', 'rgba(0,0,0,0.8)']}
-            start={{ x: 0, y: 0 }}
-            end={{ x: 1, y: 0 }}
-            style={{
-              position: 'absolute',
-              right: 0,
-              top: 60,
-              bottom: 0,
-              width: 40,
-              pointerEvents: 'none',
-            }}
-          />
-          <LinearGradient
-            colors={['rgba(0,0,0,0.8)', 'rgba(0,0,0,0)']}
-            start={{ x: 0, y: 0 }}
-            end={{ x: 1, y: 0 }}
-            style={{
-              position: 'absolute',
-              left: 0,
-              top: 60,
-              bottom: 0,
-              width: 40,
-              pointerEvents: 'none',
-            }}
-          />
-        </>
-      )}
     </View>
   );
 });

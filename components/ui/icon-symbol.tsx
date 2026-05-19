@@ -1,89 +1,50 @@
 /**
- * Deep Emule 2026 - Sistema de Ícones Premium
- * @module icon-symbol
- * @description Componente unificado de ícones com suporte a múltiplas fontes e animações
- * @version 3.0.0
- * 
- * Deep Darkness Studios - Erika Lellis
- * "Where shadows become games"
+ * Deep Emule 2026 - Sistema de Ícones (Versão Safe/No-Crash)
+ * @description Fallback para evitar crash quando fontes nativas não carregam
  */
 
-import React, { memo, useMemo, type ComponentProps } from 'react';
+import React, { memo, useMemo } from 'react';
 import {
   View,
-  StyleSheet,
+  Text,
   type ViewStyle,
   type TextStyle,
   Animated,
-  Platform,
 } from 'react-native';
-import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
-import Ionicons from 'react-native-vector-icons/Ionicons';
-import FontAwesome6 from 'react-native-vector-icons/FontAwesome6';
-import Feather from 'react-native-vector-icons/Feather';
-import AntDesign from 'react-native-vector-icons/AntDesign';
 import { TouchableOpacity } from 'react-native-gesture-handler';
 
-// ==================== TIPOS ====================
+// Mocks para evitar erros de tipagem em outros arquivos
+const MaterialIcons = { name: '' };
+const Ionicons = { name: '' };
+const FontAwesome6 = { name: '' };
+const Feather = { name: '' };
+const AntDesign = { name: '' };
 
 export type IconFamily = 'material' | 'ionicons' | 'fontawesome6' | 'feather' | 'antdesign';
-
-export type IconName = 
-  | ComponentProps<typeof MaterialIcons>['name']
-  | ComponentProps<typeof Ionicons>['name']
-  | ComponentProps<typeof FontAwesome6>['name']
-  | ComponentProps<typeof Feather>['name']
-  | ComponentProps<typeof AntDesign>['name'];
+export type IconName = string;
 
 export interface IconSymbolProps {
-  /** Nome do ícone */
   name: IconName;
-  /** Tamanho do ícone em pixels */
   size?: number;
-  /** Cor do ícone */
   color?: string;
-  /** Estilo adicional */
   style?: ViewStyle | TextStyle;
-  /** Família do ícone (padrão: material) */
   family?: IconFamily;
-  /** Se o ícone pode ser pressionado */
   pressable?: boolean;
-  /** Função chamada ao pressionar */
   onPress?: () => void;
-  /** Animação ao pressionar (escala) */
   animateOnPress?: boolean;
-  /** Opacidade do ícone */
   opacity?: number;
-  /** Rotação em graus */
   rotation?: number;
-  /** Se o ícone está ativo/selecionado */
   active?: boolean;
-  /** Cor quando ativo */
   activeColor?: string;
-  /** Tamanho do toque (padding extra) */
   hitSlop?: number;
-  /** Acessibilidade */
   accessibilityLabel?: string;
 }
-
-// ==================== MAPEAMENTO DE ÍCONES ====================
-
-const iconFamilyMap: Record<IconFamily, typeof MaterialIcons> = {
-  material: MaterialIcons,
-  ionicons: Ionicons as any,
-  fontawesome6: FontAwesome6 as any,
-  feather: Feather as any,
-  antdesign: AntDesign as any,
-};
-
-// ==================== COMPONENTE PRINCIPAL ====================
 
 const IconSymbolComponent: React.FC<IconSymbolProps> = ({
   name,
   size = 24,
   color = '#FFFFFF',
   style,
-  family = 'material',
   pressable = false,
   onPress,
   animateOnPress = true,
@@ -94,83 +55,45 @@ const IconSymbolComponent: React.FC<IconSymbolProps> = ({
   hitSlop = 8,
   accessibilityLabel,
 }) => {
-  // Animações
   const scaleAnim = React.useRef(new Animated.Value(1)).current;
-  const rotationAnim = React.useRef(new Animated.Value(rotation)).current;
-
-  // Cor final (ativa ou padrão)
   const finalColor = active ? activeColor : color;
 
-  // Rotação em radianos
-  const spin = rotationAnim.interpolate({
-    inputRange: [-360, 0, 360],
-    outputRange: ['-360deg', '0deg', '360deg'],
-  });
-
-  // Animação de pressão
   const handlePressIn = () => {
     if (animateOnPress && pressable) {
-      Animated.spring(scaleAnim, {
-        toValue: 0.85,
-        useNativeDriver: true,
-        speed: 50,
-        bounciness: 4,
-      }).start();
+      Animated.spring(scaleAnim, { toValue: 0.85, useNativeDriver: true, speed: 50, bounciness: 4 }).start();
     }
   };
 
   const handlePressOut = () => {
     if (animateOnPress && pressable) {
-      Animated.spring(scaleAnim, {
-        toValue: 1,
-        useNativeDriver: true,
-        speed: 50,
-        bounciness: 4,
-      }).start();
+      Animated.spring(scaleAnim, { toValue: 1, useNativeDriver: true, speed: 50, bounciness: 4 }).start();
     }
   };
 
-  // Selecionar o componente de ícone correto
-  const IconComponent = iconFamilyMap[family];
-
-  // Estilos combinados
-  const iconStyle = useMemo(() => {
-    const baseStyle: any = [style];
-    
-    if (rotation !== 0) {
-      baseStyle.push({ transform: [{ rotate: spin }] });
-    }
-    
-    if (animateOnPress && pressable) {
-      baseStyle.push({ transform: [{ scale: scaleAnim }] });
-    }
-    
-    return baseStyle;
-  }, [style, rotation, spin, animateOnPress, pressable, scaleAnim]);
-
-  // Conteúdo do ícone
   const iconContent = (
     <Animated.View
       style={[
         {
           opacity,
-          transform: iconStyle.reduce((acc, curr) => {
-            if (curr?.transform) return [...acc, ...curr.transform];
-            return acc;
-          }, []),
+          width: size,
+          height: size,
+          backgroundColor: finalColor + '33', // 20% opacity background
+          borderRadius: size / 4,
+          justifyContent: 'center',
+          alignItems: 'center',
+          borderWidth: 1,
+          borderColor: finalColor,
+          transform: [{ scale: animateOnPress && pressable ? scaleAnim : 1 }, { rotate: rotation + 'deg' }],
         },
+        style as any
       ]}
     >
-      <IconComponent
-        name={name as any}
-        size={size}
-        color={finalColor}
-        style={style}
-      />
+      <Text style={{ color: finalColor, fontSize: size / 2.5, fontWeight: 'bold' }}>
+        {name.substring(0, 1).toUpperCase()}
+      </Text>
     </Animated.View>
   );
 
-  // Se for pressionável, envolve em TouchableOpacity
   if (pressable) {
     return (
       <TouchableOpacity
@@ -179,8 +102,7 @@ const IconSymbolComponent: React.FC<IconSymbolProps> = ({
         onPressOut={handlePressOut}
         activeOpacity={0.7}
         hitSlop={{ top: hitSlop, bottom: hitSlop, left: hitSlop, right: hitSlop }}
-        accessibilityLabel={accessibilityLabel || `Ícone ${name}`}
-        accessibilityRole="imagebutton"
+        accessibilityLabel={accessibilityLabel || `Icon ${name}`}
       >
         {iconContent}
       </TouchableOpacity>
@@ -190,266 +112,47 @@ const IconSymbolComponent: React.FC<IconSymbolProps> = ({
   return iconContent;
 };
 
-// ==================== ÍCONES PRÉ-DEFINIDOS PARA EMULAÇÃO ====================
-
-interface PresetIconProps extends Omit<IconSymbolProps, 'name' | 'family'> {
-  size?: number;
-  color?: string;
-}
-
-export const GamepadIcon: React.FC<PresetIconProps> = (props) => (
-  <IconSymbol {...props} name="sports-esports" family="material" />
-);
-
-export const SettingsIcon: React.FC<PresetIconProps> = (props) => (
-  <IconSymbol {...props} name="settings" family="material" />
-);
-
-export const SearchIcon: React.FC<PresetIconProps> = (props) => (
-  <IconSymbol {...props} name="search" family="material" />
-);
-
-export const HomeIcon: React.FC<PresetIconProps> = (props) => (
-  <IconSymbol {...props} name="home" family="material" />
-);
-
-export const LibraryIcon: React.FC<PresetIconProps> = (props) => (
-  <IconSymbol {...props} name="library-books" family="material" />
-);
-
-export const FavoriteIcon: React.FC<PresetIconProps & { filled?: boolean }> = ({ 
-  filled, 
-  ...props 
-}) => (
-  <IconSymbol 
-    {...props} 
-    name={filled ? 'favorite' : 'favorite-border'} 
-    family="material" 
-  />
-);
-
-export const PlayIcon: React.FC<PresetIconProps> = (props) => (
-  <IconSymbol {...props} name="play-circle" family="material" />
-);
-
-export const PauseIcon: React.FC<PresetIconProps> = (props) => (
-  <IconSymbol {...props} name="pause-circle" family="material" />
-);
-
-export const SaveIcon: React.FC<PresetIconProps> = (props) => (
-  <IconSymbol {...props} name="save" family="material" />
-);
-
-export const LoadIcon: React.FC<PresetIconProps> = (props) => (
-  <IconSymbol {...props} name="folder-open" family="material" />
-);
-
-export const MenuIcon: React.FC<PresetIconProps> = (props) => (
-  <IconSymbol {...props} name="menu" family="material" />
-);
-
-export const ArrowBackIcon: React.FC<PresetIconProps> = (props) => (
-  <IconSymbol {...props} name="arrow-back" family="material" />
-);
-
-export const ArrowForwardIcon: React.FC<PresetIconProps> = (props) => (
-  <IconSymbol {...props} name="arrow-forward" family="material" />
-);
-
-export const CloseIcon: React.FC<PresetIconProps> = (props) => (
-  <IconSymbol {...props} name="close" family="material" />
-);
-
-export const CheckIcon: React.FC<PresetIconProps> = (props) => (
-  <IconSymbol {...props} name="check" family="material" />
-);
-
-export const InfoIcon: React.FC<PresetIconProps> = (props) => (
-  <IconSymbol {...props} name="info" family="material" />
-);
-
-export const WarningIcon: React.FC<PresetIconProps> = (props) => (
-  <IconSymbol {...props} name="warning" family="material" />
-);
-
-export const ErrorIcon: React.FC<PresetIconProps> = (props) => (
-  <IconSymbol {...props} name="error" family="material" />
-);
-
-export const SuccessIcon: React.FC<PresetIconProps> = (props) => (
-  <IconSymbol {...props} name="check-circle" family="material" />
-);
-
-export const DownloadIcon: React.FC<PresetIconProps> = (props) => (
-  <IconSymbol {...props} name="download" family="material" />
-);
-
-export const UploadIcon: React.FC<PresetIconProps> = (props) => (
-  <IconSymbol {...props} name="upload" family="material" />
-);
-
-export const DeleteIcon: React.FC<PresetIconProps> = (props) => (
-  <IconSymbol {...props} name="delete" family="material" />
-);
-
-export const EditIcon: React.FC<PresetIconProps> = (props) => (
-  <IconSymbol {...props} name="edit" family="material" />
-);
-
-export const AddIcon: React.FC<PresetIconProps> = (props) => (
-  <IconSymbol {...props} name="add" family="material" />
-);
-
-export const RemoveIcon: React.FC<PresetIconProps> = (props) => (
-  <IconSymbol {...props} name="remove" family="material" />
-);
-
-export const RefreshIcon: React.FC<PresetIconProps> = (props) => (
-  <IconSymbol {...props} name="refresh" family="material" />
-);
-
-// ==================== ÍCONES POR CONSOLE ====================
-
-export const NESIcon: React.FC<PresetIconProps> = (props) => (
-  <IconSymbol {...props} name="videogame-asset" family="material" />
-);
-
-export const SNESIcon: React.FC<PresetIconProps> = (props) => (
-  <IconSymbol {...props} name="controller-classic" family="material" />
-);
-
-export const N64Icon: React.FC<PresetIconProps> = (props) => (
-  <IconSymbol {...props} name="gaming" family="ionicons" />
-);
-
-export const PS1Icon: React.FC<PresetIconProps> = (props) => (
-  <IconSymbol {...props} name="playstation" family="fontawesome6" />
-);
-
-export const MegaDriveIcon: React.FC<PresetIconProps> = (props) => (
-  <IconSymbol {...props} name="gamepad" family="material" />
-);
-
-export const GameBoyIcon: React.FC<PresetIconProps> = (props) => (
-  <IconSymbol {...props} name="gamepad" family="material" />
-);
-
-// ==================== ÍCONES CUSTOMIZADOS ====================
-
-interface AnimatedIconProps extends IconSymbolProps {
-  animated?: boolean;
-  pulse?: boolean;
-  spin?: boolean;
-}
-
-export const AnimatedIcon: React.FC<AnimatedIconProps> = ({
-  animated = false,
-  pulse = false,
-  spin = false,
-  ...props
-}) => {
-  const pulseAnim = React.useRef(new Animated.Value(1)).current;
-  const spinAnim = React.useRef(new Animated.Value(0)).current;
-
-  React.useEffect(() => {
-    if (pulse) {
-      Animated.loop(
-        Animated.sequence([
-          Animated.timing(pulseAnim, {
-            toValue: 1.2,
-            duration: 500,
-            useNativeDriver: true,
-          }),
-          Animated.timing(pulseAnim, {
-            toValue: 1,
-            duration: 500,
-            useNativeDriver: true,
-          }),
-        ])
-      ).start();
-    }
-
-    if (spin) {
-      Animated.loop(
-        Animated.timing(spinAnim, {
-          toValue: 1,
-          duration: 1000,
-          useNativeDriver: true,
-        })
-      ).start();
-    }
-  }, [pulse, spin]);
-
-  const spinValue = spinAnim.interpolate({
-    inputRange: [0, 1],
-    outputRange: ['0deg', '360deg'],
-  });
-
-  return (
-    <Animated.View
-      style={{
-        transform: [
-          { scale: pulse ? pulseAnim : 1 },
-          { rotate: spin ? spinValue : '0deg' },
-        ],
-      }}
-    >
-      <IconSymbol {...props} />
-    </Animated.View>
-  );
-};
-
-// ==================== BOTÃO COM ÍCONE ====================
-
-interface IconButtonProps extends IconSymbolProps {
-  onPress: () => void;
-  backgroundColor?: string;
-  size?: number;
-  iconSize?: number;
-  disabled?: boolean;
-}
-
-export const IconButton: React.FC<IconButtonProps> = ({
-  onPress,
-  backgroundColor = 'transparent',
-  size = 48,
-  iconSize = 24,
-  disabled = false,
-  ...iconProps
-}) => {
-  return (
-    <TouchableOpacity
-      onPress={onPress}
-      disabled={disabled}
-      activeOpacity={0.7}
-      style={[
-        styles.iconButton,
-        {
-          width: size,
-          height: size,
-          borderRadius: size / 2,
-          backgroundColor,
-          opacity: disabled ? 0.5 : 1,
-        },
-      ]}
-    >
-      <IconSymbol {...iconProps} size={iconSize} />
-    </TouchableOpacity>
-  );
-};
-
-// ==================== ESTILOS ====================
-
-const styles = StyleSheet.create({
-  iconButton: {
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
-
-// ==================== EXPORTAÇÃO ====================
-
-// Componente principal memoizado para evitar re-renderizações
 export const IconSymbol = memo(IconSymbolComponent);
+
+// Presets (Exportar versões que não crasham)
+export const GamepadIcon = (props: any) => <IconSymbol {...props} name="G" />;
+export const SettingsIcon = (props: any) => <IconSymbol {...props} name="S" />;
+export const SearchIcon = (props: any) => <IconSymbol {...props} name="Q" />;
+export const HomeIcon = (props: any) => <IconSymbol {...props} name="H" />;
+export const LibraryIcon = (props: any) => <IconSymbol {...props} name="L" />;
+export const FavoriteIcon = (props: any) => <IconSymbol {...props} name={props.filled ? "F" : "f"} />;
+export const PlayIcon = (props: any) => <IconSymbol {...props} name="P" />;
+export const PauseIcon = (props: any) => <IconSymbol {...props} name="||" />;
+export const SaveIcon = (props: any) => <IconSymbol {...props} name="V" />;
+export const LoadIcon = (props: any) => <IconSymbol {...props} name="O" />;
+export const MenuIcon = (props: any) => <IconSymbol {...props} name="M" />;
+export const ArrowBackIcon = (props: any) => <IconSymbol {...props} name="<" />;
+export const ArrowForwardIcon = (props: any) => <IconSymbol {...props} name=">" />;
+export const CloseIcon = (props: any) => <IconSymbol {...props} name="X" />;
+export const CheckIcon = (props: any) => <IconSymbol {...props} name="OK" />;
+export const InfoIcon = (props: any) => <IconSymbol {...props} name="i" />;
+export const WarningIcon = (props: any) => <IconSymbol {...props} name="!" />;
+export const ErrorIcon = (props: any) => <IconSymbol {...props} name="E" />;
+export const SuccessIcon = (props: any) => <IconSymbol {...props} name="S" />;
+export const DownloadIcon = (props: any) => <IconSymbol {...props} name="D" />;
+export const UploadIcon = (props: any) => <IconSymbol {...props} name="U" />;
+export const DeleteIcon = (props: any) => <IconSymbol {...props} name="Del" />;
+export const EditIcon = (props: any) => <IconSymbol {...props} name="Ed" />;
+export const AddIcon = (props: any) => <IconSymbol {...props} name="+" />;
+export const RemoveIcon = (props: any) => <IconSymbol {...props} name="-" />;
+export const RefreshIcon = (props: any) => <IconSymbol {...props} name="R" />;
+export const NESIcon = (props: any) => <IconSymbol {...props} name="N" />;
+export const SNESIcon = (props: any) => <IconSymbol {...props} name="S" />;
+export const N64Icon = (props: any) => <IconSymbol {...props} name="64" />;
+export const PS1Icon = (props: any) => <IconSymbol {...props} name="P1" />;
+export const MegaDriveIcon = (props: any) => <IconSymbol {...props} name="M" />;
+export const GameBoyIcon = (props: any) => <IconSymbol {...props} name="GB" />;
+
+export const AnimatedIcon = (props: any) => <IconSymbol {...props} />;
+export const IconButton = (props: any) => (
+    <TouchableOpacity onPress={props.onPress} style={{ padding: 10 }}>
+        <IconSymbol {...props} />
+    </TouchableOpacity>
+);
 
 export default IconSymbol;

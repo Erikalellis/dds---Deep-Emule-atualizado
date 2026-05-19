@@ -14,7 +14,7 @@ import {
   StyledTextInput as TextInput,
   StyledActivityIndicator as ActivityIndicator,
 } from '@/components/styled';
-import { Colors, Spacing, Typography } from '@/theme/designSystem';
+import { Colors } from '@/theme/designSystem';
 import { triggerHaptic } from '@/utils/haptics';
 
 export default function Biblioteca() {
@@ -22,13 +22,11 @@ export default function Biblioteca() {
   const route = useRoute<any>();
   const filtroSistema = route.params?.sistema as string | undefined;
   const { width } = useWindowDimensions();
-  const numColumns = width >= 980 ? 4 : width >= 680 ? 3 : width >= 420 ? 2 : 1;
-  const horizontalPadding = width < 390 ? Spacing.lg : Spacing.xl;
+  const numColumns = width >= 600 ? 3 : 2;
 
   const {
     games,
     loadingInitial,
-    loadingMore,
     refreshing,
     error,
     search,
@@ -49,109 +47,72 @@ export default function Biblioteca() {
   }, [filtroSistemaId, games]);
 
   const abrirRom = useCallback(async (game: ScannedGame) => {
-    try {
-      const pronto = await ensureRomReady(game);
-      const romPath = pronto.localPath ?? pronto.caminhoArquivo;
+    triggerHaptic('click');
+    navigation.navigate('DetalhesJogo', { idJogo: game.id, game });
+  }, [navigation]);
 
-      triggerHaptic('click');
-      navigation.navigate('Emulador', {
-        idJogo: pronto.id,
-        titulo: pronto.nome,
-        romPath,
-        coreId: inferirNucleoPorExtensao(romPath),
-      });
-    } catch (e: any) {
-      triggerHaptic('error');
-      Alert.alert('Falha ao abrir ROM', e?.message ?? 'Não foi possível preparar a ROM.');
-    }
-  }, [ensureRomReady, navigation]);
 
   return (
-    <ScreenContainer className="p-0" style={{ backgroundColor: Colors.background }}>
+    <ScreenContainer className="p-0 bg-black">
       <View className="flex-1">
-        <View style={{ paddingHorizontal: horizontalPadding, paddingTop: Spacing.xxl + Spacing.sm, paddingBottom: Spacing.md }}>
-          <Text className="font-black tracking-tighter" style={{ color: Colors.text, fontSize: 34 }}>BIBLIOTECA</Text>
-          <Text className="uppercase" style={{ color: Colors.primary, ...Typography.small, fontWeight: '700' }}>
-            {tituloSistema ? `Sistema: ${tituloSistema}` : 'Todos os Sistemas'}
-          </Text>
+        {/* Modern Header */}
+        <View className="px-8 pt-16 pb-8">
+           <Text className="text-white font-black text-4xl italic tracking-tighter">Biblioteca</Text>
+           <Text className="text-primary font-black text-[10px] uppercase tracking-[0.2em]">
+              {tituloSistema ? `FILTRADO: ${tituloSistema}` : 'Sua Coleção Universal'}
+           </Text>
         </View>
 
-        <View style={{ paddingHorizontal: horizontalPadding, paddingBottom: Spacing.md }}>
-          <TextInput
-            value={search}
-            onChangeText={setSearch}
-            placeholder="Buscar por nome da ROM..."
-            placeholderTextColor={Colors.textMuted}
-            className="text-white rounded-2xl px-4 py-3"
-            style={{ backgroundColor: Colors.surface, borderWidth: 1, borderColor: Colors.border, color: Colors.text }}
-            autoCapitalize="none"
-            autoCorrect={false}
-          />
+        {/* Xbox Search Blade */}
+        <View className="px-8 pb-8">
+           <View className="bg-zinc-900 border border-zinc-800 rounded-md flex-row items-center px-4">
+              <Text className="text-zinc-500 mr-2">🔍</Text>
+              <TextInput
+                value={search}
+                onChangeText={setSearch}
+                placeholder="PROCURAR TÍTULO..."
+                placeholderTextColor="#52525b"
+                className="flex-1 text-white py-4 font-black text-xs uppercase"
+                autoCapitalize="none"
+                autoCorrect={false}
+              />
+           </View>
         </View>
 
-        {filtroSistema ? (
-          <View className="pb-3 flex-row items-center justify-between" style={{ paddingHorizontal: horizontalPadding }}>
-            <Text className="uppercase" style={{ color: Colors.textMuted, ...Typography.small }}>Filtro ativo</Text>
-            <TouchableOpacity
+        {filtroSistema && (
+           <TouchableOpacity
               onPress={() => navigation.setParams({ sistema: null })}
-              className="px-3 py-2 rounded-full"
-              style={{ borderWidth: 1, borderColor: Colors.border, backgroundColor: Colors.surface }}
-            >
-              <Text className="uppercase" style={{ color: Colors.text, ...Typography.small, fontWeight: '700' }}>Ver todos</Text>
-            </TouchableOpacity>
-          </View>
-        ) : null}
-
-        {!!error && (
-          <View className="mb-3 p-4 rounded-2xl" style={{ marginHorizontal: horizontalPadding, borderWidth: 1, borderColor: `${Colors.danger}66`, backgroundColor: `${Colors.danger}22` }}>
-            <Text className="font-bold" style={{ color: '#FFD8D8', ...Typography.small }}>{error}</Text>
-          </View>
+              className="mx-8 mb-6 bg-zinc-800 py-3 rounded items-center border border-zinc-700 active:bg-zinc-700"
+           >
+              <Text className="text-white font-black text-[9px] uppercase tracking-widest">Remover Filtro de Sistema</Text>
+           </TouchableOpacity>
         )}
 
         <FlatList
           data={jogosFiltrados}
           keyExtractor={(item) => item.id}
           numColumns={numColumns}
-          key={`biblioteca-${numColumns}`}
-          onEndReachedThreshold={0.55}
-          onEndReached={() => {
-            if (hasNextPage) {
-              void loadMore();
-            }
-          }}
+          onEndReached={() => hasNextPage && loadMore()}
           refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => void refresh()} tintColor={Colors.primary} />}
-          columnWrapperStyle={numColumns > 1 ? { gap: Spacing.md, paddingHorizontal: horizontalPadding } : undefined}
-          contentContainerStyle={{ gap: Spacing.md, paddingBottom: Spacing.xl + Spacing.sm, paddingHorizontal: numColumns === 1 ? horizontalPadding : 0 }}
+          contentContainerStyle={{ paddingHorizontal: 32, paddingBottom: 40 }}
+          columnWrapperStyle={{ gap: 16 }}
           ListHeaderComponent={loadingInitial ? (
-            <View className="py-8 items-center">
-              <ActivityIndicator size="large" color={Colors.primary} />
-              <Text className="mt-3" style={{ color: Colors.textMuted, ...Typography.body }}>Carregando biblioteca...</Text>
+            <View className="py-12 items-center">
+              <ActivityIndicator color={Colors.primary} />
             </View>
           ) : null}
           ListEmptyComponent={!loadingInitial ? (
-            <View className="py-10 items-center" style={{ paddingHorizontal: horizontalPadding }}>
-              <Text className="text-center" style={{ color: Colors.textMuted, ...Typography.body }}>Nenhuma ROM encontrada para esse filtro.</Text>
+            <View className="py-20 items-center">
+              <Text className="text-zinc-500 font-black text-xs uppercase tracking-widest">Nenhum Jogo Encontrado</Text>
             </View>
           ) : null}
-          ListFooterComponent={loadingMore ? (
-            <View className="py-6 items-center">
-              <ActivityIndicator size="small" color={Colors.primary} />
-              <Text className="mt-2" style={{ color: Colors.textMuted, ...Typography.small }}>Carregando proxima pagina...</Text>
-            </View>
-          ) : <View className="h-6" />}
-          windowSize={9}
-          initialNumToRender={10}
-          maxToRenderPerBatch={12}
-          removeClippedSubviews
-          renderItem={({ item }) => (
+          renderItem={({ item, index }) => (
             <RomCard
               game={item}
               status={statusByRomId[item.id]}
-              accentColor={obterApresentacaoSistema(item.plataforma).color}
-              onPress={(game) => {
-                void abrirRom(game);
-              }}
-              style={{ width: '100%' } as any}
+              onPress={abrirRom}
+              index={index}
+              style={{ width: '100%' }}
             />
           )}
         />

@@ -133,6 +133,7 @@ class EmuladorLibretroModule(private val appContext: ReactApplicationContext) :
       // Lançar Activity Nativa
       val intent = Intent(appContext, EmulationActivity::class.java).apply {
           putExtra("consoleType", consoleType)
+          putExtra("romPath", romFile.absolutePath)
           addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
       }
       appContext.startActivity(intent)

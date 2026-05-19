@@ -25,6 +25,22 @@ buildscript {
 
 apply plugin: "com.facebook.react.rootproject"
 
+gradle.projectsEvaluated {
+    subprojects {
+        if (project.hasProperty('android')) {
+            try {
+                def cmake = project.android.externalNativeBuild.cmake
+                if (cmake.path != null) {
+                    cmake.buildStagingDirectory = "C:/b/${project.name}"
+                    println "Setting buildStagingDirectory for ${project.name} to C:/b/${project.name}"
+                }
+            } catch (Exception e) {
+                // Ignore projects without cmake config
+            }
+        }
+    }
+}
+
 allprojects {
     repositories {
         maven {

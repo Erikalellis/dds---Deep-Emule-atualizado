@@ -12,7 +12,7 @@ extensions.configure(com.facebook.react.ReactSettingsExtension) { ex ->
   ex.autolinkLibrariesFromCommand()
 }
 
-rootProject.name = 'Deep-Emule'
+rootProject.name = 'DE'
 
 dependencyResolutionManagement {
   versionCatalogs {

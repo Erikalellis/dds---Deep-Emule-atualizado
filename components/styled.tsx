@@ -1,4 +1,4 @@
-import { styled } from "nativewind";
+import React from "react";
 import {
   View,
   Text,
@@ -10,44 +10,40 @@ import {
   FlatList,
   SafeAreaView
 } from "react-native";
-// import { BlurView } from "@react-native-community/blur";
-// Mock BlurView como View simples para evitar erro de módulo ausente
-const BlurView = View;
 import LinearGradient from "react-native-linear-gradient";
 
-// Componentes Básicos Estilizados
-export const StyledView = styled(View);
-export const StyledText = styled(Text);
-export const StyledTouchableOpacity = styled(TouchableOpacity);
-export const StyledImage = styled(Image);
-export const StyledActivityIndicator = styled(ActivityIndicator);
-export const StyledTextInput = styled(TextInput);
-export const StyledScrollView = styled(ScrollView);
-export const StyledFlatList = styled(FlatList);
-export const StyledSafeAreaView = styled(SafeAreaView);
-export const StyledBlurView = styled(BlurView);
-export const StyledLinearGradient = styled(LinearGradient);
+/**
+ * DeepEmule Elite Styling Engine - V4 Native Compatible
+ *
+ * CRITICAL: NativeWind v4 does not support styled() HOC in most common configurations.
+ * We use standard React Native components; NativeWind will automatically transform them
+ * based on the 'className' prop if the Babel/JSX runtime is correctly configured.
+ */
 
-// Componentes de Layout Reutilizáveis
-export const Container = styled(View, "flex-1 bg-black");
-export const Row = styled(View, "flex-row items-center");
-export const Center = styled(View, "items-center justify-center");
-export const Card = styled(View, "bg-zinc-900 rounded-3xl p-4 border border-zinc-800");
+export const StyledView = View;
+export const StyledText = Text;
+export const StyledTouchableOpacity = TouchableOpacity;
+export const StyledImage = Image;
+export const StyledActivityIndicator = ActivityIndicator;
+export const StyledTextInput = TextInput;
+export const StyledScrollView = ScrollView;
+export const StyledFlatList = FlatList;
+export const StyledSafeAreaView = SafeAreaView;
+export const StyledLinearGradient = LinearGradient;
 
-// Divider customizado
-interface DividerProps {
-  vertical?: boolean;
-  className?: string;
-}
-export const Divider = ({ vertical, className }: DividerProps) => {
-  return (
-    <StyledView
-      className={`${vertical ? 'w-[1px] h-full' : 'h-[1px] w-full'} bg-zinc-800 ${className || ''}`}
-    />
-  );
-};
+// Elite Layout Components
+export const Container = ({ className, ...props }: any) => (
+  <View {...props} className={`flex-1 bg-black ${className || ""}`} />
+);
 
-// Aliases para facilitar uso
+export const Row = ({ className, ...props }: any) => (
+  <View {...props} className={`flex-row items-center ${className || ""}`} />
+);
+
+export const Card = ({ className, ...props }: any) => (
+  <View {...props} className={`bg-zinc-900 rounded-lg p-4 border border-zinc-800 ${className || ""}`} />
+);
+
 export {
   StyledView as Box,
   StyledText as Typography,

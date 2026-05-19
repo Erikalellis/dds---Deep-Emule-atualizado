@@ -1,53 +1,69 @@
 export const Colors = {
-  background: '#0B0F1A',
-  surface: '#121826',
-  card: '#1A2233',
+  background: '#000000',
+  surface: '#121212', // Xbox Dark Gray
+  card: '#1A1A1A',
+  elevated: '#252525',
 
-  primary: '#00E0FF',
-  secondary: '#7B61FF',
-  accent: '#00FF9F',
+  primary: '#107C10', // Xbox Green
+  primaryDark: '#0D620D',
+  primaryLight: '#159C15',
 
-  text: '#E6EAF2',
-  textMuted: '#8A93A6',
+  secondary: '#2B2B2B',
+  accent: '#107C10',
 
-  danger: '#FF4D4F',
-  warning: '#FFC857',
+  text: '#FFFFFF',
+  textMuted: '#9BA3AF',
 
-  border: '#2A3447',
+  danger: '#DC2626',
+  warning: '#F59E0B',
+  success: '#107C10',
+
+  border: '#262626',
+  divider: '#1F1F1F',
 } as const;
 
 export const Typography = {
+  hero: {
+    fontSize: 48,
+    fontWeight: '900' as const,
+    letterSpacing: -2,
+    textTransform: 'uppercase' as const,
+  },
   title: {
-    fontSize: 20,
-    fontWeight: '700' as const,
+    fontSize: 24,
+    fontWeight: '900' as const,
+    letterSpacing: -0.5,
+    textTransform: 'uppercase' as const,
   },
   subtitle: {
-    fontSize: 16,
-    fontWeight: '600' as const,
+    fontSize: 14,
+    fontWeight: '800' as const,
+    letterSpacing: 1,
+    textTransform: 'uppercase' as const,
   },
   body: {
     fontSize: 14,
-    fontWeight: '400' as const,
+    fontWeight: '600' as const,
   },
   small: {
-    fontSize: 12,
-    fontWeight: '400' as const,
+    fontSize: 10,
+    fontWeight: '700' as const,
+    letterSpacing: 0.5,
   },
 } as const;
 
 export const Spacing = {
   xs: 4,
   sm: 8,
-  md: 12,
-  lg: 16,
-  xl: 24,
-  xxl: 32,
+  md: 16,
+  lg: 24,
+  xl: 32,
+  xxl: 48,
 } as const;
 
 export const StatusColors = {
-  idle: Colors.textMuted,
-  downloading: Colors.warning,
-  extracting: Colors.secondary,
-  installed: Colors.accent,
+  idle: '#9BA3AF',
+  downloading: '#F59E0B',
+  extracting: '#7B61FF',
+  installed: '#107C10',
 } as const;
-

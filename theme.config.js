@@ -1,15 +1,15 @@
 const themeColors = {
-  primary: { light: '#00F0FF', dark: '#00F0FF' },
-  secondary: { light: '#00FF33', dark: '#00FF33' },
-  accent: { light: '#FF0000', dark: '#FF0000' },
-  background: { light: '#0A0A0A', dark: '#0A0A0A' },
-  surface: { light: '#1A1A2E', dark: '#1A1A2E' },
+  primary: { light: '#107C10', dark: '#107C10' }, // Xbox Green
+  secondary: { light: '#2B2B2B', dark: '#2B2B2B' }, // Dark Gray
+  accent: { light: '#107C10', dark: '#107C10' },
+  background: { light: '#000000', dark: '#000000' },
+  surface: { light: '#121212', dark: '#121212' }, // Card background
   foreground: { light: '#FFFFFF', dark: '#FFFFFF' },
-  muted: { light: '#808080', dark: '#808080' },
-  border: { light: '#333333', dark: '#333333' },
-  success: { light: '#00FF33', dark: '#00FF33' },
-  warning: { light: '#FF8800', dark: '#FF8800' },
-  error: { light: '#FF0000', dark: '#FF0000' },
+  muted: { light: '#9BA3AF', dark: '#9BA3AF' },
+  border: { light: '#262626', dark: '#262626' },
+  success: { light: '#107C10', dark: '#107C10' },
+  warning: { light: '#F59E0B', dark: '#F59E0B' },
+  error: { light: '#DC2626', dark: '#DC2626' },
 };
 
 module.exports = { themeColors };

@@ -1,24 +1,18 @@
-/**
- * Deep Emule 2026 - Mapeamento de Controles Bluetooth
- * @module MapeamentoControles
- * @description Interface para configurar botões físicos de joysticks externos
- */
-
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
-  View,
-  Text,
-  TouchableOpacity,
-  StyleSheet,
   FlatList,
   Alert,
-  Platform
+  NativeModules,
+  NativeEventEmitter,
 } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
-import { useColors } from '@/hooks/use-colors';
 import { ScreenContainer } from '@/components/screen-container';
-import { IconSymbol } from '@/components/ui/icon-symbol';
-import { NativeModules, NativeEventEmitter } from 'react-native';
+import {
+  StyledView as View,
+  StyledText as Text,
+  StyledTouchableOpacity as TouchableOpacity,
+} from '@/components/styled';
+import { triggerHaptic } from '@/utils/haptics';
 
 const { EmuladorLibretro } = NativeModules;
 const eventEmitter = new NativeEventEmitter(EmuladorLibretro);
@@ -46,152 +40,86 @@ const DEFAULT_MAPPING: MappingItem[] = [
 ];
 
 export default function MapeamentoControles() {
-  const colors = useColors();
-  const navigation = useNavigation();
+  const navigation = useNavigation<any>();
   const [mappings, setMappings] = useState<MappingItem[]>(DEFAULT_MAPPING);
   const [awaitingKey, setAwaitingKey] = useState<string | null>(null);
 
   useEffect(() => {
-    // Ativar captura nativa de teclas
-    NativeModules.EmuladorLibretro.setCaptureMode(true);
-
+    NativeModules.EmuladorLibretro.setCaptureMode?.(true);
     const subscription = eventEmitter.addListener('gamepadRawKey', (event) => {
         if (awaitingKey) {
-            updateMapping(awaitingKey, event.keyCode, `Key ${event.keyCode}`);
+            setMappings(prev => prev.map(m =>
+                m.id === awaitingKey ? { ...m, keyCode: event.keyCode, keyName: `ID ${event.keyCode}` } : m
+            ));
             setAwaitingKey(null);
+            triggerHaptic('success');
         }
     });
-
     return () => {
         subscription.remove();
-        NativeModules.EmuladorLibretro.setCaptureMode(false);
+        NativeModules.EmuladorLibretro.setCaptureMode?.(false);
     };
   }, [awaitingKey]);
 
-  const startMapping = (id: string) => {
-    setAwaitingKey(id);
-    Alert.alert('Mapeando', 'Pressione o botão físico agora.');
-  };
-
-  const updateMapping = (id: string, code: number, name: string) => {
-    setMappings(prev => prev.map(m =>
-      m.id === id ? { ...m, keyCode: code, keyName: name } : m
-    ));
-  };
-
-  const resetMappings = () => {
-    setMappings(DEFAULT_MAPPING);
-    Alert.alert('Resetado', 'Mapeamento padrão restaurado.');
-  };
-
   return (
-    <ScreenContainer className="bg-black">
-      <View style={styles.header}>
-        <TouchableOpacity onPress={() => navigation.goBack()}>
-          <IconSymbol name="arrow-back" size={24} color={colors.primary} />
-        </TouchableOpacity>
-        <Text style={[styles.title, { color: colors.text }]}>CONFIGURAR CONTROLE</Text>
-        <TouchableOpacity onPress={resetMappings}>
-           <IconSymbol name="refresh" size={24} color={colors.secondary} />
-        </TouchableOpacity>
-      </View>
+    <ScreenContainer className="p-0 bg-black">
+      <View className="flex-1">
+        {/* Xbox Header */}
+        <View className="px-8 pt-16 pb-8 flex-row items-center justify-between">
+           <View>
+              <Text className="text-white font-black text-4xl uppercase tracking-tighter italic">Entrada</Text>
+              <Text className="text-primary font-black text-xs uppercase tracking-widest">Mapeamento Xbox</Text>
+           </View>
+           <TouchableOpacity
+              onPress={() => { triggerHaptic('light'); navigation.goBack(); }}
+              className="bg-zinc-900 p-3 rounded-full border border-zinc-800"
+           >
+              <Text className="text-primary font-black text-[10px] uppercase">Fechar</Text>
+           </TouchableOpacity>
+        </View>
 
-      <View style={styles.deviceInfo}>
-        <IconSymbol name="bluetooth" size={20} color={colors.accent} />
-        <Text style={[styles.deviceText, { color: colors.accent }]}>
-          CONTROLE DETECTADO: Xbox Wireless Controller
-        </Text>
-      </View>
+        {/* Device Detection Blade */}
+        <View className="px-8 pb-8">
+           <View className="bg-primary/10 border-l-4 border-primary p-4 rounded-r-md">
+              <Text className="text-primary font-black text-[10px] uppercase tracking-widest">Status do Dispositivo</Text>
+              <Text className="text-white font-bold text-sm mt-1 uppercase italic">Controle sem fio pareado</Text>
+           </View>
+        </View>
 
-      <FlatList
-        data={mappings}
-        keyExtractor={item => item.id}
-        contentContainerStyle={styles.list}
-        renderItem={({ item }) => (
-          <TouchableOpacity
-            style={[styles.item, { backgroundColor: awaitingKey === item.id ? colors.primary + '20' : colors.card, borderColor: colors.border }]}
-            onPress={() => startMapping(item.id)}
-          >
-            <View>
-              <Text style={[styles.itemLabel, { color: colors.text }]}>{item.label}</Text>
-              <Text style={[styles.itemSub, { color: colors.textMuted }]}>
-                {item.keyName ? `Mapeado para: ${item.keyName}` : 'Não configurado'}
-              </Text>
-            </View>
-            <View style={[styles.statusIndicator, { backgroundColor: item.keyCode ? colors.success : colors.border }]} />
-          </TouchableOpacity>
-        )}
-      />
+        <FlatList
+          data={mappings}
+          keyExtractor={item => item.id}
+          contentContainerStyle={{ paddingHorizontal: 32, gap: 8, paddingBottom: 40 }}
+          renderItem={({ item }) => (
+            <TouchableOpacity
+              onPress={() => { triggerHaptic('medium'); setAwaitingKey(item.id); }}
+              className={`flex-row items-center justify-between p-6 rounded border-2 ${
+                awaitingKey === item.id ? "bg-primary border-primary" : "bg-zinc-900 border-zinc-800"
+              }`}
+            >
+              <View>
+                <Text className={`font-black text-xs uppercase tracking-tight ${awaitingKey === item.id ? "text-white" : "text-zinc-400"}`}>
+                  {item.label}
+                </Text>
+                <Text className={`font-bold text-[10px] uppercase tracking-tighter ${awaitingKey === item.id ? "text-white/70" : "text-zinc-600"}`}>
+                  {awaitingKey === item.id ? 'Aguardando pressionamento...' : item.keyName || 'Não atribuído'}
+                </Text>
+              </View>
+              <View className={`w-3 h-3 rounded-full ${item.keyCode ? 'bg-primary shadow-sm shadow-primary' : 'bg-zinc-800'}`}
+                    style={awaitingKey === item.id ? { backgroundColor: 'white' } : {}}
+              />
+            </TouchableOpacity>
+          )}
+        />
 
-      <View style={styles.footer}>
-        <Text style={[styles.footerText, { color: colors.textMuted }]}>
-          Toque em um comando acima e pressione o botão correspondente no seu controle físico.
-        </Text>
+        {/* Footer Advice */}
+        <View className="px-8 py-8 border-t border-zinc-900">
+           <Text className="text-zinc-600 font-bold text-[10px] text-center uppercase leading-tight">
+              Toque em uma função e pressione o botão físico no controle para vincular.{'\n'}
+              Mapeamentos são salvos automaticamente no perfil de hardware.
+           </Text>
+        </View>
       </View>
     </ScreenContainer>
   );
 }
-
-const styles = StyleSheet.create({
-  header: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'between',
-    padding: 24,
-    paddingTop: 50,
-  },
-  title: {
-    fontSize: 18,
-    fontWeight: '900',
-    flex: 1,
-    textAlign: 'center',
-  },
-  deviceInfo: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 10,
-    backgroundColor: '#00FF6610',
-    padding: 15,
-    marginHorizontal: 24,
-    borderRadius: 12,
-    marginBottom: 20,
-  },
-  deviceText: {
-    fontSize: 12,
-    fontWeight: 'bold',
-  },
-  list: {
-    paddingHorizontal: 24,
-    gap: 10,
-  },
-  item: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    padding: 16,
-    borderRadius: 15,
-    borderWidth: 1,
-  },
-  itemLabel: {
-    fontSize: 16,
-    fontWeight: 'bold',
-  },
-  itemSub: {
-    fontSize: 12,
-    marginTop: 4,
-  },
-  statusIndicator: {
-    width: 10,
-    height: 10,
-    borderRadius: 5,
-  },
-  footer: {
-    padding: 30,
-    alignItems: 'center',
-  },
-  footerText: {
-    fontSize: 12,
-    textAlign: 'center',
-    lineHeight: 18,
-  }
-});

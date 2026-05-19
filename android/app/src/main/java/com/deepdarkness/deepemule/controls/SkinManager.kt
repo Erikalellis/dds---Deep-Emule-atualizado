@@ -190,10 +190,10 @@ class SkinManager(private val context: Context) {
     }
 
     /**
-     * Aplica skin a um ImageButton
+     * Aplica skin a qualquer View (Button, ImageButton, etc.)
      */
-    fun applySkinToButton(
-        button: ImageButton,
+    fun applySkinToView(
+        view: View,
         libretroId: String,
         listener: SkinLoadListener? = null
     ) {
@@ -205,25 +205,43 @@ class SkinManager(private val context: Context) {
 
                 if (currentConfig.useImages && skin.normalDrawable != null) {
                     loadImageDrawable(skin.normalDrawable) { drawable ->
-                        button.setImageDrawable(drawable)
-                        setupButtonAppearance(button, skin, false)
+                        when (view) {
+                            is ImageButton -> view.setImageDrawable(drawable)
+                            is com.google.android.material.button.MaterialButton -> {
+                                view.icon = drawable
+                                view.text = "" // Remove texto se houver imagem
+                            }
+                            else -> view.background = drawable
+                        }
+                        setupViewAppearance(view, skin, false)
                     }
                 } else {
-                    // Fallback para cor sólida
-                    setupButtonWithColor(button, skin)
+                    // Fallback para cor sólida ou texto
+                    setupViewWithColor(view, skin)
                 }
 
                 // Configurar ripple e estados
-                setupButtonStates(button, skin)
+                setupViewStates(view, skin)
 
                 listener?.onSkinLoaded(cleanId)
 
             } catch (e: Exception) {
                 Log.e(TAG, "Erro ao aplicar skin para $cleanId", e)
-                setupButtonWithColor(button, getDefaultSkin(cleanId))
+                setupViewWithColor(view, getDefaultSkin(cleanId))
                 listener?.onSkinError(cleanId, e.message ?: "Unknown error")
             }
         }
+    }
+
+    /**
+     * Mantido para compatibilidade, agora chama applySkinToView
+     */
+    fun applySkinToButton(
+        button: ImageButton,
+        libretroId: String,
+        listener: SkinLoadListener? = null
+    ) {
+        applySkinToView(button, libretroId, listener)
     }
 
     /**
@@ -417,7 +435,22 @@ class SkinManager(private val context: Context) {
         path: String,
         onLoaded: (Drawable) -> Unit
     ) {
-        val fullPath = "$SKINS_BASE_PATH/$currentConsole/images/$path"
+        // Tentar múltiplos caminhos para compatibilidade
+        val cleanPath = path.removePrefix("${currentConsole}_btn_")
+        val possiblePaths = listOf(
+            "$SKINS_BASE_PATH/$currentConsole/images/$path",
+            "$SKINS_BASE_PATH/$currentConsole/images/$cleanPath",
+            "overlays/gamepads/$currentConsole/img/$path",
+            "overlays/gamepads/$currentConsole/img/$cleanPath"
+        )
+
+        findAndLoadImage(possiblePaths, 0, onLoaded)
+    }
+
+    private fun findAndLoadImage(paths: List<String>, index: Int, onLoaded: (Drawable) -> Unit) {
+        if (index >= paths.size) return
+
+        val fullPath = paths[index]
 
         // Verificar cache
         bitmapCache[fullPath]?.get()?.let { bitmap ->
@@ -425,7 +458,7 @@ class SkinManager(private val context: Context) {
             return
         }
 
-        // Carregar com Glide
+        // Tentar carregar com Glide
         Glide.with(context)
             .asBitmap()
             .load("file:///android_asset/$fullPath")
@@ -436,13 +469,22 @@ class SkinManager(private val context: Context) {
                     onLoaded(BitmapDrawable(context.resources, resource))
                 }
 
-                override fun onLoadCleared(placeholder: Drawable?) {}
+                override fun onLoadCleared(placeholder: Drawable?) {
+                    // Se falhar, tenta o próximo caminho
+                    findAndLoadImage(paths, index + 1, onLoaded)
+                }
+
+                override fun onLoadFailed(errorDrawable: Drawable?) {
+                    super.onLoadFailed(errorDrawable)
+                    // Se falhar, tenta o próximo caminho
+                    findAndLoadImage(paths, index + 1, onLoaded)
+                }
             })
     }
 
     // ==================== UI SETUP ====================
 
-    private fun setupButtonWithColor(button: ImageButton, skin: ButtonSkin) {
+    private fun setupViewWithColor(view: View, skin: ButtonSkin) {
         val normalColor = getButtonColor(skin.buttonId, ButtonState.NORMAL)
         val pressedColor = getButtonColor(skin.buttonId, ButtonState.PRESSED)
 
@@ -453,8 +495,10 @@ class SkinManager(private val context: Context) {
             setStroke(2, Color.parseColor("#FFFFFF").let { Color.argb(80, Color.red(it), Color.green(it), Color.blue(it)) })
         }
 
-        button.setImageDrawable(null)
-        button.background = drawable
+        if (view is ImageButton) {
+            view.setImageDrawable(null)
+        }
+        view.background = drawable
 
         // Muda cor ao pressionar
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
@@ -463,32 +507,40 @@ class SkinManager(private val context: Context) {
                 drawable,
                 null
             )
-            button.background = rippleDrawable
+            view.background = rippleDrawable
+        }
+        
+        // Se for MaterialButton e tiver texto na skin
+        if (view is com.google.android.material.button.MaterialButton) {
+            skin.text?.let { view.text = it }
+            skin.textSize?.let { view.textSize = it }
         }
     }
 
-    private fun setupButtonAppearance(button: ImageButton, skin: ButtonSkin, isPressed: Boolean) {
-        button.scaleType = ImageView.ScaleType.FIT_CENTER
-        button.setPadding(8, 8, 8, 8)
+    private fun setupViewAppearance(view: View, skin: ButtonSkin, isPressed: Boolean) {
+        if (view is ImageView) {
+            view.scaleType = ImageView.ScaleType.FIT_CENTER
+            view.setPadding(8, 8, 8, 8)
+        }
 
         if (currentConfig.enableAnimations) {
-            ViewCompat.setHasTransientState(button, true)
+            ViewCompat.setHasTransientState(view, true)
         }
     }
 
-    private fun setupButtonStates(button: ImageButton, skin: ButtonSkin) {
+    private fun setupViewStates(view: View, skin: ButtonSkin) {
         val buttonId = skin.buttonId
 
-        button.setOnTouchListener { _, event ->
+        view.setOnTouchListener { _, event ->
             when (event.action) {
                 android.view.MotionEvent.ACTION_DOWN -> {
                     pressedState[buttonId] = true
-                    animateButtonPress(button, skin, true)
+                    animateButtonPress(view, skin, true)
                     triggerHapticFeedback(buttonId)
                 }
                 android.view.MotionEvent.ACTION_UP, android.view.MotionEvent.ACTION_CANCEL -> {
                     pressedState[buttonId] = false
-                    animateButtonPress(button, skin, false)
+                    animateButtonPress(view, skin, false)
                 }
             }
             false

@@ -44,6 +44,18 @@ module.exports = {
         ios: null,
       },
     },
+    'expo': {
+      platforms: {
+        android: null,
+        ios: null,
+      },
+    },
+    'expo-keep-awake': {
+      platforms: {
+        android: null,
+        ios: null,
+      },
+    },
   },
 };
 

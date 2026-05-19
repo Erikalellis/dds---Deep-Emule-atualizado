@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <!-- ==================== APP ==================== -->
-  <string name="app_name">DeepEmule</string>
+  <string name="app_name">DeepEmule v3.5.2</string>
   <string name="app_name_full">DeepEmule 2026 - Emulador Multi-Console</string>
 
   <!-- ==================== TELAS ==================== -->

@@ -39,23 +39,24 @@ export const romScanner = {
   inferirPlataformaPorExtensao(extensao: string, uri?: string): string {
     const ext = extensao.toLowerCase();
 
-    // Se for ZIP, tentamos inferir pelo nome da pasta pai presente na URI
-    if (ext === 'zip' || ext === '7z') {
-        const pathParts = decodeURIComponent(uri ?? '').split('/');
-        // O nome da pasta pai geralmente está 2 níveis atrás no SAF document URI
-        // document/primary:Download/dds/Roms/SNES/Mario.zip -> SNES
+    // Se for ZIP, 7Z ou BIN, tentamos inferir pelo nome da pasta pai presente na URI
+    if (ext === 'zip' || ext === '7z' || ext === 'bin' || ext === 'iso') {
+        const pathParts = decodeURIComponent(uri ?? '').split(/[\/\\]/);
+        // Procurar em partes do caminho por nomes de sistema conhecidos
         for (let i = pathParts.length - 1; i >= 0; i--) {
-            const part = pathParts[i].toUpperCase();
-            if (part === 'SNES' || part === 'SFC') return 'SNES';
-            if (part === 'NES' || part === 'FDS') return 'NES';
-            if (part === 'GBA') return 'GBA';
-            if (part === 'GB') return 'Game Boy';
-            if (part === 'GBC') return 'Game Boy Color';
-            if (part === 'N64') return 'Nintendo 64';
+            const part = pathParts[i].toUpperCase().replace(/[^A-Z0-9]/g, '');
+            if (part === 'SNES' || part === 'SFC' || part === 'SUPERNINTENDO') return 'SNES';
+            if (part === 'NES' || part === 'FDS' || part === 'NINTENDO') return 'NES';
+            if (part === 'GBA' || part === 'GAMEBOYADVANCE') return 'Game Boy Advance';
+            if (part === 'GB' || part === 'GAMEBOY') return 'Game Boy';
+            if (part === 'GBC' || part === 'GAMEBOYCOLOR') return 'Game Boy Color';
+            if (part === 'N64' || part === 'NINTENDO64') return 'Nintendo 64';
             if (part === 'PS1' || part === 'PSX' || part === 'PLAYSTATION') return 'PlayStation';
             if (part === 'MD' || part === 'GENESIS' || part === 'MEGADRIVE') return 'Mega Drive';
             if (part === 'SMS' || part === 'MASTERSYSTEM') return 'Master System';
-            if (part === 'GG') return 'Master System';
+            if (part === 'GG' || part === 'GAMEGEAR') return 'Game Gear';
+            if (part === 'PCE' || part === 'PCEGINE' || part === 'TURBOGRAFX') return 'PC Engine';
+            if (part === 'NEOGEO' || part === 'SNK') return 'Neo Geo';
         }
     }
 
@@ -146,12 +147,13 @@ export const romScanner = {
 
       const romExtensions = [
         'nes', 'fds', 'unif', 'unf',
-        'sfc', 'smc',
+        'sfc', 'smc', 'swc', 'fig',
         'md', 'gen', 'bin', 'sms', 'gg',
         'gb', 'gbc', 'gba',
-        'pce',
-        'cue', 'chd', 'iso', 'pbp', 'zip',
+        'pce', 'sgx',
+        'cue', 'chd', 'iso', 'pbp', 'zip', '7z',
         'n64', 'z64', 'v64',
+        'neo', 'ngc', 'rom'
       ];
       const romFiles: string[] = [];
       await this.coletarArquivosRecursivo(path, romExtensions, romFiles);

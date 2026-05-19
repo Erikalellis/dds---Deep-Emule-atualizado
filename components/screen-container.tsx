@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { View, Text, ScrollView, RefreshControl, ViewStyle } from 'react-native';
+import { ScrollView, RefreshControl, ViewStyle } from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
+import { StyledView as View, StyledText as Text } from './styled';
 
 interface ScreenContainerProps {
   children: React.ReactNode;
@@ -16,6 +17,7 @@ interface ScreenContainerProps {
   headerTransparent?: boolean;
   hideHeaderOnScroll?: boolean;
   style?: ViewStyle;
+  className?: string;
 }
 
 export const ScreenContainer: React.FC<ScreenContainerProps> = ({
@@ -32,6 +34,7 @@ export const ScreenContainer: React.FC<ScreenContainerProps> = ({
   headerTransparent = false,
   hideHeaderOnScroll = false,
   style,
+  className,
 }) => {
   const [refreshing, setRefreshing] = useState(false);
 
@@ -46,12 +49,17 @@ export const ScreenContainer: React.FC<ScreenContainerProps> = ({
     }
   };
 
+  const baseStyle: ViewStyle = {
+    flex: 1,
+    backgroundColor: '#000000'
+  };
+
   const containerContent = (
-    <View style={[{ flex: 1 }, style]}>
+    <View style={[baseStyle, style]} className={className}>
       {(title || subtitle) && (
         <View style={{ padding: 16 }}>
-          {title && <Text style={{ fontSize: 24, fontWeight: 'bold' }}>{title}</Text>}
-          {subtitle && <Text style={{ fontSize: 14, color: '#666' }}>{subtitle}</Text>}
+          {title && <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#FFFFFF' }}>{title}</Text>}
+          {subtitle && <Text style={{ fontSize: 14, color: '#AAAAAA' }}>{subtitle}</Text>}
         </View>
       )}
       {children}
@@ -68,6 +76,7 @@ export const ScreenContainer: React.FC<ScreenContainerProps> = ({
                 <RefreshControl
                   refreshing={refreshing}
                   onRefresh={handleRefresh}
+                  tintColor="#FFD700"
                 />
               ) : undefined
             }
@@ -87,11 +96,13 @@ export const ScreenContainer: React.FC<ScreenContainerProps> = ({
   if (scrollable) {
     return (
       <ScrollView
+        style={{ flex: 1, backgroundColor: '#000000' }}
         refreshControl={
           refreshable ? (
             <RefreshControl
               refreshing={refreshing}
               onRefresh={handleRefresh}
+              tintColor="#FFD700"
             />
           ) : undefined
         }
@@ -101,14 +112,5 @@ export const ScreenContainer: React.FC<ScreenContainerProps> = ({
     );
   }
 
-  return <View style={{ flex: 1 }}>{containerContent}</View>;
-};
-
-// Example components for documentation
-export const ScreenContainerExamples = () => {
-  return (
-    <ScreenContainer>
-      <Text>Conteúdo</Text>
-    </ScreenContainer>
-  );
+  return <View style={{ flex: 1, backgroundColor: '#000000' }} className={className}>{containerContent}</View>;
 };

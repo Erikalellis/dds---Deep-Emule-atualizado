@@ -1,30 +1,26 @@
+const path = require('path');
 const { getDefaultConfig, mergeConfig } = require("@react-native/metro-config");
 const { withNativeWind } = require("nativewind/metro");
-const path = require("path");
 
 const defaultConfig = getDefaultConfig(__dirname);
 
 const config = {
-  maxWorkers: 1, // Reduzir uso de memória limitando workers
+  maxWorkers: 1,
   projectRoot: __dirname,
   watchFolders: [__dirname],
   resolver: {
-    sourceExts: [...defaultConfig.resolver.sourceExts, 'cjs', 'mjs'],
-    resolveRequest: (context, moduleName, platform) => {
-      // Resolver alias @/ para o diretório do projeto
-      if (moduleName.startsWith('@/')) {
-        const modulePath = path.join(__dirname, moduleName.replace('@/', './'));
-        return context.resolveRequest(context, modulePath, platform);
-      }
-      return context.resolveRequest(context, moduleName, platform);
+    sourceExts: [...defaultConfig.resolver.sourceExts, 'cjs', 'mjs', 'jsx', 'tsx'],
+    extraNodeModules: {
+      'react-native-vector-icons': path.resolve(__dirname, 'crash_fix/react-native-vector-icons'),
+      '@expo/vector-icons': path.resolve(__dirname, 'crash_fix/react-native-vector-icons'),
+      'expo-font': path.resolve(__dirname, 'crash_fix/expo-font-mock.js'),
     },
   },
-  watchFolders: [__dirname],
   transformer: {
     getTransformOptions: async () => ({
       transform: {
         experimentalImportSupport: false,
-        inlineRequires: true,
+        inlineRequires: false,
       },
     }),
   },

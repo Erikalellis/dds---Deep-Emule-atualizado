@@ -1,12 +1,11 @@
 import 'react-native-gesture-handler';
-import "./global.css";
 import React, { useState, useEffect } from 'react';
-import { NavigationContainer } from '@react-navigation/native';
+import { NavigationContainer, DarkTheme } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
-import { StatusBar, View, ActivityIndicator } from 'react-native';
+import { StatusBar, ActivityIndicator } from 'react-native';
 
 // Telas
 import TelaInicial from './app/(tabs)/index';
@@ -25,6 +24,7 @@ import { IconSymbol } from './components/ui/icon-symbol';
 import { ProvedorEmulacao } from './lib/contexto-emulacao';
 import { betaManager } from './lib/betaAccess';
 import { updateManager, UpdateInfo } from './lib/updateManager';
+import { StyledView as View, StyledText as Text } from './components/styled';
 
 const Stack = createNativeStackNavigator();
 const Tab = createBottomTabNavigator();
@@ -71,6 +71,8 @@ function TabNavigator() {
     </Tab.Navigator>
   );
 }
+
+const BUNDLE_MARKER = "STYLING_FIX_V3_5_2";
 
 export default function App() {
   const [romPreloadComplete, setRomPreloadComplete] = useState(false);
@@ -122,10 +124,22 @@ export default function App() {
   }
 
   return (
-    <GestureHandlerRootView style={{ flex: 1 }}>
-      <SafeAreaProvider>
+    <GestureHandlerRootView style={{ flex: 1, backgroundColor: '#000000' }}>
+      <SafeAreaProvider style={{ flex: 1, backgroundColor: '#000000' }}>
+        <View style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 10, backgroundColor: '#00F0FF', zIndex: 9999 }} />
         <ProvedorEmulacao>
-          <NavigationContainer>
+          <NavigationContainer theme={{
+            ...DarkTheme,
+            colors: {
+              ...DarkTheme.colors,
+              primary: '#00F0FF',
+              background: '#000',
+              card: '#0A0A0A',
+              text: '#FFF',
+              border: '#1A1A1A',
+              notification: '#FF4444',
+            }
+          }}>
             <StatusBar barStyle="light-content" backgroundColor="#000" />
             <Stack.Navigator screenOptions={{ headerShown: false }}>
               <Stack.Screen name="Tabs" component={TabNavigator} />

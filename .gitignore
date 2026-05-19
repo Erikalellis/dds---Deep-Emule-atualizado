@@ -1,65 +1,25 @@
-# Dependências
-node_modules/
-
-# Builds de produção
+﻿node_modules/
+.expo/
 dist/
 build/
-
-# Android
 android/app/build/
-android/build/
 android/.gradle/
-android/local.properties
-android/app/src/main/assets/fonts/
-
-# iOS
+android/app/*.keystore
 ios/build/
-ios/Pods/
-ios/*.xcworkspace
-
-# Metro
-.metro-health-check*
-
-# Keystore (NUNCA commitar keystores reais)
-*.jks
-*.keystore
-!android/app/debug.keystore
-
-# Variáveis de ambiente
+*.apk
+*.idsig
+index.android.bundle
+.pnpm-debug.log
 .env
-.env.local
-.env.*.local
-
-# Sistema operacional
-.DS_Store
-Thumbs.db
-
-# Logs
-*.log
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-
-# Cache
-.gradle/
-.cache/
-*.tmp
-
-# -------------------------------------------------------
-# Binários grandes — NÃO versionar no GitHub
-# -------------------------------------------------------
-# Cores Libretro compiladas (~2 GB de .so) — baixar separadamente
-cores-pack/
-
-# BIOS de sistemas (~120 MB, possível copyright) — não distribuir publicitamente
-bios-pack/
-
-# IDEs e ferramentas locais
-.idea/
-.expo/
-.gradle-user-home/
-.tools/
-
-# NPM / PNPM
-.npmrc
-
+.artifacts/
+*.png
+ux_*.png
+audit_*.png
+elite_*.png
+styling_fix_*.png
+master_*.png
+production_*.png
+patch_temp/
+patch_work/
+patch_patch/
+temp_patch/

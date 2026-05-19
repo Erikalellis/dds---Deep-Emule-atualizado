@@ -206,7 +206,7 @@ export const RomPreloadSplash: React.FC<SplashScreenProps> = ({
   // Versão completa com animações cyberpunk
   return (
     <LinearGradient
-      colors={['#0A0A0A', '#1A1A2E', '#0A0A0A']}
+      colors={['#000033', '#000066', '#000000']}
       style={styles.container}
       start={{ x: 0, y: 0 }}
       end={{ x: 1, y: 1 }}
@@ -328,7 +328,8 @@ export const RomPreloadSplash: React.FC<SplashScreenProps> = ({
       {/* Footer */}
       <View style={styles.footer}>
         <Text style={styles.footerText}>Deep Darkness Studios</Text>
-        <Text style={styles.versionText}>v3.0.0</Text>
+        <Text style={styles.versionText}>V3_5_2_MEGA_FINAL</Text>
+        <View style={{ height: 10, width: 100, backgroundColor: '#00FFFF', marginTop: 5, borderRadius: 5 }} />
       </View>
     </LinearGradient>
   );

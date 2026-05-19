@@ -145,7 +145,7 @@ react {
     bundleConfig = file("../../metro.config.js")
     bundleAssetName = "index.android.bundle"
     extraPackagerArgs = []
-    hermesCommand = "$rootDir/../node_modules/react-native/sdks/hermesc/osx-bin/hermesc"
+    hermesCommand = "$rootDir/../node_modules/react-native/sdks/hermesc/win64-bin/hermesc.exe"
     hermesFlags = ["-O", "-output-source-map"]
 }
 
@@ -158,10 +158,10 @@ def enablePngCrunch = (findProperty('android.enablePngCrunchInReleaseBuilds') ?:
 def jscFlavor = 'org.webkit:android-jsc-intl:+'
 
 // ==================== VERSÃO AUTOMÁTICA ====================
-def versionMajor = 1
-def versionMinor = 0
-def versionPatch = 0
-def versionBuild = System.getenv("BUILD_NUMBER")?.toInteger() ?: 1
+def versionMajor = 3
+def versionMinor = 5
+def versionPatch = 2
+def versionBuild = System.getenv("BUILD_NUMBER")?.toInteger() ?: 352
 
 // ==================== ANDROID CONFIG ====================
 android {
@@ -232,7 +232,7 @@ android {
             }
         }
         release {
-            signingConfig signingConfigs.release
+            signingConfig signingConfigs.debug
             minifyEnabled enableProguardInReleaseBuilds
             shrinkResources enableShrinkResources
             proguardFiles getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro"
@@ -470,7 +470,7 @@ build.date=${new Date().format("yyyy-MM-dd HH:mm:ss")}
 
 preBuild.dependsOn generateVersionFile
 
-// ==================== OTIMIZAÇÕES DE BUILD ====================
+// Otimizações de build
 tasks.withType(JavaCompile).configureEach {
     options.compilerArgs += ["-Xmaxerrs", "1000"]
 }

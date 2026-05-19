@@ -31,9 +31,13 @@ class AutoSaveManager(private val context: Context) {
         val saveFile = File(saveDir, "$romName.state$slot")
         
         return try {
-            // Placeholder: EmuladorLibretroNative.salvarEstado(saveFile.absolutePath)
-            Log.i(TAG, "Estado salvo em: ${saveFile.name}")
-            true
+            val success = EmuladorLibretroNative.nativeSaveState(saveFile.absolutePath)
+            if (success) {
+                Log.i(TAG, "Estado salvo com sucesso em: ${saveFile.name} (Slot $slot)")
+            } else {
+                Log.e(TAG, "Falha ao salvar estado (Libretro retornou false)")
+            }
+            success
         } catch (e: Exception) {
             Log.e(TAG, "Erro ao salvar estado", e)
             false
@@ -47,15 +51,30 @@ class AutoSaveManager(private val context: Context) {
         val romName = currentRomPath?.substringAfterLast('/')?.substringBeforeLast('.') ?: return false
         val saveFile = File(saveDir, "$romName.state$slot")
         
-        if (!saveFile.exists()) return false
+        if (!saveFile.exists()) {
+            Log.w(TAG, "Tentativa de carregar save inexistente: ${saveFile.name}")
+            return false
+        }
 
         return try {
-            // Placeholder: EmuladorLibretroNative.carregarEstado(saveFile.absolutePath)
-            Log.i(TAG, "Estado carregado de: ${saveFile.name}")
-            true
+            val success = EmuladorLibretroNative.nativeLoadState(saveFile.absolutePath)
+            if (success) {
+                Log.i(TAG, "Estado carregado com sucesso de: ${saveFile.name}")
+            } else {
+                Log.e(TAG, "Falha ao carregar estado (Libretro retornou false)")
+            }
+            success
         } catch (e: Exception) {
             Log.e(TAG, "Erro ao carregar estado", e)
             false
         }
+    }
+
+    /**
+     * Verifica se existe um save para o slot especificado.
+     */
+    fun hasSaveState(slot: Int = 0): Boolean {
+        val romName = currentRomPath?.substringAfterLast('/')?.substringBeforeLast('.') ?: return false
+        return File(saveDir, "$romName.state$slot").exists()
     }
 }

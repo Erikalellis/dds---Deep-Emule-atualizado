@@ -42,9 +42,11 @@ class EmulationActivity : AppCompatActivity(),
     private lateinit var gameSurfaceContainer: FrameLayout
     private lateinit var rootLayout: ConstraintLayout
     private lateinit var skinManager: SkinManager
+    private lateinit var autoSaveManager: AutoSaveManager
     private var bluetoothManager: BluetoothHIDManager? = null
 
     private var consoleType: ControlsFactory.ConsoleType = ControlsFactory.ConsoleType.SNES
+    private var romPath: String? = null
     private var currentControlsView: View? = null
     private var surfaceView: SurfaceView? = null
     private var isHDREnabled = false
@@ -102,9 +104,13 @@ class EmulationActivity : AppCompatActivity(),
 
     private fun loadConfiguration() {
         val typeStr = intent.getStringExtra("consoleType") ?: "SNES"
+        romPath = intent.getStringExtra("romPath")
         consoleType = ControlsFactory.fromString(typeStr)
 
         skinManager = SkinManager(this)
+        autoSaveManager = AutoSaveManager(this)
+        romPath?.let { autoSaveManager.setRom(it) }
+
         lifecycleScope.launch {
             skinManager.setConsole(typeStr)
         }
@@ -117,9 +123,41 @@ class EmulationActivity : AppCompatActivity(),
         controlsContainer = findViewById(R.id.controls_container)
         gameSurfaceContainer = findViewById(R.id.game_surface_container)
 
+        findViewById<View>(R.id.fab_quick_menu)?.setOnClickListener {
+            showQuickMenu()
+        }
+
         setupGameSurface()
         adjustLayoutForOrientation(resources.configuration.orientation)
         loadControlsAsync()
+    }
+
+    private fun showQuickMenu() {
+        val options = arrayOf("Salvar Estado (Slot 0)", "Carregar Estado (Slot 0)", "Reiniciar Jogo", "Sair")
+        android.app.AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+            .setTitle("Menu Rápido - Deep Emule")
+            .setItems(options) { _, which ->
+                when (which) {
+                    0 -> {
+                        if (autoSaveManager.saveState(0)) {
+                            Toast.makeText(this, "Estado salvo no slot 0", Toast.LENGTH_SHORT).show()
+                        }
+                    }
+                    1 -> {
+                        if (autoSaveManager.loadState(0)) {
+                            Toast.makeText(this, "Estado carregado do slot 0", Toast.LENGTH_SHORT).show()
+                        } else {
+                            Toast.makeText(this, "Nenhum save encontrado no slot 0", Toast.LENGTH_SHORT).show()
+                        }
+                    }
+                    2 -> {
+                        EmuladorLibretroNative.nativeReset()
+                        Toast.makeText(this, "Jogo reiniciado", Toast.LENGTH_SHORT).show()
+                    }
+                    3 -> finish()
+                }
+            }
+            .show()
     }
 
     private fun setupGameSurface() {
@@ -138,6 +176,12 @@ class EmulationActivity : AppCompatActivity(),
             controlsContainer.addView(controlsView)
             currentControlsView = controlsView
             setupControlsLogic(controlsView)
+
+            // Auto-load state if exists in slot 9 (AutoSave)
+            if (autoSaveManager.hasSaveState(9)) {
+                Toast.makeText(this@EmulationActivity, "Restaurando progresso automático...", Toast.LENGTH_SHORT).show()
+                autoSaveManager.loadState(9)
+            }
         }
     }
 
@@ -165,39 +209,47 @@ class EmulationActivity : AppCompatActivity(),
     }
 
     private fun setupDigitalButtons(view: View) {
-        // Implementação simplificada para fins de build
-        val buttons = listOf("btn_a", "btn_b", "btn_x", "btn_y", "btn_start", "btn_select")
-        buttons.forEach { idStr ->
+        val buttonIds = listOf(
+            "btn_a", "btn_b", "btn_x", "btn_y",
+            "btn_l", "btn_r", "btn_l1", "btn_r1", "btn_l2", "btn_r2",
+            "btn_l3", "btn_r3", "btn_start", "btn_select", "btn_pause", "btn_menu",
+            "btn_1", "btn_2", "btn_c_up", "btn_c_down", "btn_c_left", "btn_c_right", "btn_z",
+            "btn_triangle", "btn_circle", "btn_cross", "btn_square", "btn_analog"
+        )
+
+        buttonIds.forEach { idStr ->
             val resId = resources.getIdentifier(idStr, "id", packageName)
             if (resId != 0) {
-                view.findViewById<View>(resId)?.setOnTouchListener { _, event ->
-                    val retroId = mapButtonIdToRetro(idStr)
-                    when (event.action) {
-                        MotionEvent.ACTION_DOWN -> sendButtonInput(retroId, true)
-                        MotionEvent.ACTION_UP -> sendButtonInput(retroId, false)
+                val btn = view.findViewById<View>(resId)
+                btn?.let {
+                    // Aplicar Skin dinamicamente
+                    val skinId = idStr.removePrefix("btn_")
+                    skinManager.applySkinToView(it, skinId)
+
+                    it.setOnTouchListener { _, event ->
+                        val retroId = mapButtonIdToRetro(idStr)
+                        when (event.action) {
+                            MotionEvent.ACTION_DOWN -> sendButtonInput(retroId, true)
+                            MotionEvent.ACTION_UP -> sendButtonInput(retroId, false)
+                        }
+                        true
                     }
-                    true
                 }
             }
         }
+
+        // Suporte a D-Pad digital se presente
+        view.findViewById<DigitalJoystickView>(R.id.dpad)?.setDirectionListener(object : DigitalJoystickView.DirectionListener {
+            override fun onUp(pressed: Boolean) = sendButtonInput(4, pressed)
+            override fun onDown(pressed: Boolean) = sendButtonInput(5, pressed)
+            override fun onLeft(pressed: Boolean) = sendButtonInput(6, pressed)
+            override fun onRight(pressed: Boolean) = sendButtonInput(7, pressed)
+        })
     }
 
     private fun mapButtonIdToRetro(id: String): Int {
-        return when (id) {
-            "btn_b" -> 0
-            "btn_y" -> 1
-            "btn_select" -> 2
-            "btn_start" -> 3
-            "btn_up" -> 4
-            "btn_down" -> 5
-            "btn_left" -> 6
-            "btn_right" -> 7
-            "btn_a" -> 8
-            "btn_x" -> 9
-            "btn_l" -> 10
-            "btn_r" -> 11
-            else -> -1
-        }
+        val cleanId = id.removePrefix("btn_")
+        return LibretroButton.fromString(cleanId)?.id ?: -1
     }
 
     private fun sendAnalogInput(stick: Int, axis: Int, value: Float) {
@@ -272,6 +324,8 @@ class EmulationActivity : AppCompatActivity(),
 
     override fun onPause() {
         super.onPause()
+        // Salvar progresso automaticamente no Slot 9
+        autoSaveManager.saveState(9)
         EmuladorLibretroNative.nativePause()
     }
 
