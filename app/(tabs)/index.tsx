@@ -2,12 +2,14 @@ import { FlatList, RefreshControl, ScrollView, Alert } from 'react-native';
 import { useEffect, useState, useCallback, useMemo } from 'react';
 import { ScreenContainer } from '@/components/screen-container';
 import { useNavigation, useIsFocused } from '@react-navigation/native';
-import AsyncStorage from '@react-native-async-storage/async-storage';
+import { appStateService } from '@/services/appStateService';
 import { gerenciadorEmulador } from '@/lib/libretro-emulador';
+
 import { useRoms } from '@/hooks/useRoms';
 import { ScannedGame } from '@/services/romScanner';
 import { obterApresentacaoSistema } from '@/services/systemTaxonomy';
 import { RomCard } from '@/components/RomCard';
+import { RomCardSkeleton, SystemBladeSkeleton } from '@/components/SkeletonLoader';
 import {
   StyledView as View,
   StyledText as Text,
@@ -17,6 +19,9 @@ import {
 } from '@/components/styled';
 import { triggerHaptic } from '@/utils/haptics';
 import { Colors } from '@/theme/designSystem';
+import { updateService, UpdateInfo } from '@/services/updateService';
+import { Modal } from 'react-native';
+
 
 const MAIN_APP_ICON = require('../../Icon Pack/WS.png');
 const SISTEMAS_GRID = ['nes', 'snes', 'megadrive', 'gba', 'ps1', 'n64', 'gb', 'mastersystem'];
@@ -26,8 +31,11 @@ export default function TelaInicial() {
   const isFocused = useIsFocused();
   const [jogosRecentes, setJogosRecentes] = useState<ScannedGame[]>([]);
   const [pastaSelecionada, setPastaSelecionada] = useState(false);
+  const [updateInfo, setUpdateInfo] = useState<UpdateInfo | null>(null);
+  const [showUpdateModal, setShowUpdateModal] = useState(false);
 
   const {
+
     groupedBySystem,
     loadingInitial,
     refreshing,
@@ -40,16 +48,22 @@ export default function TelaInicial() {
   useEffect(() => {
     if (!isFocused) return;
     const carregarContexto = async () => {
-      const [recentsRaw, pastaSaf] = await Promise.all([
-        AsyncStorage.getItem('jogosRecentes'),
+      const [recentes, pastaSaf, update] = await Promise.all([
+        appStateService.getRecentlyPlayed(),
         gerenciadorEmulador.obterPastaRomsSaf(),
+        updateService.checkForUpdates(),
       ]);
-      if (recentsRaw) {
-        try { setJogosRecentes(JSON.parse(recentsRaw).slice(0, 5)); } catch { setJogosRecentes([]); }
-      }
+      setJogosRecentes(recentes);
       setPastaSelecionada(!!pastaSaf);
+
+      if (update?.hasUpdate) {
+        setUpdateInfo(update);
+        setShowUpdateModal(true);
+      }
     };
     void carregarContexto();
+
+
   }, [isFocused]);
 
   const irParaBiblioteca = (systemId?: string) => {
@@ -118,23 +132,34 @@ export default function TelaInicial() {
         {/* Systems Grid - The "Blades" */}
         <View className="px-8 pb-20">
            <Text className="text-zinc-500 font-black text-xs uppercase tracking-[0.3em] mb-6">Plataformas</Text>
-           <View className="flex-row flex-wrap gap-4">
-              {SISTEMAS_GRID.map((sysId, idx) => {
-                const sys = obterApresentacaoSistema(sysId);
-                return (
-                  <TouchableOpacity
-                    key={sysId}
-                    onPress={() => irParaBiblioteca(sysId)}
-                    className="w-[47%] bg-zinc-900 border-b-2 border-transparent active:border-primary active:bg-zinc-800 p-6 rounded-lg"
-                  >
-                    <Text className="text-3xl mb-4">{sys.icon}</Text>
-                    <Text className="text-white font-black text-sm uppercase italic tracking-tighter">{sys.label}</Text>
-                    <Text className="text-primary font-black text-[8px] uppercase tracking-widest mt-1">Explorar</Text>
-                  </TouchableOpacity>
-                );
-              })}
-           </View>
+           {loadingInitial ? (
+             <View className="flex-row flex-wrap gap-4">
+               {[1, 2, 3, 4].map(i => (
+                 <View key={i} className="w-[47%]">
+                    <RomCardSkeleton />
+                 </View>
+               ))}
+             </View>
+           ) : (
+             <View className="flex-row flex-wrap gap-4">
+                {SISTEMAS_GRID.map((sysId, idx) => {
+                  const sys = obterApresentacaoSistema(sysId);
+                  return (
+                    <TouchableOpacity
+                      key={sysId}
+                      onPress={() => irParaBiblioteca(sysId)}
+                      className="w-[47%] bg-zinc-900 border-b-2 border-transparent active:border-primary active:bg-zinc-800 p-6 rounded-lg"
+                    >
+                      <Text className="text-3xl mb-4">{sys.icon}</Text>
+                      <Text className="text-white font-black text-sm uppercase italic tracking-tighter">{sys.label}</Text>
+                      <Text className="text-primary font-black text-[8px] uppercase tracking-widest mt-1">Explorar</Text>
+                    </TouchableOpacity>
+                  );
+                })}
+             </View>
+           )}
         </View>
+
 
         {!pastaSelecionada && (
            <View className="mx-8 mb-20 bg-primary p-8 rounded-lg">
@@ -149,6 +174,41 @@ export default function TelaInicial() {
            </View>
         )}
       </ScrollView>
+
+      {/* Xbox Style Update Modal */}
+      <Modal visible={showUpdateModal} transparent animationType="slide">
+         <View className="flex-1 bg-black/90 justify-center items-center px-8">
+            <View className="w-full max-w-md bg-zinc-900 border-2 border-primary p-10 rounded-lg">
+               <Text className="text-primary font-black text-[10px] uppercase tracking-widest mb-2">Update Disponível</Text>
+               <Text className="text-white font-black text-4xl italic tracking-tighter uppercase mb-6">Versão {updateInfo?.version}</Text>
+
+               <ScrollView className="max-h-40 mb-8 bg-black/30 p-4 rounded border border-white/5">
+                  <Text className="text-zinc-400 text-xs font-bold leading-relaxed uppercase">
+                    {updateInfo?.releaseNotes || 'Melhorias de performance e estabilidade geral.'}
+                  </Text>
+               </ScrollView>
+
+               <View className="gap-4">
+                  <TouchableOpacity
+                    onPress={() => updateInfo && updateService.downloadAndInstall(updateInfo.url)}
+                    className="bg-primary py-5 rounded items-center active:bg-primaryDark"
+                  >
+                     <Text className="text-white font-black uppercase italic tracking-widest">Atualizar Agora</Text>
+                  </TouchableOpacity>
+
+                  {!updateInfo?.isMandatory && (
+                    <TouchableOpacity
+                      onPress={() => setShowUpdateModal(false)}
+                      className="py-4 rounded items-center border border-zinc-800 active:bg-zinc-800/50"
+                    >
+                       <Text className="text-zinc-500 font-black text-[10px] uppercase">Lembrar Depois</Text>
+                    </TouchableOpacity>
+                  )}
+               </View>
+            </View>
+         </View>
+      </Modal>
     </ScreenContainer>
+
   );
 }

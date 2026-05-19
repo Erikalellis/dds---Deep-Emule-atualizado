@@ -98,13 +98,15 @@ export const RomCard = memo(function RomCard({
       >
         <View style={{ height: coverHeight, position: 'relative' }}>
           {game.capa && !imageError ? (
-            <Image 
+            <Animated.Image
               source={{ uri: game.capa }} 
               style={{ width: '100%', height: '100%' }} 
               resizeMode="cover"
               onError={() => setImageError(true)}
+              sharedTransitionTag={`rom.${game.id}.image`}
             />
           ) : (
+
             <View className="flex-1 items-center justify-center bg-zinc-800">
                <Text className="text-4xl opacity-10">🎮</Text>
             </View>

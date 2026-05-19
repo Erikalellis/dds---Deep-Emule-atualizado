@@ -5,7 +5,9 @@ import { useNavigation, useRoute } from '@react-navigation/native';
 import { inferirNucleoPorExtensao } from '@/lib/libretro-emulador';
 import { useRoms } from '@/hooks/useRoms';
 import { RomCard } from '@/components/RomCard';
+import { Skeleton, RomCardSkeleton } from '@/components/SkeletonLoader';
 import { normalizarIdSistema, obterApresentacaoSistema } from '@/services/systemTaxonomy';
+
 import { ScannedGame } from '@/services/romScanner';
 import {
   StyledView as View,
@@ -97,10 +99,13 @@ export default function Biblioteca() {
           contentContainerStyle={{ paddingHorizontal: 32, paddingBottom: 40 }}
           columnWrapperStyle={{ gap: 16 }}
           ListHeaderComponent={loadingInitial ? (
-            <View className="py-12 items-center">
-              <ActivityIndicator color={Colors.primary} />
+            <View className="flex-row flex-wrap gap-4">
+              {[1, 2, 3, 4, 5, 6].map((i) => (
+                <RomCardSkeleton key={i} />
+              ))}
             </View>
           ) : null}
+
           ListEmptyComponent={!loadingInitial ? (
             <View className="py-20 items-center">
               <Text className="text-zinc-500 font-black text-xs uppercase tracking-widest">Nenhum Jogo Encontrado</Text>

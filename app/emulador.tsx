@@ -12,7 +12,9 @@ import {
   BackHandler,
   Vibration,
   View as RNView,
+  Alert,
 } from 'react-native';
+
 import React, {
   useState,
   useEffect,
@@ -41,6 +43,12 @@ import {
 import { Colors } from '@/theme/designSystem';
 import { triggerHaptic, HapticType } from '@/utils/haptics';
 import { LibretroView } from "@/components/libretro-view";
+import { cloudSaveService } from '@/services/cloudSaveService';
+import { ErrorBoundary } from '@/components/ErrorBoundary';
+import { cheatService, CheatCode } from '@/services/cheatService';
+
+
+
 
 const SYSTEM_COLORS: Record<string, any> = {
   SNES: { A: '#E74C3C', B: '#F1C40F', X: '#3498DB', Y: '#2ECC71' },
@@ -61,13 +69,53 @@ export default function Emulador() {
   const [menuAberto, setMenuAberto] = useState(false);
   const [currentFPS, setCurrentFPS] = useState(0);
   const [renderScale, setRenderScale] = useState(1.0);
+  const [syncingCloud, setSyncingCloud] = useState(false);
+  const [abaMenu, setAbaMenu] = useState<'principal' | 'trapacas'>('principal');
+  const [cheats, setCheats] = useState<CheatCode[]>([]);
 
   const romPath = route.params?.romPath ?? '';
+
   const coreId = route.params?.coreId ?? inferirNucleoPorExtensao(romPath);
   const titulo = route.params?.titulo ?? 'Jogo';
   const accentColor = Colors.primary;
 
+  const handleSalvarEstado = async (slot: number) => {
+    try {
+      setSyncingCloud(true);
+      const localPath = await salvarEstado(slot);
+
+      const gameId = route.params?.idJogo || route.params?.titulo || 'unknown';
+      if (localPath) {
+        await cloudSaveService.uploadSave(gameId, localPath, slot);
+        Alert.alert('Sucesso', 'Estado salvo localmente e na nuvem.');
+      }
+    } catch (e) {
+      Alert.alert('Erro', 'Falha ao salvar estado.');
+    } finally {
+      setSyncingCloud(false);
+    }
+  };
+
+  const handleCarregarEstado = async (slot: number) => {
+    try {
+      setSyncingCloud(true);
+      const gameId = route.params?.idJogo || route.params?.titulo || 'unknown';
+
+      // Para Fase 2: Tentar baixar da nuvem primeiro se quiser restaurar
+      // await cloudSaveService.downloadSave(gameId, localPath, slot);
+
+      await carregarEstado(slot);
+      setMenuAberto(false);
+      retomarJogo();
+    } catch (e) {
+      Alert.alert('Erro', 'Falha ao carregar estado.');
+    } finally {
+      setSyncingCloud(false);
+    }
+  };
+
   const pressIn = (key: string) => () => {
+
     triggerHaptic('light');
     if (Platform.OS === 'android') Vibration.vibrate(15);
     gerenciadorEmulador.enviarInput(key, true);
@@ -161,7 +209,10 @@ export default function Emulador() {
            </View>
          ) : (
            <>
-             <LibretroView style={{ width: '100%', height: '100%' }} />
+             <ErrorBoundary>
+                <LibretroView style={{ width: '100%', height: '100%' }} />
+             </ErrorBoundary>
+
 
              {/* Xbox Immersive HUD */}
              <View className="absolute top-0 left-0 right-0 p-8 flex-row justify-between items-start pointer-events-none">
@@ -169,9 +220,10 @@ export default function Emulador() {
                    <Text className="text-primary font-black text-[10px] uppercase italic tracking-tighter">{titulo}</Text>
                 </View>
                 <TouchableOpacity
-                   onPress={() => { triggerHaptic('medium'); setMenuAberto(true); pausarJogo(); }}
+                   onPress={() => { triggerHaptic('medium'); setAbaMenu('principal'); setMenuAberto(true); pausarJogo(); }}
                    className="bg-black/40 w-12 h-12 rounded-full items-center justify-center border border-white/10 pointer-events-auto active:bg-primary"
                 >
+
                    <Text className="text-white text-xl">☰</Text>
                 </TouchableOpacity>
              </View>
@@ -202,39 +254,86 @@ export default function Emulador() {
       <Modal visible={menuAberto} transparent animationType="fade">
          <View className="flex-1 bg-black/90 justify-center items-center px-8">
             <View className="w-full max-w-md bg-zinc-900 border-2 border-primary p-10 rounded-lg">
-               <Text className="text-white font-black text-4xl italic tracking-tighter uppercase mb-2">Pausado</Text>
+               <Text className="text-white font-black text-4xl italic tracking-tighter uppercase mb-2">
+                 {abaMenu === 'principal' ? 'Pausado' : 'Trapaças'}
+               </Text>
                <Text className="text-primary font-black text-[10px] uppercase tracking-widest mb-10">{titulo}</Text>
 
-               <View className="gap-4">
-                  <TouchableOpacity
-                    onPress={() => { setMenuAberto(false); retomarJogo(); }}
-                    className="bg-primary py-5 rounded items-center active:bg-primaryDark"
-                  >
-                     <Text className="text-white font-black uppercase italic tracking-widest">Continuar</Text>
-                  </TouchableOpacity>
+               {abaMenu === 'principal' ? (
+                 <View className="gap-4">
+                    <TouchableOpacity
+                      onPress={() => { setMenuAberto(false); retomarJogo(); }}
+                      className="bg-primary py-5 rounded items-center active:bg-primaryDark"
+                    >
+                       <Text className="text-white font-black uppercase italic tracking-widest">Continuar</Text>
+                    </TouchableOpacity>
 
-                  <View className="flex-row gap-4">
-                     <TouchableOpacity
-                        onPress={() => { salvarEstado(0); Alert.alert('Sucesso', 'Estado salvo.'); }}
-                        className="flex-1 bg-zinc-800 py-4 rounded items-center border border-zinc-700"
-                     >
-                        <Text className="text-white font-black text-[10px] uppercase">Salvar</Text>
-                     </TouchableOpacity>
-                     <TouchableOpacity
-                        onPress={() => { carregarEstado(0); setMenuAberto(false); retomarJogo(); }}
-                        className="flex-1 bg-zinc-800 py-4 rounded items-center border border-zinc-700"
-                     >
-                        <Text className="text-white font-black text-[10px] uppercase">Carregar</Text>
-                     </TouchableOpacity>
-                  </View>
+                    <View className="flex-row gap-4">
+                       <TouchableOpacity
+                          onPress={() => handleSalvarEstado(0)}
+                          disabled={syncingCloud}
+                          className="flex-1 bg-zinc-800 py-4 rounded items-center border border-zinc-700 active:bg-zinc-700"
+                       >
+                          {syncingCloud ? (
+                            <ActivityIndicator size="small" color={Colors.primary} />
+                          ) : (
+                            <Text className="text-white font-black text-[10px] uppercase">Salvar (Nuvem)</Text>
+                          )}
+                       </TouchableOpacity>
+                       <TouchableOpacity
+                          onPress={() => handleCarregarEstado(0)}
+                          disabled={syncingCloud}
+                          className="flex-1 bg-zinc-800 py-4 rounded items-center border border-zinc-700 active:bg-zinc-700"
+                       >
+                          <Text className="text-white font-black text-[10px] uppercase">Carregar</Text>
+                       </TouchableOpacity>
+                    </View>
 
-                  <TouchableOpacity
-                    onPress={() => navigation.goBack()}
-                    className="mt-6 py-4 rounded items-center border border-red-900 active:bg-red-900/20"
-                  >
-                     <Text className="text-red-500 font-black text-[10px] uppercase tracking-widest">Sair do Jogo</Text>
-                  </TouchableOpacity>
-               </View>
+                    <TouchableOpacity
+                      onPress={() => setAbaMenu('trapacas')}
+                      className="bg-zinc-800 py-4 rounded items-center border border-zinc-700"
+                    >
+                       <Text className="text-white font-black text-[10px] uppercase">Trapaças (Cheat Engine)</Text>
+                    </TouchableOpacity>
+
+                    <TouchableOpacity
+                      onPress={() => navigation.goBack()}
+                      className="mt-6 py-4 rounded items-center border border-red-900 active:bg-red-900/20"
+                    >
+                       <Text className="text-red-500 font-black text-[10px] uppercase tracking-widest">Sair do Jogo</Text>
+                    </TouchableOpacity>
+                 </View>
+               ) : (
+                 <View className="gap-4">
+                    <ScrollView className="max-h-60 mb-6">
+                       {cheats.length > 0 ? cheats.map(cheat => (
+                         <View key={cheat.id} className="flex-row justify-between items-center bg-zinc-800/50 p-4 rounded mb-2 border border-white/5">
+                            <View>
+                               <Text className="text-white font-black text-[11px] uppercase">{cheat.name}</Text>
+                               <Text className="text-zinc-500 text-[8px] font-mono">{cheat.code}</Text>
+                            </View>
+                            <Switch
+                              value={cheat.enabled}
+                              onValueChange={(val) => {
+                                setCheats(prev => prev.map(c => c.id === cheat.id ? { ...c, enabled: val } : c));
+                                if (val) cheatService.applyCheat(cheat.code);
+                              }}
+                              trackColor={{ false: "#333", true: Colors.primary }}
+                            />
+                         </View>
+                       )) : (
+                         <Text className="text-zinc-600 italic text-center py-10 uppercase text-[10px]">Nenhuma trapaça disponível para este título.</Text>
+                       )}
+                    </ScrollView>
+                    <TouchableOpacity
+                      onPress={() => setAbaMenu('principal')}
+                      className="bg-zinc-800 py-4 rounded items-center"
+                    >
+                       <Text className="text-white font-black text-[10px] uppercase">Voltar ao Menu</Text>
+                    </TouchableOpacity>
+                 </View>
+               )}
+
             </View>
          </View>
       </Modal>

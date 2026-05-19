@@ -1,15 +1,25 @@
-import { useNavigation, useRoute } from '@react-navigation/native';
+import { appStateService } from '@/services/appStateService';
+import { ScannedGame } from '@/services/romScanner';
 import { ScreenContainer } from "@/components/screen-container";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useMemo, useState, useCallback } from 'react';
 import { gerenciadorEmulador, inferirNucleoPorExtensao } from '@/lib/libretro-emulador';
 import { useRoms } from '@/hooks/useRoms';
 import { triggerHaptic } from '@/utils/haptics';
-import type { ScannedGame } from '@/services/romScanner';
 import { Colors } from '@/theme/designSystem';
+
 import { StyledView as View, StyledText as Text, StyledTouchableOpacity as TouchableOpacity, StyledImage as Image, StyledScrollView as ScrollView } from "@/components/styled";
 import LinearGradient from 'react-native-linear-gradient';
-import Animated, { FadeInUp, withSpring, useAnimatedStyle, useSharedValue } from 'react-native-reanimated';
+import Animated, {
+  FadeInUp,
+  withSpring,
+  useAnimatedStyle,
+  useSharedValue,
+  withTiming,
+  interpolate,
+  useDerivedValue
+} from 'react-native-reanimated';
+
 
 let SharedElementView: React.ComponentType<any> | null = null;
 try {
@@ -50,10 +60,20 @@ export default function DetalhesJogo() {
   const [favorito, setFavorito] = useState(false);
   const [iniciando, setIniciando] = useState(false);
   const playScale = useSharedValue(1);
+  const bgOpacity = useSharedValue(0);
+
+  useEffect(() => {
+    bgOpacity.value = withTiming(0.4, { duration: 1000 });
+  }, []);
 
   const animatedPlayStyle = useAnimatedStyle(() => ({
     transform: [{ scale: playScale.value }]
   }));
+
+  const animatedBgStyle = useAnimatedStyle(() => ({
+    opacity: bgOpacity.value
+  }));
+
 
   const manipularJogar = async () => {
     try {
@@ -62,11 +82,9 @@ export default function DetalhesJogo() {
       triggerHaptic('click');
       playScale.value = withSpring(0.95);
 
-      const jogosRecentes = await AsyncStorage.getItem("jogosRecentes");
-      const lista = jogosRecentes ? JSON.parse(jogosRecentes) : [];
-      const novoJogo = { ...jogo.originalGame, ultimoJogo: new Date().toISOString() };
-      const listaAtualizada = [novoJogo, ...lista.filter((j: any) => j.id !== idJogo)];
-      await AsyncStorage.setItem("jogosRecentes", JSON.stringify(listaAtualizada));
+      if (jogo.originalGame) {
+        await appStateService.addRecentlyPlayed(jogo.originalGame);
+      }
 
       const finalPath = jogo.originalGame
         ? (await ensureRomReady(jogo.originalGame)).localPath ?? jogo.originalGame.caminhoArquivo
@@ -95,10 +113,11 @@ export default function DetalhesJogo() {
     <ScreenContainer className="p-0 bg-black">
       <View className="flex-1">
         {/* Background Immersive Cover */}
-        <View className="absolute top-0 left-0 right-0 h-[60%] opacity-30">
-           {jogo.capa ? <Image source={{ uri: jogo.capa }} className="w-full h-full" blurRadius={20} /> : <View className="flex-1 bg-zinc-900" />}
-           <LinearGradient colors={['transparent', 'black']} className="absolute inset-0" />
-        </View>
+        <Animated.View style={[{ position: 'absolute', inset: 0 }, animatedBgStyle]}>
+           {jogo.capa ? <Image source={{ uri: jogo.capa }} className="w-full h-full" blurRadius={30} /> : <View className="flex-1 bg-zinc-900" />}
+           <LinearGradient colors={['transparent', 'rgba(0,0,0,0.8)', 'black']} className="absolute inset-0" />
+        </Animated.View>
+
 
         <ScrollView contentContainerStyle={{ paddingBottom: 100 }}>
           {/* Header */}
@@ -111,8 +130,20 @@ export default function DetalhesJogo() {
           {/* Main Info */}
           <View className="px-8 flex-row gap-8 items-end">
              <Animated.View entering={FadeInUp.duration(600).springify()} className="w-44 h-64 rounded-lg overflow-hidden border-2 border-zinc-800 shadow-2xl">
-                {jogo.capa ? <Image source={{ uri: jogo.capa }} className="w-full h-full" resizeMode="cover" /> : <View className="flex-1 bg-zinc-800 items-center justify-center"><Text className="text-4xl">🎮</Text></View>}
+                {jogo.capa ? (
+                  <Animated.Image
+                    source={{ uri: jogo.capa }}
+                    className="w-full h-full"
+                    resizeMode="cover"
+                    sharedTransitionTag={`rom.${jogo.id}.image`}
+                  />
+                ) : (
+                  <View className="flex-1 bg-zinc-800 items-center justify-center">
+                    <Text className="text-4xl">🎮</Text>
+                  </View>
+                )}
              </Animated.View>
+
 
              <View className="flex-1 pb-2">
                 <Text className="text-white font-black text-4xl uppercase tracking-tighter italic leading-tight">{jogo.titulo}</Text>
