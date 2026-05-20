@@ -8,16 +8,20 @@ import {
   TextInput,
   ScrollView,
   FlatList,
-  SafeAreaView
+  SafeAreaView,
+  StyleSheet
 } from "react-native";
 import LinearGradient from "react-native-linear-gradient";
+import { cssInterop } from "react-native-css-interop";
+
+// Map standard props for NativeWind compatibility
+cssInterop(LinearGradient, {
+  className: "style",
+});
 
 /**
- * DeepEmule Elite Styling Engine - V4 Native Compatible
- *
- * CRITICAL: NativeWind v4 does not support styled() HOC in most common configurations.
- * We use standard React Native components; NativeWind will automatically transform them
- * based on the 'className' prop if the Babel/JSX runtime is correctly configured.
+ * DeepEmule Elite Styling Engine - Hybrid Mode
+ * Using standard Stylesheets to guarantee rendering when NativeWind fails.
  */
 
 export const StyledView = View;
@@ -31,18 +35,42 @@ export const StyledFlatList = FlatList;
 export const StyledSafeAreaView = SafeAreaView;
 export const StyledLinearGradient = LinearGradient;
 
-// Elite Layout Components
-export const Container = ({ className, ...props }: any) => (
-  <View {...props} className={`flex-1 bg-black ${className || ""}`} />
+// Elite Layout Components with Guaranteed Styles
+export const Container = ({ children, style, ...props }: any) => (
+  <View style={[styles.container, style]} {...props}>
+    {children}
+  </View>
 );
 
-export const Row = ({ className, ...props }: any) => (
-  <View {...props} className={`flex-row items-center ${className || ""}`} />
+export const Row = ({ children, style, ...props }: any) => (
+  <View style={[styles.row, style]} {...props}>
+    {children}
+  </View>
 );
 
-export const Card = ({ className, ...props }: any) => (
-  <View {...props} className={`bg-zinc-900 rounded-lg p-4 border border-zinc-800 ${className || ""}`} />
+export const Card = ({ children, style, ...props }: any) => (
+  <View style={[styles.card, style]} {...props}>
+    {children}
+  </View>
 );
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: '#000000',
+  },
+  row: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  card: {
+    backgroundColor: '#18181b', // zinc-900
+    borderRadius: 12,
+    padding: 16,
+    borderWidth: 1,
+    borderColor: '#27272a', // zinc-800
+  }
+});
 
 export {
   StyledView as Box,

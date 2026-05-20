@@ -1,70 +1,50 @@
-import { FlatList, RefreshControl, ScrollView, Alert } from 'react-native';
-import { useEffect, useState, useCallback, useMemo } from 'react';
+import React, { useEffect, useState, useMemo } from 'react';
+import {
+  View,
+  Text,
+  StyleSheet,
+  ScrollView,
+  TouchableOpacity,
+  FlatList,
+  Image,
+  Dimensions,
+  RefreshControl
+} from 'react-native';
 import { ScreenContainer } from '@/components/screen-container';
-import { useNavigation, useIsFocused } from '@react-navigation/native';
-import { appStateService } from '@/services/appStateService';
-import { gerenciadorEmulador } from '@/lib/libretro-emulador';
-
+import { useNavigation } from '@react-navigation/native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useRoms } from '@/hooks/useRoms';
 import { ScannedGame } from '@/services/romScanner';
 import { obterApresentacaoSistema } from '@/services/systemTaxonomy';
 import { RomCard } from '@/components/RomCard';
-import { RomCardSkeleton, SystemBladeSkeleton } from '@/components/SkeletonLoader';
-import {
-  StyledView as View,
-  StyledText as Text,
-  StyledTouchableOpacity as TouchableOpacity,
-  StyledImage as Image,
-  StyledActivityIndicator as ActivityIndicator,
-} from '@/components/styled';
+import { RomCardSkeleton } from '@/components/SkeletonLoader';
 import { triggerHaptic } from '@/utils/haptics';
 import { Colors } from '@/theme/designSystem';
-import { updateService, UpdateInfo } from '@/services/updateService';
-import { Modal } from 'react-native';
+import LinearGradient from 'react-native-linear-gradient';
 
-
-const MAIN_APP_ICON = require('../../Icon Pack/WS.png');
+const { width } = Dimensions.get('window');
 const SISTEMAS_GRID = ['nes', 'snes', 'megadrive', 'gba', 'ps1', 'n64', 'gb', 'mastersystem'];
 
 export default function TelaInicial() {
   const navigation = useNavigation<any>();
-  const isFocused = useIsFocused();
   const [jogosRecentes, setJogosRecentes] = useState<ScannedGame[]>([]);
-  const [pastaSelecionada, setPastaSelecionada] = useState(false);
-  const [updateInfo, setUpdateInfo] = useState<UpdateInfo | null>(null);
-  const [showUpdateModal, setShowUpdateModal] = useState(false);
 
   const {
-
-    groupedBySystem,
     loadingInitial,
     refreshing,
-    error,
     statusByRomId,
     refresh,
-    loadMore,
   } = useRoms('');
 
   useEffect(() => {
-    if (!isFocused) return;
-    const carregarContexto = async () => {
-      const [recentes, pastaSaf, update] = await Promise.all([
-        appStateService.getRecentlyPlayed(),
-        gerenciadorEmulador.obterPastaRomsSaf(),
-        updateService.checkForUpdates(),
-      ]);
-      setJogosRecentes(recentes);
-      setPastaSelecionada(!!pastaSaf);
-
-      if (update?.hasUpdate) {
-        setUpdateInfo(update);
-        setShowUpdateModal(true);
+    const carregarRecentes = async () => {
+      const recentsRaw = await AsyncStorage.getItem('jogosRecentes');
+      if (recentsRaw) {
+        try { setJogosRecentes(JSON.parse(recentsRaw).slice(0, 5)); } catch { setJogosRecentes([]); }
       }
     };
-    void carregarContexto();
-
-
-  }, [isFocused]);
+    carregarRecentes();
+  }, []);
 
   const irParaBiblioteca = (systemId?: string) => {
     triggerHaptic('medium');
@@ -77,138 +57,223 @@ export default function TelaInicial() {
   };
 
   return (
-    <ScreenContainer className="p-0 bg-black">
-      <ScrollView
-        className="flex-1"
-        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => void refresh()} tintColor={Colors.primary} />}
-      >
+    <ScreenContainer refreshable onRefresh={refresh}>
+      <ScrollView showsVerticalScrollIndicator={false}>
         {/* Xbox Hero Header */}
-        <View className="px-8 pt-20 pb-10">
-           <Text className="text-white font-black text-6xl italic tracking-tighter leading-none">DEEP</Text>
-           <View className="flex-row items-center">
-              <Text className="text-primary font-black text-6xl italic tracking-tighter leading-none">EMULE</Text>
-              <View className="ml-4 bg-primary/20 px-3 py-1 rounded border border-primary">
-                 <Text className="text-primary font-black text-xs uppercase tracking-widest">v3.5.2 Pro</Text>
+        <View style={styles.header}>
+           <Text style={styles.headerTitleDeep}>DEEP</Text>
+           <View style={styles.headerRow}>
+              <Text style={styles.headerTitleEmule}>EMULE</Text>
+              <View style={styles.badge}>
+                 <Text style={styles.badgeText}>v3.5.2 PRO</Text>
               </View>
            </View>
         </View>
 
-        {/* Quick Actions Blade */}
-        <View className="px-8 pb-8">
-           <View className="flex-row gap-4">
-              <TouchableOpacity
-                onPress={() => irParaBiblioteca()}
-                className="flex-1 bg-zinc-900 border-l-4 border-primary p-6 rounded-r-lg active:bg-zinc-800"
+        {/* Quick Actions */}
+        <View style={styles.quickActions}>
+           <TouchableOpacity
+              onPress={() => irParaBiblioteca()}
+              style={styles.mainActionButton}
+              activeOpacity={0.7}
+           >
+              <LinearGradient
+                 colors={['#107C10', '#0a4d0a']}
+                 style={styles.mainActionGradient}
+                 start={{x:0, y:0}} end={{x:1, y:1}}
               >
-                 <Text className="text-white font-black text-lg uppercase italic">Biblioteca</Text>
-                 <Text className="text-zinc-500 font-bold text-[10px] uppercase">Acessar coleção completa</Text>
-              </TouchableOpacity>
+                 <Text style={styles.mainActionTitle}>BIBLIOTECA</Text>
+                 <Text style={styles.mainActionSubtitle}>ACESSAR COLEÇÃO COMPLETA</Text>
+              </LinearGradient>
+           </TouchableOpacity>
 
-              <TouchableOpacity
-                 onPress={() => navigation.navigate('Tabs', { screen: 'Ajustes' })}
-                 className="w-20 bg-zinc-900 items-center justify-center rounded-lg active:bg-zinc-800"
-              >
-                 <Text className="text-2xl">⚙️</Text>
-              </TouchableOpacity>
-           </View>
+           <TouchableOpacity
+              onPress={() => navigation.navigate('Tabs', { screen: 'Configuracoes' })}
+              style={styles.settingsButton}
+           >
+              <Text style={styles.settingsIcon}>⚙️</Text>
+           </TouchableOpacity>
         </View>
 
-        {/* Continue Playing - Horizontal Blade */}
+        {/* Continue Playing */}
         {jogosRecentes.length > 0 && (
-          <View className="pb-10">
-            <Text className="px-8 text-zinc-500 font-black text-xs uppercase tracking-[0.3em] mb-6">Continuar</Text>
+          <View style={styles.section}>
+            <Text style={styles.sectionTitle}>CONTINUAR JOGANDO</Text>
             <FlatList
               data={jogosRecentes}
               horizontal
               showsHorizontalScrollIndicator={false}
-              contentContainerStyle={{ paddingHorizontal: 32, gap: 20 }}
+              contentContainerStyle={styles.horizontalList}
               renderItem={({ item, index }) => (
-                <RomCard game={item} status={statusByRomId[item.id]} onPress={abrirJogo} index={index} />
+                <View style={{ width: 150 }}>
+                  <RomCard game={item} status={statusByRomId[item.id]} onPress={abrirJogo} index={index} />
+                </View>
               )}
+              keyExtractor={(item) => item.id}
             />
           </View>
         )}
 
-        {/* Systems Grid - The "Blades" */}
-        <View className="px-8 pb-20">
-           <Text className="text-zinc-500 font-black text-xs uppercase tracking-[0.3em] mb-6">Plataformas</Text>
-           {loadingInitial ? (
-             <View className="flex-row flex-wrap gap-4">
-               {[1, 2, 3, 4].map(i => (
-                 <View key={i} className="w-[47%]">
-                    <RomCardSkeleton />
-                 </View>
-               ))}
-             </View>
-           ) : (
-             <View className="flex-row flex-wrap gap-4">
-                {SISTEMAS_GRID.map((sysId, idx) => {
-                  const sys = obterApresentacaoSistema(sysId);
-                  return (
-                    <TouchableOpacity
-                      key={sysId}
-                      onPress={() => irParaBiblioteca(sysId)}
-                      className="w-[47%] bg-zinc-900 border-b-2 border-transparent active:border-primary active:bg-zinc-800 p-6 rounded-lg"
-                    >
-                      <Text className="text-3xl mb-4">{sys.icon}</Text>
-                      <Text className="text-white font-black text-sm uppercase italic tracking-tighter">{sys.label}</Text>
-                      <Text className="text-primary font-black text-[8px] uppercase tracking-widest mt-1">Explorar</Text>
-                    </TouchableOpacity>
-                  );
-                })}
-             </View>
-           )}
+        {/* Systems Grid */}
+        <View style={styles.section}>
+           <Text style={styles.sectionTitle}>PLATAFORMAS</Text>
+           <View style={styles.grid}>
+              {SISTEMAS_GRID.map((sysId) => {
+                const sys = obterApresentacaoSistema(sysId);
+                return (
+                  <TouchableOpacity
+                    key={sysId}
+                    onPress={() => irParaBiblioteca(sysId)}
+                    style={styles.gridItem}
+                    activeOpacity={0.8}
+                  >
+                    <Text style={styles.gridIcon}>{sys.icon}</Text>
+                    <Text style={styles.gridLabel}>{sys.label}</Text>
+                    <View style={styles.gridFooter}>
+                       <Text style={styles.gridFooterText}>EXPLORAR</Text>
+                    </View>
+                  </TouchableOpacity>
+                );
+              })}
+           </View>
         </View>
 
-
-        {!pastaSelecionada && (
-           <View className="mx-8 mb-20 bg-primary p-8 rounded-lg">
-              <Text className="text-white font-black text-2xl uppercase italic">Configure sua Experiência</Text>
-              <Text className="text-white/80 font-bold text-sm mt-2 mb-8">Nenhum diretório de ROMs foi vinculado. Sincronize agora para começar.</Text>
-              <TouchableOpacity
-                 onPress={() => gerenciadorEmulador.selecionarPastaRomsSaf()}
-                 className="bg-white py-4 rounded items-center"
-              >
-                 <Text className="text-primary font-black text-sm uppercase">Vincular Diretório</Text>
-              </TouchableOpacity>
-           </View>
-        )}
+        <View style={{ height: 100 }} />
       </ScrollView>
-
-      {/* Xbox Style Update Modal */}
-      <Modal visible={showUpdateModal} transparent animationType="slide">
-         <View className="flex-1 bg-black/90 justify-center items-center px-8">
-            <View className="w-full max-w-md bg-zinc-900 border-2 border-primary p-10 rounded-lg">
-               <Text className="text-primary font-black text-[10px] uppercase tracking-widest mb-2">Update Disponível</Text>
-               <Text className="text-white font-black text-4xl italic tracking-tighter uppercase mb-6">Versão {updateInfo?.version}</Text>
-
-               <ScrollView className="max-h-40 mb-8 bg-black/30 p-4 rounded border border-white/5">
-                  <Text className="text-zinc-400 text-xs font-bold leading-relaxed uppercase">
-                    {updateInfo?.releaseNotes || 'Melhorias de performance e estabilidade geral.'}
-                  </Text>
-               </ScrollView>
-
-               <View className="gap-4">
-                  <TouchableOpacity
-                    onPress={() => updateInfo && updateService.downloadAndInstall(updateInfo.url)}
-                    className="bg-primary py-5 rounded items-center active:bg-primaryDark"
-                  >
-                     <Text className="text-white font-black uppercase italic tracking-widest">Atualizar Agora</Text>
-                  </TouchableOpacity>
-
-                  {!updateInfo?.isMandatory && (
-                    <TouchableOpacity
-                      onPress={() => setShowUpdateModal(false)}
-                      className="py-4 rounded items-center border border-zinc-800 active:bg-zinc-800/50"
-                    >
-                       <Text className="text-zinc-500 font-black text-[10px] uppercase">Lembrar Depois</Text>
-                    </TouchableOpacity>
-                  )}
-               </View>
-            </View>
-         </View>
-      </Modal>
     </ScreenContainer>
-
   );
 }
+
+const styles = StyleSheet.create({
+  header: {
+    paddingHorizontal: 24,
+    paddingTop: 60,
+    paddingBottom: 30,
+  },
+  headerTitleDeep: {
+    color: '#FFFFFF',
+    fontSize: 56,
+    fontWeight: '900',
+    fontStyle: 'italic',
+    letterSpacing: -2,
+    lineHeight: 50,
+  },
+  headerRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  headerTitleEmule: {
+    color: Colors.primary,
+    fontSize: 56,
+    fontWeight: '900',
+    fontStyle: 'italic',
+    letterSpacing: -2,
+    lineHeight: 60,
+  },
+  badge: {
+    marginLeft: 15,
+    backgroundColor: 'rgba(16, 124, 16, 0.2)',
+    paddingHorizontal: 10,
+    paddingVertical: 4,
+    borderRadius: 4,
+    borderWidth: 1,
+    borderColor: Colors.primary,
+  },
+  badgeText: {
+    color: Colors.primary,
+    fontSize: 10,
+    fontWeight: '900',
+    letterSpacing: 1,
+  },
+  quickActions: {
+    flexDirection: 'row',
+    paddingHorizontal: 24,
+    gap: 12,
+    marginBottom: 40,
+  },
+  mainActionButton: {
+    flex: 1,
+    borderRadius: 12,
+    overflow: 'hidden',
+    elevation: 8,
+  },
+  mainActionGradient: {
+    padding: 20,
+    justifyContent: 'center',
+  },
+  mainActionTitle: {
+    color: '#FFFFFF',
+    fontSize: 20,
+    fontWeight: '900',
+    fontStyle: 'italic',
+  },
+  mainActionSubtitle: {
+    color: 'rgba(255,255,255,0.6)',
+    fontSize: 10,
+    fontWeight: '700',
+    marginTop: 4,
+  },
+  settingsButton: {
+    width: 70,
+    backgroundColor: '#18181b',
+    borderRadius: 12,
+    justifyContent: 'center',
+    alignItems: 'center',
+    borderWidth: 1,
+    borderColor: '#27272a',
+  },
+  settingsIcon: {
+    fontSize: 24,
+  },
+  section: {
+    marginBottom: 30,
+  },
+  sectionTitle: {
+    color: '#52525b',
+    fontSize: 12,
+    fontWeight: '900',
+    letterSpacing: 3,
+    paddingHorizontal: 24,
+    marginBottom: 16,
+  },
+  horizontalList: {
+    paddingHorizontal: 24,
+    gap: 16,
+  },
+  grid: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    paddingHorizontal: 16,
+  },
+  gridItem: {
+    width: (width - 32) / 2 - 16,
+    margin: 8,
+    backgroundColor: '#09090b',
+    borderRadius: 12,
+    padding: 20,
+    borderBottomWidth: 3,
+    borderBottomColor: 'transparent',
+    borderWidth: 1,
+    borderColor: '#18181b',
+  },
+  gridIcon: {
+    fontSize: 32,
+    marginBottom: 12,
+  },
+  gridLabel: {
+    color: '#FFFFFF',
+    fontSize: 14,
+    fontWeight: '900',
+    fontStyle: 'italic',
+    textTransform: 'uppercase',
+  },
+  gridFooter: {
+    marginTop: 8,
+  },
+  gridFooterText: {
+    color: Colors.primary,
+    fontSize: 8,
+    fontWeight: '900',
+    letterSpacing: 2,
+  }
+});

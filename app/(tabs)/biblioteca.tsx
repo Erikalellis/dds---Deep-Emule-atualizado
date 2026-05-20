@@ -1,12 +1,13 @@
-/**
- * Deep Emule 2026 - Biblioteca Adaptativa
- */
-
-import React, { useMemo, useState } from 'react';
+import React, { useMemo } from 'react';
 import {
+  View,
+  Text,
+  StyleSheet,
   FlatList,
   RefreshControl,
-  useWindowDimensions
+  Dimensions,
+  TouchableOpacity,
+  ActivityIndicator
 } from 'react-native';
 import { useNavigation, useRoute } from '@react-navigation/native';
 import { ScreenContainer } from '@/components/screen-container';
@@ -16,18 +17,13 @@ import { RomCard } from '@/components/RomCard';
 import { RomCardSkeleton } from '@/components/SkeletonLoader';
 import { triggerHaptic } from '@/utils/haptics';
 import { Colors } from '@/theme/designSystem';
-import { normalizarIdSistema, obterApresentacaoSistema } from '@/services/systemTaxonomy';
+import { obterApresentacaoSistema } from '@/services/systemTaxonomy';
 
-import {
-  StyledView as View,
-  StyledText as Text,
-  StyledTouchableOpacity as TouchableOpacity,
-} from '@/components/styled';
+const { width } = Dimensions.get('window');
 
 export default function Biblioteca() {
   const navigation = useNavigation<any>();
   const route = useRoute<any>();
-  const { width } = useWindowDimensions();
 
   const sistemaFiltro = route.params?.sistema;
   const sistemaInfo = sistemaFiltro ? obterApresentacaoSistema(sistemaFiltro) : null;
@@ -43,12 +39,7 @@ export default function Biblioteca() {
     refresh,
   } = useRoms(sistemaFiltro || '');
 
-  // Adaptabilidade de Grid
-  const numColumns = useMemo(() => {
-    if (width > 1200) return 6;
-    if (width > 800) return 4;
-    return 3; // 3 colunas no mobile para aproveitar melhor o espaço na biblioteca
-  }, [width]);
+  const numColumns = width > 768 ? 4 : 2;
 
   const abrirJogo = (game: ScannedGame) => {
     triggerHaptic('click');
@@ -56,45 +47,50 @@ export default function Biblioteca() {
   };
 
   return (
-    <ScreenContainer className="p-0 bg-black">
-      {/* Header com Identidade Visual do Sistema */}
-      <View className="px-6 pt-16 pb-8 bg-zinc-900/40">
-        <View className="flex-row justify-between items-end">
-           <View>
-              <Text className="text-zinc-500 font-black text-[10px] uppercase tracking-widest mb-1">
-                {sistemaInfo ? 'Plataforma' : 'Coleção'}
-              </Text>
-              <Text className="text-white font-black text-4xl italic tracking-tighter uppercase">
-                {sistemaInfo ? sistemaInfo.label : 'Meus Jogos'}
-              </Text>
-           </View>
-           {sistemaInfo && <Text className="text-5xl opacity-40">{sistemaInfo.icon}</Text>}
+    <ScreenContainer refreshable onRefresh={refresh}>
+      {/* Dynamic Header */}
+      <View style={styles.header}>
+        <View style={styles.headerTop}>
+           <TouchableOpacity
+              onPress={() => navigation.goBack()}
+              style={styles.backButton}
+           >
+              <Text style={styles.backText}>VOLTAR</Text>
+           </TouchableOpacity>
+           {sistemaInfo && <Text style={styles.headerIcon}>{sistemaInfo.icon}</Text>}
         </View>
+
+        <Text style={styles.headerSub}>
+          {sistemaInfo ? 'PLATAFORMA' : 'COLEÇÃO UNIVERSAL'}
+        </Text>
+        <Text style={styles.headerTitle}>
+          {sistemaInfo ? sistemaInfo.label : 'MEUS JOGOS'}
+        </Text>
       </View>
 
       <FlatList
-        key={`${numColumns}`}
         data={games}
         numColumns={numColumns}
-        columnWrapperStyle={{ paddingHorizontal: 12 }}
-        contentContainerStyle={{ paddingTop: 16, paddingBottom: 120 }}
+        key={numColumns}
+        columnWrapperStyle={styles.columnWrapper}
+        contentContainerStyle={styles.listContent}
         keyExtractor={(item) => item.id}
         refreshControl={
-          <RefreshControl refreshing={refreshing} onRefresh={() => void refresh()} tintColor={Colors.primary} />
+          <RefreshControl refreshing={refreshing} onRefresh={refresh} tintColor={Colors.primary} />
         }
         onEndReached={() => hasNextPage && void loadMore()}
         onEndReachedThreshold={0.5}
         ListHeaderComponent={loadingInitial ? (
-          <View className="flex-row flex-wrap px-3">
-            {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => (
-              <View key={i} style={{ width: `${100 / numColumns}%`, padding: 6 }}>
+          <View style={styles.loadingContainer}>
+            {[1, 2, 3, 4, 5, 6].map((i) => (
+              <View key={i} style={{ width: (width - 64) / numColumns }}>
                 <RomCardSkeleton />
               </View>
             ))}
           </View>
         ) : null}
         renderItem={({ item, index }) => (
-          <View style={{ width: `${100 / numColumns}%`, padding: 6 }}>
+          <View style={{ width: (width - 64) / numColumns }}>
              <RomCard
                 game={item}
                 status={statusByRomId[item.id]}
@@ -103,14 +99,101 @@ export default function Biblioteca() {
              />
           </View>
         )}
-        ListFooterComponent={
-          loadingMore ? (
-            <View className="py-10">
-               <ActivityIndicator color={Colors.primary} />
-            </View>
-          ) : null
-        }
+        ListEmptyComponent={!loadingInitial && (
+          <View style={styles.emptyContainer}>
+             <Text style={styles.emptyIcon}>🏜️</Text>
+             <Text style={styles.emptyText}>NENHUM JOGO ENCONTRADO NESTA ÁREA.</Text>
+          </View>
+        )}
+        ListFooterComponent={loadingMore && (
+           <View style={styles.footerLoading}>
+              <ActivityIndicator color={Colors.primary} />
+           </View>
+        )}
       />
     </ScreenContainer>
   );
 }
+
+const styles = StyleSheet.create({
+  header: {
+    paddingHorizontal: 24,
+    paddingTop: 50,
+    paddingBottom: 24,
+    backgroundColor: '#09090b',
+    borderBottomWidth: 1,
+    borderBottomColor: '#18181b',
+  },
+  headerTop: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 10,
+  },
+  backButton: {
+    paddingVertical: 8,
+    paddingHorizontal: 16,
+    backgroundColor: '#18181b',
+    borderRadius: 20,
+    borderWidth: 1,
+    borderColor: '#27272a',
+  },
+  backText: {
+    color: Colors.primary,
+    fontSize: 10,
+    fontWeight: '900',
+    letterSpacing: 1,
+  },
+  headerIcon: {
+    fontSize: 32,
+    opacity: 0.5,
+  },
+  headerSub: {
+    color: '#52525b',
+    fontSize: 10,
+    fontWeight: '900',
+    letterSpacing: 3,
+  },
+  headerTitle: {
+    color: '#FFFFFF',
+    fontSize: 36,
+    fontWeight: '900',
+    fontStyle: 'italic',
+    textTransform: 'uppercase',
+  },
+  columnWrapper: {
+    paddingHorizontal: 24,
+    gap: 16,
+    marginBottom: 16,
+  },
+  listContent: {
+    paddingTop: 24,
+    paddingBottom: 150,
+  },
+  loadingContainer: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    paddingHorizontal: 24,
+    gap: 16,
+  },
+  footerLoading: {
+    paddingVertical: 30,
+  },
+  emptyContainer: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingTop: 100,
+  },
+  emptyIcon: {
+    fontSize: 60,
+    marginBottom: 20,
+  },
+  emptyText: {
+    color: '#52525b',
+    fontSize: 12,
+    fontWeight: '900',
+    textAlign: 'center',
+    letterSpacing: 2,
+  }
+});

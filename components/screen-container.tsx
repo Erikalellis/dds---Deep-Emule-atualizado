@@ -1,116 +1,74 @@
-import React, { useState } from 'react';
-import { ScrollView, RefreshControl, ViewStyle } from 'react-native';
-import LinearGradient from 'react-native-linear-gradient';
-import { StyledView as View, StyledText as Text } from './styled';
+import React from 'react';
+import { View, StyleSheet, ScrollView, RefreshControl, StatusBar } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { Colors } from '@/theme/designSystem';
 
 interface ScreenContainerProps {
   children: React.ReactNode;
   scrollable?: boolean;
-  backgroundGradient?: string[];
-  title?: string;
-  subtitle?: string;
-  showBackButton?: boolean;
-  onBack?: () => void;
-  headerRight?: React.ReactNode;
+  padding?: number;
+  className?: string;
   refreshable?: boolean;
   onRefresh?: () => Promise<void>;
-  headerTransparent?: boolean;
-  hideHeaderOnScroll?: boolean;
-  style?: ViewStyle;
-  className?: string;
 }
 
 export const ScreenContainer: React.FC<ScreenContainerProps> = ({
   children,
   scrollable = false,
-  backgroundGradient,
-  title,
-  subtitle,
-  showBackButton = false,
-  onBack,
-  headerRight,
+  padding = 0,
   refreshable = false,
   onRefresh,
-  headerTransparent = false,
-  hideHeaderOnScroll = false,
-  style,
-  className,
 }) => {
-  const [refreshing, setRefreshing] = useState(false);
+  const [refreshing, setRefreshing] = React.useState(false);
 
   const handleRefresh = async () => {
     if (onRefresh) {
       setRefreshing(true);
-      try {
-        await onRefresh();
-      } finally {
-        setRefreshing(false);
-      }
+      await onRefresh();
+      setRefreshing(false);
     }
   };
 
-  const baseStyle: ViewStyle = {
-    flex: 1,
-    backgroundColor: '#000000'
-  };
-
-  const containerContent = (
-    <View style={[baseStyle, style]} className={className}>
-      {(title || subtitle) && (
-        <View style={{ padding: 16 }}>
-          {title && <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#FFFFFF' }}>{title}</Text>}
-          {subtitle && <Text style={{ fontSize: 14, color: '#AAAAAA' }}>{subtitle}</Text>}
-        </View>
-      )}
+  const content = (
+    <View style={[styles.inner, { padding }]}>
       {children}
     </View>
   );
 
-  if (backgroundGradient && backgroundGradient.length >= 2) {
-    if (scrollable) {
-      return (
-        <LinearGradient colors={backgroundGradient} style={{ flex: 1 }}>
-          <ScrollView
-            refreshControl={
-              refreshable ? (
-                <RefreshControl
-                  refreshing={refreshing}
-                  onRefresh={handleRefresh}
-                  tintColor="#FFD700"
-                />
-              ) : undefined
-            }
-          >
-            {containerContent}
-          </ScrollView>
-        </LinearGradient>
-      );
-    }
-    return (
-      <LinearGradient colors={backgroundGradient} style={{ flex: 1 }}>
-        {containerContent}
-      </LinearGradient>
-    );
-  }
-
-  if (scrollable) {
-    return (
-      <ScrollView
-        style={{ flex: 1, backgroundColor: '#000000' }}
-        refreshControl={
-          refreshable ? (
-            <RefreshControl
-              refreshing={refreshing}
-              onRefresh={handleRefresh}
-              tintColor="#FFD700"
-            />
-          ) : undefined
-        }
-      >
-        {containerContent}
-      </ScrollView>
-    );
-  }
-
-  return <View style={{ flex: 1, backgroundColor: '#000000' }} className={className}>{containerContent}</View>;
+  return (
+    <SafeAreaView style={styles.container} edges={['top', 'left', 'right']}>
+      <StatusBar barStyle="light-content" backgroundColor="#000000" />
+      {scrollable ? (
+        <ScrollView
+          style={styles.flex}
+          contentContainerStyle={styles.scrollContent}
+          refreshControl={
+            refreshable ? (
+              <RefreshControl refreshing={refreshing} onRefresh={handleRefresh} tintColor={Colors.primary} />
+            ) : undefined
+          }
+        >
+          {content}
+        </ScrollView>
+      ) : (
+        content
+      )}
+    </SafeAreaView>
+  );
 };
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: '#000000',
+  },
+  flex: {
+    flex: 1,
+  },
+  inner: {
+    flex: 1,
+  },
+  scrollContent: {
+    flexGrow: 1,
+  }
+});
