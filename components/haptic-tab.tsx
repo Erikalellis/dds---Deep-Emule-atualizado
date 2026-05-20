@@ -33,7 +33,8 @@ export function HapticTab({
       onPress={(e) => {
         if (!disabled) {
           triggerHaptic(hapticType);
-          onPress?.(e as any);
+          onPress?.();
+
         }
       }}
       onLongPress={onLongPress}

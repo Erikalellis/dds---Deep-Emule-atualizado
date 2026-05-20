@@ -59,7 +59,8 @@ export function ProvedorEmulacao({ children }: { children: React.ReactNode }) {
   const iniciarJogo = useCallback(
     async (caminhoRom: string, idNucleo: string) => {
       try {
-        await gerenciadorEmulador.iniciarJogo(caminhoRom, idNucleo, configuracao);
+        await gerenciadorEmulador.iniciarJogo(caminhoRom, idNucleo, "DEFAULT");
+
         setEstadoEmulador(gerenciadorEmulador.obterEstado());
       } catch (erro) {
         console.error("Erro ao iniciar jogo:", erro);

@@ -82,7 +82,8 @@ export default function Emulador() {
   const handleSalvarEstado = async (slot: number) => {
     try {
       setSyncingCloud(true);
-      const localPath = await salvarEstado(slot);
+      const localPath = await (salvarEstado(slot) as any);
+
 
       const gameId = route.params?.idJogo || route.params?.titulo || 'unknown';
       if (localPath) {
@@ -210,8 +211,9 @@ export default function Emulador() {
          ) : (
            <>
              <ErrorBoundary>
-                <LibretroView style={{ width: '100%', height: '100%' }} />
+                <LibretroView style={{ width: '100%', height: '100%' }} romPath={romPath} coreId={coreId} />
              </ErrorBoundary>
+
 
 
              {/* Xbox Immersive HUD */}

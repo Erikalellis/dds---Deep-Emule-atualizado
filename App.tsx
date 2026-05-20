@@ -23,7 +23,8 @@ import { UpdateModal } from './components/UpdateModal';
 import { IconSymbol } from './components/ui/icon-symbol';
 import { ProvedorEmulacao } from './lib/contexto-emulacao';
 import { betaManager } from './lib/betaAccess';
-import { updateManager, UpdateInfo } from './lib/updateManager';
+import { updateService as updateManager, UpdateInfo } from './services/updateService';
+
 import { StyledView as View, StyledText as Text } from './components/styled';
 
 const Stack = createNativeStackNavigator();

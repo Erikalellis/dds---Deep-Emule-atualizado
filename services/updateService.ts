@@ -14,9 +14,20 @@ export interface UpdateInfo {
   url: string;
   releaseNotes: string;
   isMandatory: boolean;
+  // Legacy fields for compatibility with UpdateModal
+  latestVersion: string;
+  apkUrl: string;
+  forceUpdate: boolean;
+  versionCode: number; // Added for strict compatibility
 }
 
+let updateListener: ((info: UpdateInfo) => void) | null = null;
+
 export const updateService = {
+  setListener(callback: (info: UpdateInfo) => void) {
+    updateListener = callback;
+  },
+
   /**
    * Fetches the latest release info from GitHub.
    */
@@ -24,7 +35,6 @@ export const updateService = {
     try {
       const currentVersion = DeviceInfo.getVersion();
 
-      // Fetch latest release from GitHub
       const response = await fetch(GITHUB_REPO_URL, {
         headers: {
           'Accept': 'application/vnd.github.v3+json',
@@ -37,18 +47,28 @@ export const updateService = {
       const data = await response.json();
       const latestVersion = data.tag_name.replace('v', '');
 
-      // Simple version comparison
       const hasUpdate = this.compareVersions(latestVersion, currentVersion) > 0;
-
       const apkAsset = data.assets.find((a: any) => a.name.endsWith('.apk'));
+      const url = apkAsset ? apkAsset.browser_download_url : data.html_url;
 
-      return {
+      const updateInfo: UpdateInfo = {
         hasUpdate,
         version: latestVersion,
-        url: apkAsset ? apkAsset.browser_download_url : data.html_url,
+        url: url,
         releaseNotes: data.body || '',
-        isMandatory: data.body?.includes('[CRITICAL]') || false
+        isMandatory: data.body?.includes('[CRITICAL]') || false,
+        // Legacy
+        latestVersion: latestVersion,
+        apkUrl: url,
+        forceUpdate: data.body?.includes('[CRITICAL]') || false,
+        versionCode: 1 // Default for now
       };
+
+      if (hasUpdate && updateListener) {
+        updateListener(updateInfo);
+      }
+
+      return updateInfo;
     } catch (error) {
       console.warn('[Update] Failed to check for updates:', error);
       return null;
@@ -56,8 +76,8 @@ export const updateService = {
   },
 
   compareVersions(v1: string, v2: string): number {
-    const parts1 = v1.split('.').map(Number);
-    const parts2 = v2.split('.').map(Number);
+    const parts1 = String(v1).split('.').map(Number);
+    const parts2 = String(v2).split('.').map(Number);
     for (let i = 0; i < Math.max(parts1.length, parts2.length); i++) {
       const p1 = parts1[i] || 0;
       const p2 = parts2[i] || 0;
@@ -67,12 +87,7 @@ export const updateService = {
     return 0;
   },
 
-  /**
-   * Triggers the download/install process.
-   */
   async downloadAndInstall(url: string) {
-    // For local APK installs, we direct the user to the browser or a custom manager.
-    // In a production environment with a custom downloader, we'd use RN-FS + FileProvider.
     await Linking.openURL(url);
   }
 };
