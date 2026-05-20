@@ -2,29 +2,31 @@ import { useNavigation, useRoute } from '@react-navigation/native';
 import { appStateService } from '@/services/appStateService';
 import { ScannedGame } from '@/services/romScanner';
 import { ScreenContainer } from "@/components/screen-container";
-import AsyncStorage from "@react-native-async-storage/async-storage";
-import { useMemo, useState, useCallback, useEffect } from 'react';
-import { gerenciadorEmulador, inferirNucleoPorExtensao } from '@/lib/libretro-emulador';
+import { useMemo, useState, useEffect } from 'react';
+import { inferirNucleoPorExtensao } from '@/lib/libretro-emulador';
 import { useRoms } from '@/hooks/useRoms';
 import { triggerHaptic } from '@/utils/haptics';
 import { Colors } from '@/theme/designSystem';
-
-import { StyledView as View, StyledText as Text, StyledTouchableOpacity as TouchableOpacity, StyledImage as Image, StyledScrollView as ScrollView } from "@/components/styled";
 import LinearGradient from 'react-native-linear-gradient';
-import Animated, {
-  FadeInUp,
-  withSpring,
-  useAnimatedStyle,
-  useSharedValue,
-  withTiming
-} from 'react-native-reanimated';
+import {
+  View,
+  Text,
+  TouchableOpacity,
+  Image,
+  ScrollView,
+  StyleSheet,
+  Dimensions,
+  Platform,
+  StatusBar
+} from 'react-native';
+
+const { width, height } = Dimensions.get('window');
 
 export default function DetalhesJogo() {
   const route = useRoute<any>();
   const navigation = useNavigation<any>();
   const { ensureRomReady } = useRoms('');
 
-  const idJogo = typeof route.params?.idJogo === 'string' ? route.params.idJogo : '1';
   const gameFromRoute = route.params?.game as ScannedGame | undefined;
 
   const jogo = useMemo(() => {
@@ -47,28 +49,12 @@ export default function DetalhesJogo() {
 
   const [favorito, setFavorito] = useState(false);
   const [iniciando, setIniciando] = useState(false);
-  const playScale = useSharedValue(1);
-  const bgOpacity = useSharedValue(0);
-
-  useEffect(() => {
-    bgOpacity.value = withTiming(0.4, { duration: 1000 });
-  }, []);
-
-  const animatedPlayStyle = useAnimatedStyle(() => ({
-    transform: [{ scale: playScale.value }]
-  }));
-
-  const animatedBgStyle = useAnimatedStyle(() => ({
-    opacity: bgOpacity.value
-  }));
-
 
   const manipularJogar = async () => {
     try {
       if (iniciando || !jogo) return;
       setIniciando(true);
       triggerHaptic('click');
-      playScale.value = withSpring(0.95);
 
       if (jogo.originalGame) {
         await appStateService.addRecentlyPlayed(jogo.originalGame);
@@ -91,103 +77,303 @@ export default function DetalhesJogo() {
       console.error("Erro ao iniciar jogo:", erro);
     } finally {
       setIniciando(false);
-      playScale.value = withSpring(1);
     }
   };
 
-  if (!jogo) return <View className="flex-1 bg-black" />;
+  if (!jogo) return <View style={{ flex: 1, backgroundColor: '#000' }} />;
 
   return (
-    <ScreenContainer className="p-0 bg-black">
-      <View className="flex-1">
-        {/* Background Immersive Cover */}
-        <Animated.View style={[{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 }, animatedBgStyle]}>
-           {jogo.capa ? <Image source={{ uri: jogo.capa }} className="w-full h-full" blurRadius={30} /> : <View className="flex-1 bg-zinc-900" />}
-           <LinearGradient colors={['transparent', 'rgba(0,0,0,0.8)', 'black']} className="absolute inset-0" />
-        </Animated.View>
+    <ScreenContainer>
+      <StatusBar hidden />
+      <View style={styles.container}>
+        {/* Camada de Fundo - Imagem Borrada */}
+        <View style={styles.backgroundContainer}>
+           {jogo.capa ? (
+             <Image
+                source={{ uri: jogo.capa }}
+                style={styles.backgroundImage}
+                blurRadius={Platform.OS === 'ios' ? 20 : 10}
+             />
+           ) : (
+             <View style={{ flex: 1, backgroundColor: '#111' }} />
+           )}
+           <LinearGradient
+              colors={['rgba(0,0,0,0.3)', 'rgba(0,0,0,0.8)', '#000000']}
+              style={StyleSheet.absoluteFill}
+           />
+        </View>
 
-
-        <ScrollView contentContainerStyle={{ paddingBottom: 100 }}>
-          {/* Header */}
-          <View className="flex-row items-center px-8 pt-12 pb-6">
-            <TouchableOpacity onPress={() => { triggerHaptic('light'); navigation.goBack(); }} className="bg-zinc-900/80 p-3 rounded-full border border-zinc-800">
-               <Text className="text-primary font-black text-xs uppercase">Voltar</Text>
-            </TouchableOpacity>
+        <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
+          {/* Header Action */}
+          <View style={styles.header}>
+             <TouchableOpacity
+                onPress={() => { triggerHaptic('light'); navigation.goBack(); }}
+                style={styles.backButton}
+             >
+                <Text style={styles.backText}>VOLTAR</Text>
+             </TouchableOpacity>
           </View>
 
-          {/* Main Info */}
-          <View className="px-8 flex-row gap-8 items-end">
-             <Animated.View entering={FadeInUp.duration(600).springify()} className="w-44 h-64 rounded-lg overflow-hidden border-2 border-zinc-800 shadow-2xl">
+          {/* Top Section: Cover & Title */}
+          <View style={styles.mainInfo}>
+             <View style={styles.coverContainer}>
                 {jogo.capa ? (
-                  <Animated.Image
-                    source={{ uri: jogo.capa }}
-                    className="w-full h-full"
-                    resizeMode="cover"
-                    sharedTransitionTag={`rom.${jogo.id}.image`}
-                  />
+                  <Image source={{ uri: jogo.capa }} style={styles.cover} resizeMode="cover" />
                 ) : (
-                  <View className="flex-1 bg-zinc-800 items-center justify-center">
-                    <Text className="text-4xl">🎮</Text>
+                  <View style={styles.coverPlaceholder}>
+                    <Text style={{ fontSize: 40 }}>🎮</Text>
                   </View>
                 )}
-             </Animated.View>
+             </View>
 
-
-             <View className="flex-1 pb-2">
-                <Text className="text-white font-black text-4xl uppercase tracking-tighter italic leading-tight">{jogo.titulo}</Text>
-                <View className="flex-row items-center mt-2">
-                   <Text className="text-primary font-black text-xs uppercase tracking-widest">{jogo.sistema}</Text>
-                   <View className="mx-3 w-1 h-1 bg-zinc-700 rounded-full" />
-                   <Text className="text-zinc-500 font-bold text-xs">{jogo.ano}</Text>
+             <View style={styles.titleInfo}>
+                <Text style={styles.title} numberOfLines={2}>{jogo.titulo}</Text>
+                <View style={styles.metaRow}>
+                   <View style={styles.systemBadge}>
+                      <Text style={styles.systemText}>{jogo.sistema}</Text>
+                   </View>
+                   <Text style={styles.yearText}>{jogo.ano}</Text>
                 </View>
              </View>
           </View>
 
-          {/* Action Blades */}
-          <View className="px-8 mt-10 gap-4">
-             <Animated.View style={animatedPlayStyle}>
-                <TouchableOpacity
-                   disabled={iniciando}
-                   onPress={manipularJogar}
-                   className="bg-primary flex-row items-center justify-center py-5 rounded-md active:bg-primaryDark"
-                >
-                   <Text className="text-white font-black text-lg uppercase italic tracking-widest">{iniciando ? 'Sincronizando...' : 'Iniciar Jogo'}</Text>
-                </TouchableOpacity>
-             </Animated.View>
+          {/* Action Buttons */}
+          <View style={styles.actionRow}>
+             <TouchableOpacity
+                disabled={iniciando}
+                onPress={manipularJogar}
+                style={styles.playButton}
+                activeOpacity={0.8}
+             >
+                <Text style={styles.playButtonText}>
+                  {iniciando ? 'CARREGANDO...' : 'INICIAR JOGO'}
+                </Text>
+             </TouchableOpacity>
 
-             <View className="flex-row gap-4">
+             <View style={styles.secondaryActions}>
                 <TouchableOpacity
                   onPress={() => { setFavorito(!favorito); triggerHaptic('medium'); }}
-                  className="flex-1 bg-zinc-900 border border-zinc-800 py-4 items-center rounded-md active:bg-zinc-800"
+                  style={[styles.smallAction, favorito && { borderColor: Colors.primary }]}
                 >
-                   <Text className="text-white font-black text-[10px] uppercase tracking-widest">{favorito ? '★ Favorito' : '☆ Favoritar'}</Text>
+                   <Text style={styles.smallActionText}>
+                     {favorito ? '★ FAVORITO' : '☆ FAVORITAR'}
+                   </Text>
                 </TouchableOpacity>
-                <TouchableOpacity className="w-20 bg-zinc-900 border border-zinc-800 py-4 items-center rounded-md active:bg-zinc-800">
-                   <Text className="text-white">⚙️</Text>
+
+                <TouchableOpacity style={styles.smallAction}>
+                   <Text style={{ color: '#FFF', fontSize: 16 }}>⚙️</Text>
                 </TouchableOpacity>
              </View>
           </View>
 
-          {/* Description Block */}
-          <View className="px-8 mt-10">
-             <Text className="text-zinc-500 font-black text-[10px] uppercase tracking-[0.3em] mb-4">Informações</Text>
-             <View className="bg-zinc-900/50 p-6 rounded-lg border border-zinc-800">
-                <Text className="text-zinc-300 font-bold text-sm leading-relaxed uppercase">{jogo.descricao}</Text>
+          {/* Description Blade */}
+          <View style={styles.descriptionBlade}>
+             <Text style={styles.sectionHeader}>SOBRE O JOGO</Text>
+             <View style={styles.infoCard}>
+                <Text style={styles.descriptionText}>{jogo.descricao}</Text>
 
-                <View className="mt-8 flex-row flex-wrap gap-x-8 gap-y-4">
-                   <View>
-                      <Text className="text-zinc-600 font-black text-[9px] uppercase">Publisher</Text>
-                      <Text className="text-zinc-400 font-bold text-xs mt-1 uppercase tracking-tight">{jogo.desenvolvedora}</Text>
+                <View style={styles.statsGrid}>
+                   <View style={styles.statItem}>
+                      <Text style={styles.statLabel}>PUBLISHER</Text>
+                      <Text style={styles.statValue}>{jogo.desenvolvedora}</Text>
                    </View>
-                   <View>
-                      <Text className="text-zinc-600 font-black text-[9px] uppercase">Núcleo</Text>
-                      <Text className="text-zinc-400 font-bold text-xs mt-1 uppercase tracking-tight">{jogo.nucleo}</Text>
+                   <View style={styles.statItem}>
+                      <Text style={styles.statLabel}>MOTOR JNI</Text>
+                      <Text style={styles.statValue} numberOfLines={1}>{jogo.nucleo}</Text>
                    </View>
                 </View>
              </View>
           </View>
+
+          <View style={{ height: 60 }} />
         </ScrollView>
       </View>
     </ScreenContainer>
   );
 }
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: '#000',
+  },
+  backgroundContainer: {
+    ...StyleSheet.absoluteFillObject,
+    height: height * 0.6,
+  },
+  backgroundImage: {
+    width: '100%',
+    height: '100%',
+    opacity: 0.5,
+  },
+  scrollContent: {
+    paddingBottom: 100,
+  },
+  header: {
+    paddingHorizontal: 24,
+    paddingTop: 40,
+    paddingBottom: 20,
+  },
+  backButton: {
+    width: 100,
+    height: 36,
+    backgroundColor: 'rgba(255,255,255,0.1)',
+    borderRadius: 18,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderWidth: 1,
+    borderColor: 'rgba(255,255,255,0.2)',
+  },
+  backText: {
+    color: '#FFF',
+    fontSize: 10,
+    fontWeight: '900',
+    letterSpacing: 2,
+  },
+  mainInfo: {
+    flexDirection: 'row',
+    paddingHorizontal: 24,
+    alignItems: 'flex-end',
+    marginTop: 20,
+  },
+  coverContainer: {
+    width: 150,
+    height: 220,
+    borderRadius: 8,
+    overflow: 'hidden',
+    borderWidth: 2,
+    borderColor: 'rgba(255,255,255,0.1)',
+    elevation: 20,
+    backgroundColor: '#111',
+  },
+  cover: {
+    width: '100%',
+    height: '100%',
+  },
+  coverPlaceholder: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  titleInfo: {
+    flex: 1,
+    marginLeft: 20,
+    paddingBottom: 10,
+  },
+  title: {
+    color: '#FFF',
+    fontSize: 28,
+    fontWeight: '900',
+    textTransform: 'uppercase',
+    fontStyle: 'italic',
+    lineHeight: 32,
+  },
+  metaRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginTop: 10,
+  },
+  systemBadge: {
+    backgroundColor: Colors.primary,
+    paddingHorizontal: 8,
+    paddingVertical: 2,
+    borderRadius: 4,
+  },
+  systemText: {
+    color: '#FFF',
+    fontSize: 10,
+    fontWeight: '900',
+  },
+  yearText: {
+    color: '#888',
+    marginLeft: 12,
+    fontSize: 12,
+    fontWeight: 'bold',
+  },
+  actionRow: {
+    paddingHorizontal: 24,
+    marginTop: 30,
+  },
+  playButton: {
+    backgroundColor: Colors.primary,
+    height: 60,
+    borderRadius: 8,
+    alignItems: 'center',
+    justifyContent: 'center',
+    elevation: 10,
+  },
+  playButtonText: {
+    color: '#FFF',
+    fontSize: 18,
+    fontWeight: '900',
+    letterSpacing: 4,
+    fontStyle: 'italic',
+  },
+  secondaryActions: {
+    flexDirection: 'row',
+    marginTop: 12,
+    gap: 12,
+  },
+  smallAction: {
+    flex: 1,
+    height: 48,
+    backgroundColor: '#18181b',
+    borderRadius: 8,
+    borderWidth: 1,
+    borderColor: '#27272a',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  smallActionText: {
+    color: '#FFF',
+    fontSize: 10,
+    fontWeight: '900',
+    letterSpacing: 1,
+  },
+  descriptionBlade: {
+    paddingHorizontal: 24,
+    marginTop: 40,
+  },
+  sectionHeader: {
+    color: '#52525b',
+    fontSize: 10,
+    fontWeight: '900',
+    letterSpacing: 3,
+    marginBottom: 16,
+  },
+  infoCard: {
+    backgroundColor: 'rgba(24, 24, 27, 0.5)',
+    borderRadius: 12,
+    padding: 20,
+    borderWidth: 1,
+    borderColor: '#27272a',
+  },
+  descriptionText: {
+    color: '#d4d4d8',
+    fontSize: 14,
+    lineHeight: 22,
+    fontWeight: '500',
+  },
+  statsGrid: {
+    marginTop: 24,
+    flexDirection: 'row',
+    borderTopWidth: 1,
+    borderTopColor: '#27272a',
+    paddingTop: 20,
+    gap: 30,
+  },
+  statItem: {
+    flex: 1,
+  },
+  statLabel: {
+    color: '#52525b',
+    fontSize: 9,
+    fontWeight: '900',
+    marginBottom: 4,
+  },
+  statValue: {
+    color: '#a1a1aa',
+    fontSize: 11,
+    fontWeight: 'bold',
+  }
+});
