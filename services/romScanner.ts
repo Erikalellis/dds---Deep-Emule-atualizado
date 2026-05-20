@@ -13,7 +13,10 @@ export interface ScannedGame extends GameMetadata {
   localPath?: string;
   remotePath?: string;
   isDownloaded: boolean;
+  publisher?: string;
+  year?: string;
 }
+
 
 export const romScanner = {
   converterRomRemota(rom: Rom): ScannedGame {

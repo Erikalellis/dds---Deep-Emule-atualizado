@@ -958,15 +958,16 @@ export class GerenciadorEmulador {
     this.estado.jogoCarregado = null;
   }
 
-  async salvarEstado(slot: number) {
+  async salvarEstado(slot: number): Promise<string> {
     if (!EmuladorLibretro) throw new Error('Modulo nativo ausente');
     return await EmuladorLibretro.salvarEstado(slot);
   }
 
-  async carregarEstado(slot: number) {
+  async carregarEstado(slot: number): Promise<void> {
     if (!EmuladorLibretro) return;
     await EmuladorLibretro.carregarEstado(slot);
   }
+
 
   async obterInformacoesSave(slot: number) {
       if (!EmuladorLibretro?.obterInformacoesSave) return null;
@@ -991,15 +992,6 @@ export class GerenciadorEmulador {
       EmuladorLibretro?.configurarPluginVideo?.(modo);
   }
 
-  async salvarEstado(slot: number = 0): Promise<void> {
-    if (!EmuladorLibretro?.salvarEstado) return;
-    return await EmuladorLibretro.salvarEstado(slot);
-  }
-
-  async carregarEstado(slot: number = 0): Promise<void> {
-    if (!EmuladorLibretro?.carregarEstado) return;
-    return await EmuladorLibretro.carregarEstado(slot);
-  }
 
   enviarInput(botao: string, pressionado: boolean) {
     EmuladorLibretro?.enviarInput?.(botao, pressionado);

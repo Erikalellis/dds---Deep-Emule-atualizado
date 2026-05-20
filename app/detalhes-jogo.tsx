@@ -1,8 +1,9 @@
+import { useNavigation, useRoute } from '@react-navigation/native';
 import { appStateService } from '@/services/appStateService';
 import { ScannedGame } from '@/services/romScanner';
 import { ScreenContainer } from "@/components/screen-container";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { useMemo, useState, useCallback } from 'react';
+import { useMemo, useState, useCallback, useEffect } from 'react';
 import { gerenciadorEmulador, inferirNucleoPorExtensao } from '@/lib/libretro-emulador';
 import { useRoms } from '@/hooks/useRoms';
 import { triggerHaptic } from '@/utils/haptics';
@@ -15,18 +16,8 @@ import Animated, {
   withSpring,
   useAnimatedStyle,
   useSharedValue,
-  withTiming,
-  interpolate,
-  useDerivedValue
+  withTiming
 } from 'react-native-reanimated';
-
-
-let SharedElementView: React.ComponentType<any> | null = null;
-try {
-  SharedElementView = require('react-native-shared-element').SharedElement;
-} catch {
-  SharedElementView = null;
-}
 
 export default function DetalhesJogo() {
   const route = useRoute<any>();
@@ -35,9 +26,6 @@ export default function DetalhesJogo() {
 
   const idJogo = typeof route.params?.idJogo === 'string' ? route.params.idJogo : '1';
   const gameFromRoute = route.params?.game as ScannedGame | undefined;
-  const sharedElementId = typeof route.params?.sharedElementId === 'string'
-    ? route.params.sharedElementId
-    : `rom.${idJogo}.image`;
 
   const jogo = useMemo(() => {
     if (gameFromRoute) {
@@ -90,7 +78,7 @@ export default function DetalhesJogo() {
         ? (await ensureRomReady(jogo.originalGame)).localPath ?? jogo.originalGame.caminhoArquivo
         : jogo.romPath;
 
-      navigation.navigate('Emulador', {
+      navigation.navigate('emulador', {
         idJogo: jogo.id,
         titulo: jogo.titulo,
         romPath: finalPath,
@@ -113,7 +101,7 @@ export default function DetalhesJogo() {
     <ScreenContainer className="p-0 bg-black">
       <View className="flex-1">
         {/* Background Immersive Cover */}
-        <Animated.View style={[{ position: 'absolute', inset: 0 }, animatedBgStyle]}>
+        <Animated.View style={[{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 }, animatedBgStyle]}>
            {jogo.capa ? <Image source={{ uri: jogo.capa }} className="w-full h-full" blurRadius={30} /> : <View className="flex-1 bg-zinc-900" />}
            <LinearGradient colors={['transparent', 'rgba(0,0,0,0.8)', 'black']} className="absolute inset-0" />
         </Animated.View>

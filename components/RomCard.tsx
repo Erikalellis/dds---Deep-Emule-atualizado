@@ -136,11 +136,12 @@ export const RomCard = memo(function RomCard({
 
         <View className="p-3">
           <Text className="text-white font-black text-xs uppercase" numberOfLines={1}>
-            {game.nomeLimpo || game.nome}
+            {game.nome}
           </Text>
           <Text className="text-zinc-500 font-bold text-[9px] uppercase tracking-tighter">
-            {game.console}
+            {game.plataforma}
           </Text>
+
         </View>
       </TouchableOpacity>
     </Animated.View>
