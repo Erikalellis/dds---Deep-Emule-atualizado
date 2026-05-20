@@ -194,17 +194,59 @@ function uint8ArrayParaBase64(bytes: Uint8Array): string {
     const fatia = bytes.subarray(i, i + chunk);
     binario += String.fromCharCode(...fatia);
   }
-  return global.btoa(binario);
+
+  // Safe Base64 implementation for Hermes
+  const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
+  let base64 = '';
+  let i = 0;
+  while (i < binario.length) {
+    const c1 = binario.charCodeAt(i++) & 0xff;
+    if (i === binario.length) {
+      base64 += chars.charAt(c1 >> 2);
+      base64 += chars.charAt((c1 & 0x3) << 4);
+      base64 += '==';
+      break;
+    }
+    const c2 = binario.charCodeAt(i++);
+    if (i === binario.length) {
+      base64 += chars.charAt(c1 >> 2);
+      base64 += chars.charAt(((c1 & 0x3) << 4) | ((c2 & 0xf0) >> 4));
+      base64 += chars.charAt((c2 & 0xf) << 2);
+      base64 += '=';
+      break;
+    }
+    const c3 = binario.charCodeAt(i++);
+    base64 += chars.charAt(c1 >> 2);
+    base64 += chars.charAt(((c1 & 0x3) << 4) | ((c2 & 0xf0) >> 4));
+    base64 += chars.charAt(((c2 & 0xf) << 2) | ((c3 & 0xc0) >> 6));
+    base64 += chars.charAt(c3 & 0x3f);
+  }
+  return base64;
 }
 
 function base64ParaUint8Array(base64: string): Uint8Array {
-  const binario = global.atob(base64);
-  const bytes = new Uint8Array(binario.length);
-  for (let i = 0; i < binario.length; i++) {
-    bytes[i] = binario.charCodeAt(i);
+  const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
+  const lookup = new Uint8Array(256);
+  for (let i = 0; i < chars.length; i++) lookup[chars.charCodeAt(i)] = i;
+
+  const bufferLength = base64.length * 0.75;
+  const len = base64.length;
+  let i = 0, p = 0;
+  const bytes = new Uint8Array(bufferLength);
+
+  for (i = 0; i < len; i += 4) {
+    const encoded1 = lookup[base64.charCodeAt(i)];
+    const encoded2 = lookup[base64.charCodeAt(i + 1)];
+    const encoded3 = lookup[base64.charCodeAt(i + 2)];
+    const encoded4 = lookup[base64.charCodeAt(i + 3)];
+
+    bytes[p++] = (encoded1 << 2) | (encoded2 >> 4);
+    bytes[p++] = ((encoded2 & 15) << 4) | (encoded3 >> 2);
+    bytes[p++] = ((encoded3 & 3) << 6) | (encoded4 & 63);
   }
   return bytes;
 }
+
 
 function normalizarParaFileUri(caminho: string): string {
   if (caminho.startsWith('file://')) {

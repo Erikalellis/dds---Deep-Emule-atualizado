@@ -170,7 +170,8 @@ export function useRoms(initialPath = '') {
           }
 
           // Delay menor entre requisições
-          if (i % 5 === 0) await new Promise(r => setTimeout(r, 500));
+          if (i % 5 === 0) await new Promise(resolve => setTimeout(() => resolve(null), 500));
+
       }
 
       if (updated) {

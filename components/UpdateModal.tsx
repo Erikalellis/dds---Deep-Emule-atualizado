@@ -10,7 +10,8 @@ import {
   Dimensions
 } from 'react-native';
 import { useColors } from '@/hooks/use-colors';
-import { UpdateInfo } from '@/lib/updateManager';
+import { UpdateInfo } from '@/services/updateService';
+
 
 interface UpdateModalProps {
   visible: boolean;

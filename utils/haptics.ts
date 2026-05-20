@@ -211,7 +211,8 @@ export async function triggerContinuousVibration(
   
   if (Platform.OS === 'android') {
     // Android 8+ suporta amplitude variável
-    if (Platform.Version >= 26) {
+    if (Number(Platform.Version) >= 26) {
+
       Vibration.vibrate(
         Array(Math.floor(durationMs / 10)).fill(intensityValue),
         false
@@ -309,7 +310,8 @@ async function triggerAndroid(
   }
   
   // Android 8+ suporta amplitude
-  if (Platform.Version >= 26) {
+  if (Number(Platform.Version) >= 26) {
+
     const amplitude = getIntensityValue(intensity);
     Vibration.vibrate(
       Array.isArray(pattern.pattern) 

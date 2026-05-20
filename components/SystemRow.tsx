@@ -177,12 +177,8 @@ export const SystemRow = memo(function SystemRow({
           <RomCard
             game={item}
             status={statusByRomId[item.id]}
-            accentColor={primaryColor}
-            sharedElementId={`rom.${item.id}.image`}
             onPress={handleGamePress}
-            onLongPress={handleGameLongPress}
-            onFavoritePress={handleFavoritePress}
-            showFavoriteButton={showFavoriteButton}
+
             index={index}
           />
         )}
