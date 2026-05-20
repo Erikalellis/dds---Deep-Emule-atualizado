@@ -1,127 +1,116 @@
-import { Alert, FlatList, RefreshControl, useWindowDimensions } from 'react-native';
-import { useMemo, useCallback } from 'react';
-import { ScreenContainer } from '@/components/screen-container';
+/**
+ * Deep Emule 2026 - Biblioteca Adaptativa
+ */
+
+import React, { useMemo, useState } from 'react';
+import {
+  FlatList,
+  RefreshControl,
+  useWindowDimensions
+} from 'react-native';
 import { useNavigation, useRoute } from '@react-navigation/native';
-import { inferirNucleoPorExtensao } from '@/lib/libretro-emulador';
+import { ScreenContainer } from '@/components/screen-container';
 import { useRoms } from '@/hooks/useRoms';
+import { ScannedGame } from '@/services/romScanner';
 import { RomCard } from '@/components/RomCard';
-import { Skeleton, RomCardSkeleton } from '@/components/SkeletonLoader';
+import { RomCardSkeleton } from '@/components/SkeletonLoader';
+import { triggerHaptic } from '@/utils/haptics';
+import { Colors } from '@/theme/designSystem';
 import { normalizarIdSistema, obterApresentacaoSistema } from '@/services/systemTaxonomy';
 
-import { ScannedGame } from '@/services/romScanner';
 import {
   StyledView as View,
   StyledText as Text,
   StyledTouchableOpacity as TouchableOpacity,
-  StyledTextInput as TextInput,
-  StyledActivityIndicator as ActivityIndicator,
 } from '@/components/styled';
-import { Colors } from '@/theme/designSystem';
-import { triggerHaptic } from '@/utils/haptics';
 
 export default function Biblioteca() {
   const navigation = useNavigation<any>();
   const route = useRoute<any>();
-  const filtroSistema = route.params?.sistema as string | undefined;
   const { width } = useWindowDimensions();
-  const numColumns = width >= 600 ? 3 : 2;
+
+  const sistemaFiltro = route.params?.sistema;
+  const sistemaInfo = sistemaFiltro ? obterApresentacaoSistema(sistemaFiltro) : null;
 
   const {
     games,
-    loadingInitial,
-    refreshing,
-    error,
-    search,
-    setSearch,
     statusByRomId,
-    ensureRomReady,
-    refresh,
-    loadMore,
+    loadingInitial,
+    loadingMore,
+    refreshing,
     hasNextPage,
-  } = useRoms('');
+    loadMore,
+    refresh,
+  } = useRoms(sistemaFiltro || '');
 
-  const filtroSistemaId = filtroSistema ? normalizarIdSistema(String(filtroSistema)) : null;
-  const tituloSistema = filtroSistema ? obterApresentacaoSistema(String(filtroSistema)).label : null;
+  // Adaptabilidade de Grid
+  const numColumns = useMemo(() => {
+    if (width > 1200) return 6;
+    if (width > 800) return 4;
+    return 3; // 3 colunas no mobile para aproveitar melhor o espaço na biblioteca
+  }, [width]);
 
-  const jogosFiltrados = useMemo(() => {
-    if (!filtroSistemaId) return games;
-    return games.filter((jogo) => normalizarIdSistema(jogo.plataforma) === filtroSistemaId);
-  }, [filtroSistemaId, games]);
-
-  const abrirRom = useCallback(async (game: ScannedGame) => {
+  const abrirJogo = (game: ScannedGame) => {
     triggerHaptic('click');
     navigation.navigate('DetalhesJogo', { idJogo: game.id, game });
-  }, [navigation]);
-
+  };
 
   return (
     <ScreenContainer className="p-0 bg-black">
-      <View className="flex-1">
-        {/* Modern Header */}
-        <View className="px-8 pt-16 pb-8">
-           <Text className="text-white font-black text-4xl italic tracking-tighter">Biblioteca</Text>
-           <Text className="text-primary font-black text-[10px] uppercase tracking-[0.2em]">
-              {tituloSistema ? `FILTRADO: ${tituloSistema}` : 'Sua Coleção Universal'}
-           </Text>
-        </View>
-
-        {/* Xbox Search Blade */}
-        <View className="px-8 pb-8">
-           <View className="bg-zinc-900 border border-zinc-800 rounded-md flex-row items-center px-4">
-              <Text className="text-zinc-500 mr-2">🔍</Text>
-              <TextInput
-                value={search}
-                onChangeText={setSearch}
-                placeholder="PROCURAR TÍTULO..."
-                placeholderTextColor="#52525b"
-                className="flex-1 text-white py-4 font-black text-xs uppercase"
-                autoCapitalize="none"
-                autoCorrect={false}
-              />
+      {/* Header com Identidade Visual do Sistema */}
+      <View className="px-6 pt-16 pb-8 bg-zinc-900/40">
+        <View className="flex-row justify-between items-end">
+           <View>
+              <Text className="text-zinc-500 font-black text-[10px] uppercase tracking-widest mb-1">
+                {sistemaInfo ? 'Plataforma' : 'Coleção'}
+              </Text>
+              <Text className="text-white font-black text-4xl italic tracking-tighter uppercase">
+                {sistemaInfo ? sistemaInfo.label : 'Meus Jogos'}
+              </Text>
            </View>
+           {sistemaInfo && <Text className="text-5xl opacity-40">{sistemaInfo.icon}</Text>}
         </View>
-
-        {filtroSistema && (
-           <TouchableOpacity
-              onPress={() => navigation.setParams({ sistema: null })}
-              className="mx-8 mb-6 bg-zinc-800 py-3 rounded items-center border border-zinc-700 active:bg-zinc-700"
-           >
-              <Text className="text-white font-black text-[9px] uppercase tracking-widest">Remover Filtro de Sistema</Text>
-           </TouchableOpacity>
-        )}
-
-        <FlatList
-          data={jogosFiltrados}
-          keyExtractor={(item) => item.id}
-          numColumns={numColumns}
-          onEndReached={() => hasNextPage && loadMore()}
-          refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => void refresh()} tintColor={Colors.primary} />}
-          contentContainerStyle={{ paddingHorizontal: 32, paddingBottom: 40 }}
-          columnWrapperStyle={{ gap: 16 }}
-          ListHeaderComponent={loadingInitial ? (
-            <View className="flex-row flex-wrap gap-4">
-              {[1, 2, 3, 4, 5, 6].map((i) => (
-                <RomCardSkeleton key={i} />
-              ))}
-            </View>
-          ) : null}
-
-          ListEmptyComponent={!loadingInitial ? (
-            <View className="py-20 items-center">
-              <Text className="text-zinc-500 font-black text-xs uppercase tracking-widest">Nenhum Jogo Encontrado</Text>
-            </View>
-          ) : null}
-          renderItem={({ item, index }) => (
-            <RomCard
-              game={item}
-              status={statusByRomId[item.id]}
-              onPress={abrirRom}
-              index={index}
-              style={{ width: '100%' }}
-            />
-          )}
-        />
       </View>
+
+      <FlatList
+        key={`${numColumns}`}
+        data={games}
+        numColumns={numColumns}
+        columnWrapperStyle={{ paddingHorizontal: 12 }}
+        contentContainerStyle={{ paddingTop: 16, paddingBottom: 120 }}
+        keyExtractor={(item) => item.id}
+        refreshControl={
+          <RefreshControl refreshing={refreshing} onRefresh={() => void refresh()} tintColor={Colors.primary} />
+        }
+        onEndReached={() => hasNextPage && void loadMore()}
+        onEndReachedThreshold={0.5}
+        ListHeaderComponent={loadingInitial ? (
+          <View className="flex-row flex-wrap px-3">
+            {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => (
+              <View key={i} style={{ width: `${100 / numColumns}%`, padding: 6 }}>
+                <RomCardSkeleton />
+              </View>
+            ))}
+          </View>
+        ) : null}
+        renderItem={({ item, index }) => (
+          <View style={{ width: `${100 / numColumns}%`, padding: 6 }}>
+             <RomCard
+                game={item}
+                status={statusByRomId[item.id]}
+                onPress={abrirJogo}
+                index={index}
+             />
+          </View>
+        )}
+        ListFooterComponent={
+          loadingMore ? (
+            <View className="py-10">
+               <ActivityIndicator color={Colors.primary} />
+            </View>
+          ) : null
+        }
+      />
     </ScreenContainer>
   );
 }

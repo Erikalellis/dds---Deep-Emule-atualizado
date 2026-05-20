@@ -1,18 +1,16 @@
 /**
- * Deep Emule 2026 - Busca de ROMs Elite
+ * Deep Emule 2026 - Busca de ROMs Adaptive Master
  */
 
 import React, { useCallback, useMemo, useState, useEffect, useRef } from 'react';
 import {
-  Alert,
   FlatList,
   RefreshControl,
-  Platform,
-  ViewToken,
+  useWindowDimensions,
+  Modal,
 } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import Animated, {
-  useSharedValue,
   FadeInDown,
 } from 'react-native-reanimated';
 import { useRoms } from '@/hooks/useRoms';
@@ -33,6 +31,14 @@ import {
 export default function Busca() {
   const navigation = useNavigation<any>();
   const [searchQuery, setSearchQuery] = useState('');
+  const { width } = useWindowDimensions();
+
+  // Cálculo de colunas auto-adaptável (Mobile vs Tablet)
+  const numColumns = useMemo(() => {
+    if (width > 1024) return 6; // Tablet Landscape / TV
+    if (width > 768) return 4;  // Tablet Portrait
+    return 2;                   // Celular
+  }, [width]);
 
   const {
     games,
@@ -60,25 +66,29 @@ export default function Busca() {
 
   return (
     <ScreenContainer className="p-0 bg-black">
-      <View className="px-8 pt-16 pb-6 bg-zinc-900/50 border-b border-zinc-800">
-         <Text className="text-primary font-black text-[10px] uppercase tracking-widest mb-4">Explorar Catálogo</Text>
-         <View className="flex-row items-center bg-black/40 rounded-lg border border-zinc-800 px-4">
-            <Text className="text-zinc-600 mr-2">🔍</Text>
-            <TextInput
-               className="flex-1 py-4 text-white font-bold"
-               placeholder="Buscar jogos, sistemas..."
-               placeholderTextColor="#52525b"
-               value={searchQuery}
-               onChangeText={setSearchQuery}
-            />
+      {/* Header Adaptativo */}
+      <View className="px-6 pt-16 pb-6 bg-zinc-900/50 border-b border-zinc-800">
+         <View className="max-w-5xl self-center w-full">
+            <Text className="text-primary font-black text-[10px] uppercase tracking-widest mb-4">Explorar Catálogo</Text>
+            <View className="flex-row items-center bg-black/40 rounded-xl border border-zinc-800 px-5">
+               <Text className="text-zinc-600 text-lg mr-3">🔍</Text>
+               <TextInput
+                  className="flex-1 py-5 text-white font-bold text-base"
+                  placeholder="Buscar jogos, sistemas, anos..."
+                  placeholderTextColor="#52525b"
+                  value={searchQuery}
+                  onChangeText={setSearchQuery}
+               />
+            </View>
          </View>
       </View>
 
       <FlatList
+        key={`${numColumns}`} // Forçar re-render ao mudar colunas
         data={games}
-        numColumns={2}
-        columnWrapperStyle={{ paddingHorizontal: 24, gap: 16 }}
-        contentContainerStyle={{ paddingTop: 20, paddingBottom: 100 }}
+        numColumns={numColumns}
+        columnWrapperStyle={numColumns > 1 ? { paddingHorizontal: 16, gap: 16 } : null}
+        contentContainerStyle={{ paddingTop: 24, paddingBottom: 120, alignSelf: 'center', width: '100%', maxWidth: 1400 }}
         keyExtractor={(item) => item.id}
         refreshControl={
           <RefreshControl refreshing={refreshing} onRefresh={() => void refresh()} tintColor={Colors.primary} />
@@ -88,20 +98,23 @@ export default function Busca() {
         ListEmptyComponent={
           !loadingInitial ? (
             <View className="flex-1 items-center justify-center pt-40 px-10">
-               <Text className="text-zinc-600 text-6xl mb-6">🏜️</Text>
-               <Text className="text-zinc-500 font-black text-center uppercase tracking-widest">Nenhum tesouro encontrado.</Text>
+               <Text className="text-zinc-600 text-7xl mb-8">🏜️</Text>
+               <Text className="text-zinc-500 font-black text-center uppercase tracking-[0.2em]">Nenhum tesouro encontrado na área.</Text>
             </View>
           ) : null
         }
         renderItem={({ item, index }) => (
-          <Animated.View entering={FadeInDown.delay(index * 50).duration(400)} className="w-[48%] mb-6">
+          <Animated.View
+            entering={FadeInDown.delay((index % numColumns) * 100).duration(500)}
+            style={{ width: `${100 / numColumns}%`, padding: 8 }}
+          >
              <RomCard game={item} status={statusByRomId[item.id]} onPress={abrirJogo} index={index} />
           </Animated.View>
         )}
         ListFooterComponent={
           loadingMore ? (
-            <View className="py-10">
-               <ActivityIndicator color={Colors.primary} />
+            <View className="py-12">
+               <ActivityIndicator color={Colors.primary} size="large" />
             </View>
           ) : null
         }
