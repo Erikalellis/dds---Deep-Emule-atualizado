@@ -42,4 +42,13 @@
 -keep class com.google.firebase.** { *; }
 -keep class com.google.android.gms.** { *; }
 
+# Deep Emule - JNI and Native Modules
+-keep class com.deepdarkness.deepemule.** { *; }
+-keepclassmembers class com.deepdarkness.deepemule.EmuladorLibretroNative {
+    native <methods>;
+}
+
+# Oboe Audio
+-keep class com.google.oboe.** { *; }
+
 # Add any project specific keep options here:

@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Cores Base -->
-    <color name="colorPrimary">#00F0FF</color>
-    <color name="colorPrimaryDark">#011a2f</color>
-    <color name="colorAccent">#FFD700</color>
-    <color name="primary">#00F0FF</color> <!-- Alias para compatibilidade -->
+    <color name="colorPrimary">#107C10</color>
+    <color name="colorPrimaryDark">#000000</color>
+    <color name="colorAccent">#107C10</color>
+    <color name="primary">#107C10</color> <!-- Alias para compatibilidade -->
 
     <!-- UI Cores -->
-    <color name="background_dark">#0A0A0A</color>
-    <color name="background_card">#1A1A1A</color>
-    <color name="background_surface">#2A2A2A</color>
-    <color name="splashscreen_background">#011a2f</color>
-    <color name="control_dark">#1A1A1A</color>
+    <color name="background_dark">#000000</color>
+    <color name="background_card">#121212</color>
+    <color name="background_surface">#18181b</color>
+    <color name="splashscreen_background">#000000</color>
+    <color name="control_dark">#121212</color>
 
     <!-- Texto Cores -->
     <color name="text_primary">#FFFFFF</color>

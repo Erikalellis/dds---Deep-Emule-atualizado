@@ -13,6 +13,10 @@ import {
   Vibration,
   View as RNView,
   Alert,
+  StyleSheet,
+  Text,
+  View,
+  TouchableOpacity,
 } from 'react-native';
 
 import React, {
@@ -35,26 +39,12 @@ import { BlurView } from '@react-native-community/blur';
 import Slider from '@react-native-community/slider';
 import { useEmulacao } from "@/lib/contexto-emulacao";
 import { gerenciadorEmulador, inferirNucleoPorExtensao } from "@/lib/libretro-emulador";
-import {
-  StyledView as View,
-  StyledText as Text,
-  StyledTouchableOpacity as TouchableOpacity,
-} from "@/components/styled";
 import { Colors } from '@/theme/designSystem';
 import { triggerHaptic, HapticType } from '@/utils/haptics';
 import { LibretroView } from "@/components/libretro-view";
 import { cloudSaveService } from '@/services/cloudSaveService';
 import { ErrorBoundary } from '@/components/ErrorBoundary';
 import { cheatService, CheatCode } from '@/services/cheatService';
-
-
-
-
-const SYSTEM_COLORS: Record<string, any> = {
-  SNES: { A: '#E74C3C', B: '#F1C40F', X: '#3498DB', Y: '#2ECC71' },
-  NES: { A: '#FF4B4B', B: '#FF4B4B' },
-  DEFAULT: { A: '#107C10', B: '#2B2B2B', X: '#2B2B2B', Y: '#2B2B2B' },
-};
 
 export default function Emulador() {
   const route = useRoute<any>();
@@ -65,26 +55,19 @@ export default function Emulador() {
 
   const [inicializando, setInicializando] = useState(true);
   const [erroInicializacao, setErroInicializacao] = useState<string | null>(null);
-  const [pausado, setPausado] = useState(false);
   const [menuAberto, setMenuAberto] = useState(false);
-  const [currentFPS, setCurrentFPS] = useState(0);
-  const [renderScale, setRenderScale] = useState(1.0);
   const [syncingCloud, setSyncingCloud] = useState(false);
   const [abaMenu, setAbaMenu] = useState<'principal' | 'trapacas'>('principal');
   const [cheats, setCheats] = useState<CheatCode[]>([]);
 
   const romPath = route.params?.romPath ?? '';
-
   const coreId = route.params?.coreId ?? inferirNucleoPorExtensao(romPath);
   const titulo = route.params?.titulo ?? 'Jogo';
-  const accentColor = Colors.primary;
 
   const handleSalvarEstado = async (slot: number) => {
     try {
       setSyncingCloud(true);
       const localPath = await (salvarEstado(slot) as any);
-
-
       const gameId = route.params?.idJogo || route.params?.titulo || 'unknown';
       if (localPath) {
         await cloudSaveService.uploadSave(gameId, localPath, slot);
@@ -100,11 +83,6 @@ export default function Emulador() {
   const handleCarregarEstado = async (slot: number) => {
     try {
       setSyncingCloud(true);
-      const gameId = route.params?.idJogo || route.params?.titulo || 'unknown';
-
-      // Para Fase 2: Tentar baixar da nuvem primeiro se quiser restaurar
-      // await cloudSaveService.downloadSave(gameId, localPath, slot);
-
       await carregarEstado(slot);
       setMenuAberto(false);
       retomarJogo();
@@ -116,7 +94,6 @@ export default function Emulador() {
   };
 
   const pressIn = (key: string) => () => {
-
     triggerHaptic('light');
     if (Platform.OS === 'android') Vibration.vibrate(15);
     gerenciadorEmulador.enviarInput(key, true);
@@ -147,28 +124,29 @@ export default function Emulador() {
   }, [romPath, coreId]);
 
   const renderDPad = () => (
-    <View className="w-40 h-40 relative">
-      <View className="absolute inset-0 bg-zinc-900/60 rounded-xl border border-white/10 items-center justify-center">
-         <View className="w-10 h-10 bg-zinc-800 rounded-full border border-white/5" />
+    <View style={styles.dpadContainer}>
+      <View style={styles.dpadBg}>
+         <View style={styles.dpadCenter} />
       </View>
       {['UP', 'DOWN', 'LEFT', 'RIGHT'].map((dir) => (
         <TouchableOpacity
           key={dir}
           onPressIn={pressIn(`DPAD_${dir}`)}
           onPressOut={pressOut(`DPAD_${dir}`)}
-          className="absolute"
-          style={{
-            [dir === 'UP' ? 'top' : dir === 'DOWN' ? 'bottom' : 'top']: 0,
-            [dir === 'LEFT' ? 'left' : dir === 'RIGHT' ? 'right' : 'left']: 0,
-            width: '50%', height: '50%',
-          }}
+          style={[
+            styles.dpadButton,
+            dir === 'UP' && { top: 0, left: '25%', width: '50%', height: '40%' },
+            dir === 'DOWN' && { bottom: 0, left: '25%', width: '50%', height: '40%' },
+            dir === 'LEFT' && { left: 0, top: '25%', width: '40%', height: '50%' },
+            dir === 'RIGHT' && { right: 0, top: '25%', width: '40%', height: '50%' },
+          ]}
         />
       ))}
     </View>
   );
 
   const renderFaceButtons = () => (
-    <View className="w-44 h-44 relative">
+    <View style={styles.faceButtonsContainer}>
        {['Y', 'X', 'B', 'A'].map((btn, i) => {
          const pos = [
            { left: 0, top: 55 },
@@ -181,10 +159,9 @@ export default function Emulador() {
               key={btn}
               onPressIn={pressIn(btn)}
               onPressOut={pressOut(btn)}
-              className="absolute w-16 h-16 rounded-full items-center justify-center bg-zinc-900/80 border-2 border-white/10 active:border-primary active:scale-110"
-              style={pos}
+              style={[styles.faceButton, pos]}
            >
-              <Text className="text-white font-black text-xl italic">{btn}</Text>
+              <Text style={styles.faceButtonText}>{btn}</Text>
            </TouchableOpacity>
          );
        })}
@@ -192,59 +169,56 @@ export default function Emulador() {
   );
 
   return (
-    <SafeAreaView className="flex-1 bg-black" edges={[]}>
+    <SafeAreaView style={styles.safeArea} edges={[]}>
       <StatusBar hidden />
 
-      <View className="flex-1 justify-center items-center">
+      <View style={styles.mainContainer}>
          {inicializando ? (
-           <View className="items-center">
+           <View style={styles.loadingContainer}>
               <ActivityIndicator color={Colors.primary} size="large" />
-              <Text className="text-primary font-black text-xs uppercase mt-4 tracking-widest italic">Iniciando Motor Elite...</Text>
+              <Text style={styles.loadingText}>Iniciando Motor Elite...</Text>
            </View>
          ) : erroInicializacao ? (
-           <View className="px-10 items-center">
-              <Text className="text-red-500 font-black text-center mb-8 uppercase italic">{erroInicializacao}</Text>
-              <TouchableOpacity onPress={() => navigation.goBack()} className="bg-zinc-900 px-10 py-4 rounded-md border border-zinc-800">
-                 <Text className="text-white font-black uppercase text-xs">Voltar</Text>
+           <View style={styles.errorContainer}>
+              <Text style={styles.errorText}>{erroInicializacao}</Text>
+              <TouchableOpacity onPress={() => navigation.goBack()} style={styles.errorButton}>
+                 <Text style={styles.errorButtonText}>Voltar</Text>
               </TouchableOpacity>
            </View>
          ) : (
            <>
              <ErrorBoundary>
-                <LibretroView style={{ width: '100%', height: '100%' }} romPath={romPath} coreId={coreId} />
+                <LibretroView style={StyleSheet.absoluteFill} romPath={romPath} coreId={coreId} />
              </ErrorBoundary>
 
-
-
              {/* Xbox Immersive HUD */}
-             <View className="absolute top-0 left-0 right-0 p-8 flex-row justify-between items-start pointer-events-none">
-                <View className="bg-black/40 px-4 py-2 rounded border border-white/5">
-                   <Text className="text-primary font-black text-[10px] uppercase italic tracking-tighter">{titulo}</Text>
+             <View style={styles.hudContainer}>
+                <View style={styles.hudTitleBadge}>
+                   <Text style={styles.hudTitleText}>{titulo}</Text>
                 </View>
                 <TouchableOpacity
                    onPress={() => { triggerHaptic('medium'); setAbaMenu('principal'); setMenuAberto(true); pausarJogo(); }}
-                   className="bg-black/40 w-12 h-12 rounded-full items-center justify-center border border-white/10 pointer-events-auto active:bg-primary"
+                   style={styles.menuButton}
                 >
-
-                   <Text className="text-white text-xl">☰</Text>
+                   <Text style={styles.menuButtonText}>☰</Text>
                 </TouchableOpacity>
              </View>
 
              {/* Touch Interface */}
-             <View className="absolute inset-0 pointer-events-none">
-                <View className="absolute bottom-12 left-12 pointer-events-auto">
+             <View style={styles.controlsLayer} pointerEvents="box-none">
+                <View style={styles.dpadPos}>
                    {renderDPad()}
                 </View>
-                <View className="absolute bottom-12 right-12 pointer-events-auto">
+                <View style={styles.faceButtonsPos}>
                    {renderFaceButtons()}
                 </View>
 
-                <View className="absolute bottom-12 self-center flex-row gap-6 pointer-events-auto">
-                   <TouchableOpacity onPressIn={pressIn('SELECT')} onPressOut={pressOut('SELECT')} className="bg-zinc-900/60 px-6 py-2 rounded border border-white/10">
-                      <Text className="text-zinc-500 font-black text-[9px] uppercase">Select</Text>
+                <View style={styles.systemButtonsPos}>
+                   <TouchableOpacity onPressIn={pressIn('SELECT')} onPressOut={pressOut('SELECT')} style={styles.systemButton}>
+                      <Text style={styles.systemButtonText}>Select</Text>
                    </TouchableOpacity>
-                   <TouchableOpacity onPressIn={pressIn('START')} onPressOut={pressOut('START')} className="bg-zinc-900/60 px-6 py-2 rounded border border-white/10">
-                      <Text className="text-zinc-500 font-black text-[9px] uppercase">Start</Text>
+                   <TouchableOpacity onPressIn={pressIn('START')} onPressOut={pressOut('START')} style={styles.systemButton}>
+                      <Text style={styles.systemButtonText}>Start</Text>
                    </TouchableOpacity>
                 </View>
              </View>
@@ -254,65 +228,65 @@ export default function Emulador() {
 
       {/* Xbox Style Pause Menu */}
       <Modal visible={menuAberto} transparent animationType="fade">
-         <View className="flex-1 bg-black/90 justify-center items-center px-8">
-            <View className="w-full max-w-md bg-zinc-900 border-2 border-primary p-10 rounded-lg">
-               <Text className="text-white font-black text-4xl italic tracking-tighter uppercase mb-2">
+         <View style={styles.modalOverlay}>
+            <View style={styles.modalContent}>
+               <Text style={styles.modalTitle}>
                  {abaMenu === 'principal' ? 'Pausado' : 'Trapaças'}
                </Text>
-               <Text className="text-primary font-black text-[10px] uppercase tracking-widest mb-10">{titulo}</Text>
+               <Text style={styles.modalSubtitle}>{titulo}</Text>
 
                {abaMenu === 'principal' ? (
-                 <View className="gap-4">
+                 <View style={styles.menuItems}>
                     <TouchableOpacity
                       onPress={() => { setMenuAberto(false); retomarJogo(); }}
-                      className="bg-primary py-5 rounded items-center active:bg-primaryDark"
+                      style={styles.primaryButton}
                     >
-                       <Text className="text-white font-black uppercase italic tracking-widest">Continuar</Text>
+                       <Text style={styles.primaryButtonText}>Continuar</Text>
                     </TouchableOpacity>
 
-                    <View className="flex-row gap-4">
+                    <View style={styles.rowButtons}>
                        <TouchableOpacity
                           onPress={() => handleSalvarEstado(0)}
                           disabled={syncingCloud}
-                          className="flex-1 bg-zinc-800 py-4 rounded items-center border border-zinc-700 active:bg-zinc-700"
+                          style={styles.secondaryButton}
                        >
                           {syncingCloud ? (
                             <ActivityIndicator size="small" color={Colors.primary} />
                           ) : (
-                            <Text className="text-white font-black text-[10px] uppercase">Salvar (Nuvem)</Text>
+                            <Text style={styles.secondaryButtonText}>Salvar (Nuvem)</Text>
                           )}
                        </TouchableOpacity>
                        <TouchableOpacity
                           onPress={() => handleCarregarEstado(0)}
                           disabled={syncingCloud}
-                          className="flex-1 bg-zinc-800 py-4 rounded items-center border border-zinc-700 active:bg-zinc-700"
+                          style={styles.secondaryButton}
                        >
-                          <Text className="text-white font-black text-[10px] uppercase">Carregar</Text>
+                          <Text style={styles.secondaryButtonText}>Carregar</Text>
                        </TouchableOpacity>
                     </View>
 
                     <TouchableOpacity
                       onPress={() => setAbaMenu('trapacas')}
-                      className="bg-zinc-800 py-4 rounded items-center border border-zinc-700"
+                      style={styles.secondaryButtonFull}
                     >
-                       <Text className="text-white font-black text-[10px] uppercase">Trapaças (Cheat Engine)</Text>
+                       <Text style={styles.secondaryButtonText}>Trapaças (Cheat Engine)</Text>
                     </TouchableOpacity>
 
                     <TouchableOpacity
                       onPress={() => navigation.goBack()}
-                      className="mt-6 py-4 rounded items-center border border-red-900 active:bg-red-900/20"
+                      style={styles.exitButton}
                     >
-                       <Text className="text-red-500 font-black text-[10px] uppercase tracking-widest">Sair do Jogo</Text>
+                       <Text style={styles.exitButtonText}>Sair do Jogo</Text>
                     </TouchableOpacity>
                  </View>
                ) : (
-                 <View className="gap-4">
-                    <ScrollView className="max-h-60 mb-6">
+                 <View style={styles.menuItems}>
+                    <ScrollView style={styles.cheatsList}>
                        {cheats.length > 0 ? cheats.map(cheat => (
-                         <View key={cheat.id} className="flex-row justify-between items-center bg-zinc-800/50 p-4 rounded mb-2 border border-white/5">
+                         <View key={cheat.id} style={styles.cheatItem}>
                             <View>
-                               <Text className="text-white font-black text-[11px] uppercase">{cheat.name}</Text>
-                               <Text className="text-zinc-500 text-[8px] font-mono">{cheat.code}</Text>
+                               <Text style={styles.cheatName}>{cheat.name}</Text>
+                               <Text style={styles.cheatCode}>{cheat.code}</Text>
                             </View>
                             <Switch
                               value={cheat.enabled}
@@ -324,21 +298,316 @@ export default function Emulador() {
                             />
                          </View>
                        )) : (
-                         <Text className="text-zinc-600 italic text-center py-10 uppercase text-[10px]">Nenhuma trapaça disponível para este título.</Text>
+                         <Text style={styles.noCheatsText}>Nenhuma trapaça disponível.</Text>
                        )}
                     </ScrollView>
                     <TouchableOpacity
                       onPress={() => setAbaMenu('principal')}
-                      className="bg-zinc-800 py-4 rounded items-center"
+                      style={styles.secondaryButtonFull}
                     >
-                       <Text className="text-white font-black text-[10px] uppercase">Voltar ao Menu</Text>
+                       <Text style={styles.secondaryButtonText}>Voltar ao Menu</Text>
                     </TouchableOpacity>
                  </View>
                )}
-
             </View>
          </View>
       </Modal>
     </SafeAreaView>
   );
 }
+
+const styles = StyleSheet.create({
+  safeArea: {
+    flex: 1,
+    backgroundColor: '#000',
+  },
+  mainContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  loadingContainer: {
+    alignItems: 'center',
+  },
+  loadingText: {
+    color: Colors.primary,
+    fontWeight: '900',
+    fontSize: 10,
+    textTransform: 'uppercase',
+    marginTop: 16,
+    letterSpacing: 2,
+    fontStyle: 'italic',
+  },
+  errorContainer: {
+    paddingHorizontal: 40,
+    alignItems: 'center',
+  },
+  errorText: {
+    color: '#ef4444',
+    fontWeight: '900',
+    textAlign: 'center',
+    marginBottom: 32,
+    textTransform: 'uppercase',
+    fontStyle: 'italic',
+  },
+  errorButton: {
+    backgroundColor: '#18181b',
+    paddingHorizontal: 40,
+    paddingVertical: 16,
+    borderRadius: 6,
+    borderWidth: 1,
+    borderColor: '#27272a',
+  },
+  errorButtonText: {
+    color: '#FFF',
+    fontWeight: '900',
+    textTransform: 'uppercase',
+    fontSize: 12,
+  },
+  hudContainer: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    padding: 32,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'flex-start',
+  },
+  hudTitleBadge: {
+    backgroundColor: 'rgba(0,0,0,0.4)',
+    paddingHorizontal: 16,
+    paddingVertical: 8,
+    borderRadius: 4,
+    borderWidth: 1,
+    borderColor: 'rgba(255,255,255,0.05)',
+  },
+  hudTitleText: {
+    color: Colors.primary,
+    fontWeight: '900',
+    fontSize: 10,
+    textTransform: 'uppercase',
+    fontStyle: 'italic',
+    letterSpacing: 1,
+  },
+  menuButton: {
+    backgroundColor: 'rgba(0,0,0,0.4)',
+    width: 48,
+    height: 48,
+    borderRadius: 24,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderWidth: 1,
+    borderColor: 'rgba(255,255,255,0.1)',
+  },
+  menuButtonText: {
+    color: '#FFF',
+    fontSize: 24,
+  },
+  controlsLayer: {
+    ...StyleSheet.absoluteFillObject,
+  },
+  dpadPos: {
+    position: 'absolute',
+    bottom: 48,
+    left: 48,
+  },
+  faceButtonsPos: {
+    position: 'absolute',
+    bottom: 48,
+    right: 48,
+  },
+  dpadContainer: {
+    width: 160,
+    height: 160,
+    position: 'relative',
+  },
+  dpadBg: {
+    ...StyleSheet.absoluteFillObject,
+    backgroundColor: 'rgba(24, 24, 27, 0.6)',
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: 'rgba(255,255,255,0.1)',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  dpadCenter: {
+    width: 40,
+    height: 40,
+    backgroundColor: '#27272a',
+    borderRadius: 20,
+    borderWidth: 1,
+    borderColor: 'rgba(255,255,255,0.05)',
+  },
+  dpadButton: {
+    position: 'absolute',
+  },
+  faceButtonsContainer: {
+    width: 176,
+    height: 176,
+    position: 'relative',
+  },
+  faceButton: {
+    position: 'absolute',
+    width: 64,
+    height: 64,
+    borderRadius: 32,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: 'rgba(24, 24, 27, 0.8)',
+    borderWidth: 2,
+    borderColor: 'rgba(255,255,255,0.1)',
+  },
+  faceButtonText: {
+    color: '#FFF',
+    fontWeight: '900',
+    fontSize: 20,
+    fontStyle: 'italic',
+  },
+  systemButtonsPos: {
+    position: 'absolute',
+    bottom: 48,
+    alignSelf: 'center',
+    flexDirection: 'row',
+    gap: 24,
+  },
+  systemButton: {
+    backgroundColor: 'rgba(24, 24, 27, 0.6)',
+    paddingHorizontal: 24,
+    paddingVertical: 8,
+    borderRadius: 4,
+    borderWidth: 1,
+    borderColor: 'rgba(255,255,255,0.1)',
+  },
+  systemButtonText: {
+    color: '#71717a',
+    fontWeight: '900',
+    fontSize: 9,
+    textTransform: 'uppercase',
+  },
+  modalOverlay: {
+    flex: 1,
+    backgroundColor: 'rgba(0,0,0,0.9)',
+    justifyContent: 'center',
+    alignItems: 'center',
+    paddingHorizontal: 32,
+  },
+  modalContent: {
+    width: '100%',
+    maxWidth: 400,
+    backgroundColor: '#18181b',
+    borderWidth: 2,
+    borderColor: Colors.primary,
+    padding: 40,
+    borderRadius: 8,
+  },
+  modalTitle: {
+    color: '#FFF',
+    fontWeight: '900',
+    fontSize: 32,
+    fontStyle: 'italic',
+    textTransform: 'uppercase',
+    letterSpacing: -1,
+    marginBottom: 4,
+  },
+  modalSubtitle: {
+    color: Colors.primary,
+    fontWeight: '900',
+    fontSize: 10,
+    textTransform: 'uppercase',
+    letterSpacing: 2,
+    marginBottom: 40,
+  },
+  menuItems: {
+    gap: 16,
+  },
+  primaryButton: {
+    backgroundColor: Colors.primary,
+    paddingVertical: 20,
+    borderRadius: 4,
+    alignItems: 'center',
+  },
+  primaryButtonText: {
+    color: '#FFF',
+    fontWeight: '900',
+    textTransform: 'uppercase',
+    fontStyle: 'italic',
+    letterSpacing: 2,
+  },
+  rowButtons: {
+    flexDirection: 'row',
+    gap: 16,
+  },
+  secondaryButton: {
+    flex: 1,
+    backgroundColor: '#27272a',
+    paddingVertical: 16,
+    borderRadius: 4,
+    alignItems: 'center',
+    borderWidth: 1,
+    borderColor: '#3f3f46',
+  },
+  secondaryButtonFull: {
+    backgroundColor: '#27272a',
+    paddingVertical: 16,
+    borderRadius: 4,
+    alignItems: 'center',
+    borderWidth: 1,
+    borderColor: '#3f3f46',
+  },
+  secondaryButtonText: {
+    color: '#FFF',
+    fontWeight: '900',
+    fontSize: 10,
+    textTransform: 'uppercase',
+  },
+  exitButton: {
+    marginTop: 24,
+    paddingVertical: 16,
+    borderRadius: 4,
+    alignItems: 'center',
+    borderWidth: 1,
+    borderColor: '#7f1d1d',
+  },
+  exitButtonText: {
+    color: '#ef4444',
+    fontWeight: '900',
+    fontSize: 10,
+    textTransform: 'uppercase',
+    letterSpacing: 2,
+  },
+  cheatsList: {
+    maxHeight: 240,
+    marginBottom: 24,
+  },
+  cheatItem: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    backgroundColor: 'rgba(39, 39, 42, 0.5)',
+    padding: 16,
+    borderRadius: 6,
+    marginBottom: 8,
+    borderWidth: 1,
+    borderColor: 'rgba(255,255,255,0.05)',
+  },
+  cheatName: {
+    color: '#FFF',
+    fontWeight: '900',
+    fontSize: 11,
+    textTransform: 'uppercase',
+  },
+  cheatCode: {
+    color: '#71717a',
+    fontSize: 8,
+    fontFamily: Platform.OS === 'ios' ? 'Courier' : 'monospace',
+  },
+  noCheatsText: {
+    color: '#52525b',
+    fontStyle: 'italic',
+    textAlign: 'center',
+    paddingVertical: 40,
+    textTransform: 'uppercase',
+    fontSize: 10,
+  }
+});

@@ -2,12 +2,17 @@
  * Deep Emule 2026 - Busca de ROMs Adaptive Master
  */
 
-import React, { useCallback, useMemo, useState, useEffect, useRef } from 'react';
+import React, { useMemo, useState, useEffect } from 'react';
 import {
   FlatList,
   RefreshControl,
   useWindowDimensions,
-  Modal,
+  StyleSheet,
+  View,
+  Text,
+  TextInput,
+  ActivityIndicator,
+  TouchableOpacity,
 } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import Animated, {
@@ -20,24 +25,15 @@ import { ScreenContainer } from '@/components/screen-container';
 import { triggerHaptic } from '@/utils/haptics';
 import { Colors } from '@/theme/designSystem';
 
-import {
-  StyledView as View,
-  StyledText as Text,
-  StyledTextInput as TextInput,
-  StyledActivityIndicator as ActivityIndicator,
-  StyledTouchableOpacity as TouchableOpacity,
-} from '@/components/styled';
-
 export default function Busca() {
   const navigation = useNavigation<any>();
   const [searchQuery, setSearchQuery] = useState('');
   const { width } = useWindowDimensions();
 
-  // Cálculo de colunas auto-adaptável (Mobile vs Tablet)
   const numColumns = useMemo(() => {
-    if (width > 1024) return 6; // Tablet Landscape / TV
-    if (width > 768) return 4;  // Tablet Portrait
-    return 2;                   // Celular
+    if (width > 1024) return 6;
+    if (width > 768) return 4;
+    return 2;
   }, [width]);
 
   const {
@@ -65,60 +61,154 @@ export default function Busca() {
   };
 
   return (
-    <ScreenContainer className="p-0 bg-black">
-      {/* Header Adaptativo */}
-      <View className="px-6 pt-16 pb-6 bg-zinc-900/50 border-b border-zinc-800">
-         <View className="max-w-5xl self-center w-full">
-            <Text className="text-primary font-black text-[10px] uppercase tracking-widest mb-4">Explorar Catálogo</Text>
-            <View className="flex-row items-center bg-black/40 rounded-xl border border-zinc-800 px-5">
-               <Text className="text-zinc-600 text-lg mr-3">🔍</Text>
-               <TextInput
-                  className="flex-1 py-5 text-white font-bold text-base"
-                  placeholder="Buscar jogos, sistemas, anos..."
-                  placeholderTextColor="#52525b"
-                  value={searchQuery}
-                  onChangeText={setSearchQuery}
-               />
-            </View>
-         </View>
-      </View>
+    <ScreenContainer>
+      <View style={styles.container}>
+        {/* Header Adaptativo */}
+        <View style={styles.header}>
+           <View style={styles.headerContent}>
+              <Text style={styles.headerSubtitle}>EXPLORAR CATÁLOGO</Text>
+              <View style={styles.searchBar}>
+                 <Text style={styles.searchIcon}>🔍</Text>
+                 <TextInput
+                    style={styles.searchInput}
+                    placeholder="Buscar jogos, sistemas, anos..."
+                    placeholderTextColor="#52525b"
+                    value={searchQuery}
+                    onChangeText={setSearchQuery}
+                 />
+                 {searchQuery.length > 0 && (
+                   <TouchableOpacity onPress={() => setSearchQuery('')}>
+                      <Text style={styles.clearIcon}>✕</Text>
+                   </TouchableOpacity>
+                 )}
+              </View>
+           </View>
+        </View>
 
-      <FlatList
-        key={`${numColumns}`} // Forçar re-render ao mudar colunas
-        data={games}
-        numColumns={numColumns}
-        columnWrapperStyle={numColumns > 1 ? { paddingHorizontal: 16, gap: 16 } : null}
-        contentContainerStyle={{ paddingTop: 24, paddingBottom: 120, alignSelf: 'center', width: '100%', maxWidth: 1400 }}
-        keyExtractor={(item) => item.id}
-        refreshControl={
-          <RefreshControl refreshing={refreshing} onRefresh={() => void refresh()} tintColor={Colors.primary} />
-        }
-        onEndReached={() => hasNextPage && void loadMore()}
-        onEndReachedThreshold={0.5}
-        ListEmptyComponent={
-          !loadingInitial ? (
-            <View className="flex-1 items-center justify-center pt-40 px-10">
-               <Text className="text-zinc-600 text-7xl mb-8">🏜️</Text>
-               <Text className="text-zinc-500 font-black text-center uppercase tracking-[0.2em]">Nenhum tesouro encontrado na área.</Text>
-            </View>
-          ) : null
-        }
-        renderItem={({ item, index }) => (
-          <Animated.View
-            entering={FadeInDown.delay((index % numColumns) * 100).duration(500)}
-            style={{ width: `${100 / numColumns}%`, padding: 8 }}
-          >
-             <RomCard game={item} status={statusByRomId[item.id]} onPress={abrirJogo} index={index} />
-          </Animated.View>
-        )}
-        ListFooterComponent={
-          loadingMore ? (
-            <View className="py-12">
-               <ActivityIndicator color={Colors.primary} size="large" />
-            </View>
-          ) : null
-        }
-      />
+        <FlatList
+          key={`${numColumns}`}
+          data={games}
+          numColumns={numColumns}
+          columnWrapperStyle={numColumns > 1 ? styles.columnWrapper : null}
+          contentContainerStyle={styles.listContent}
+          keyExtractor={(item) => item.id}
+          refreshControl={
+            <RefreshControl refreshing={refreshing} onRefresh={() => void refresh()} tintColor={Colors.primary} />
+          }
+          onEndReached={() => hasNextPage && void loadMore()}
+          onEndReachedThreshold={0.5}
+          ListEmptyComponent={
+            !loadingInitial ? (
+              <View style={styles.emptyContainer}>
+                 <Text style={styles.emptyIcon}>🏜️</Text>
+                 <Text style={styles.emptyText}>NENHUM TESOURO ENCONTRADO NA ÁREA.</Text>
+              </View>
+            ) : null
+          }
+          renderItem={({ item, index }) => (
+            <Animated.View
+              entering={FadeInDown.delay((index % numColumns) * 100).duration(500)}
+              style={{ width: `${100 / numColumns}%`, padding: 8 }}
+            >
+               <RomCard game={item} status={statusByRomId[item.id]} onPress={abrirJogo} index={index} />
+            </Animated.View>
+          )}
+          ListFooterComponent={
+            loadingMore ? (
+              <View style={styles.footerLoading}>
+                 <ActivityIndicator color={Colors.primary} size="large" />
+              </View>
+            ) : null
+          }
+        />
+      </View>
     </ScreenContainer>
   );
 }
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: '#000',
+  },
+  header: {
+    paddingHorizontal: 24,
+    paddingTop: 60,
+    paddingBottom: 24,
+    backgroundColor: 'rgba(24, 24, 27, 0.5)',
+    borderBottomWidth: 1,
+    borderBottomColor: '#18181b',
+  },
+  headerContent: {
+    maxWidth: 1000,
+    alignSelf: 'center',
+    width: '100%',
+  },
+  headerSubtitle: {
+    color: Colors.primary,
+    fontWeight: '900',
+    fontSize: 10,
+    textTransform: 'uppercase',
+    letterSpacing: 3,
+    marginBottom: 16,
+  },
+  searchBar: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: 'rgba(0,0,0,0.4)',
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: '#27272a',
+    paddingHorizontal: 20,
+  },
+  searchIcon: {
+    fontSize: 18,
+    marginRight: 12,
+    opacity: 0.5,
+  },
+  searchInput: {
+    flex: 1,
+    paddingVertical: 16,
+    color: '#FFF',
+    fontWeight: 'bold',
+    fontSize: 16,
+  },
+  clearIcon: {
+    color: '#52525b',
+    fontSize: 18,
+    padding: 4,
+  },
+  listContent: {
+    paddingTop: 24,
+    paddingBottom: 120,
+    maxWidth: 1400,
+    alignSelf: 'center',
+    width: '100%',
+  },
+  columnWrapper: {
+    paddingHorizontal: 16,
+  },
+  emptyContainer: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingTop: 100,
+    paddingHorizontal: 40,
+  },
+  emptyIcon: {
+    fontSize: 72,
+    marginBottom: 32,
+    opacity: 0.5,
+  },
+  emptyText: {
+    color: '#52525b',
+    fontWeight: '900',
+    textAlign: 'center',
+    textTransform: 'uppercase',
+    letterSpacing: 2,
+    lineHeight: 24,
+  },
+  footerLoading: {
+    py: 48,
+  }
+});

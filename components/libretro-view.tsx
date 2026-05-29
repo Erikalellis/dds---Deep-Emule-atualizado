@@ -1,5 +1,8 @@
-import React, { useRef, forwardRef, ReactNode } from 'react';
-import { View, ViewStyle } from 'react-native';
+import React, { useRef, forwardRef, useImperativeHandle } from 'react';
+import { View, ViewStyle, requireNativeComponent, Platform, NativeModules } from 'react-native';
+
+const { EmuladorLibretro } = NativeModules;
+const NativeLibretroView = requireNativeComponent<any>('LibretroView');
 
 export interface LibretroViewRef {
   saveState(slot: number): Promise<boolean>;
@@ -18,54 +21,50 @@ interface LibretroViewProps {
   controlsOpacity?: number;
 }
 
+/**
+ * LibretroView - Ponte Definitiva para o Motor JNI
+ * Renderiza a SurfaceView nativa do Android onde o emulador desenha os frames.
+ */
 export const LibretroView = forwardRef<LibretroViewRef, LibretroViewProps>(
-  ({ romPath, coreId, onReady, onError, style, showControls = false, controlsOpacity = 1 }, ref) => {
-    // Placeholder implementation
-    React.useImperativeHandle(ref, () => ({
-      saveState: async (slot: number) => true,
-      loadState: async (slot: number) => true,
-      setCore: (coreId: string) => {},
-      setRom: (romPath: string) => {},
+  ({ romPath, coreId, style }, ref) => {
+
+    useImperativeHandle(ref, () => ({
+      saveState: async (slot: number) => {
+        try {
+          return await EmuladorLibretro.salvarEstado(slot);
+        } catch (e) {
+          console.error("Erro ao salvar estado via View:", e);
+          return false;
+        }
+      },
+      loadState: async (slot: number) => {
+        try {
+          return await EmuladorLibretro.carregarEstado(slot);
+        } catch (e) {
+          console.error("Erro ao carregar estado via View:", e);
+          return false;
+        }
+      },
+      setCore: (id: string) => {
+        // O Core é passado via prop, mas podemos expor métodos se necessário
+      },
+      setRom: (path: string) => {
+        // A ROM é passada via prop
+      },
     }));
 
+    if (Platform.OS !== 'android') {
+        return <View style={[{ flex: 1, backgroundColor: '#111' }, style]} />;
+    }
+
     return (
-      <View style={[{ flex: 1, backgroundColor: '#000' }, style]}>
-        {/* LibretroView implementation */}
-      </View>
+      <NativeLibretroView
+        style={[{ flex: 1, backgroundColor: '#000' }, style]}
+        romPath={romPath}
+        coreId={coreId}
+      />
     );
   }
 );
 
 LibretroView.displayName = 'LibretroView';
-
-export const SimpleLibretroView: React.FC<Pick<LibretroViewProps, 'romPath' | 'coreId'>> = ({
-  romPath,
-  coreId,
-}) => (
-  <LibretroView
-    romPath={romPath}
-    coreId={coreId}
-  />
-);
-
-export const LibretroViewWithControls: React.FC<LibretroViewProps> = (props) => (
-  <LibretroView {...props} showControls={true} />
-);
-
-// Example component
-export const GameScreenExample = () => {
-  const libretroRef = useRef<LibretroViewRef>(null);
-
-  const handleSave = async () => {
-    const success = await libretroRef.current?.saveState(0);
-    if (success) console.log('Jogo salvo!');
-  };
-
-  return (
-    <LibretroView
-      ref={libretroRef}
-      romPath="/storage/roms/zelda.n64"
-      coreId="mupen64plus"
-    />
-  );
-};

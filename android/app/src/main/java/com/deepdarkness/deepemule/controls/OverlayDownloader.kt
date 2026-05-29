@@ -17,7 +17,7 @@ class OverlayDownloader(private val context: Context) {
     companion object {
         private const val TAG = "OverlayDownloader"
 
-        // Repositório официальный do Libretro
+        // Repositório oficial do Libretro
         private const val LIBRETRO_OVERLAYS_BASE = "https://github.com/libretro/overlay-archives/raw/master"
 
         // Overlays por console (URL)

@@ -55,11 +55,15 @@ class EmuladorLibretroModule(private val appContext: ReactApplicationContext) :
     fun pausarInterno() {
       pausado.set(true)
       estadoExecucao.set("paused")
+      try { EmuladorLibretroNative.nativePause() } catch(e: Exception) {}
     }
 
     fun retomarInterno() {
       pausado.set(false)
-      if (executando.get()) estadoExecucao.set("running")
+      if (executando.get()) {
+          estadoExecucao.set("running")
+          try { EmuladorLibretroNative.nativeResume() } catch(e: Exception) {}
+      }
     }
 
     fun pararInterno() {
@@ -88,7 +92,11 @@ class EmuladorLibretroModule(private val appContext: ReactApplicationContext) :
           EmuladorLibretroNative.nativeRunFrame()
           val elapsed = System.nanoTime() - inicio
           val sleep = FRAME_INTERVAL_NS - elapsed
-          if (sleep > 0) Thread.sleep(sleep / 1_000_000)
+          if (sleep > 0) {
+              val ms = sleep / 1_000_000
+              val ns = (sleep % 1_000_000).toInt()
+              Thread.sleep(ms, ns)
+          }
         }
       }
     }
@@ -127,19 +135,28 @@ class EmuladorLibretroModule(private val appContext: ReactApplicationContext) :
           throw Exception("Falha ao carregar ROM")
       }
 
+      Log.d(TAG, "Iniciando loop de emulação")
       iniciarLoop()
       BluetoothHIDManager.getInstance(appContext).setInputCallback(this)
 
       // Lançar Activity Nativa
+      Log.d(TAG, "Lançando EmulationActivity para $consoleType")
       val intent = Intent(appContext, EmulationActivity::class.java).apply {
           putExtra("consoleType", consoleType)
           putExtra("romPath", romFile.absolutePath)
-          addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+          addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_REORDER_TO_FRONT)
       }
-      appContext.startActivity(intent)
+      
+      val currentAct = currentActivity
+      if (currentAct != null) {
+          currentAct.startActivity(intent)
+      } else {
+          appContext.startActivity(intent)
+      }
 
       promise.resolve(null)
     } catch (e: Exception) {
+      Log.e(TAG, "ERRO AO INICIAR JOGO: ${e.message}", e)
       promise.reject("EMULATOR_START_ERROR", e.message)
     }
   }
@@ -208,7 +225,7 @@ class EmuladorLibretroModule(private val appContext: ReactApplicationContext) :
     caminhoRomAtual?.let { rom ->
       val saveFile = File(pastaSaves, "${rom}.state${slot}")
       if (EmuladorLibretroNative.nativeSaveState(saveFile.absolutePath)) {
-          promise.resolve(true)
+          promise.resolve(saveFile.absolutePath)
       } else {
           promise.reject("SAVE_ERROR", "Falha ao salvar estado")
       }
@@ -239,6 +256,23 @@ class EmuladorLibretroModule(private val appContext: ReactApplicationContext) :
   }
 
   private fun resolverArquivo(caminho: String): File? {
+    if (caminho.startsWith("content://")) {
+        return try {
+            val uri = Uri.parse(caminho)
+            val fileName = "temp_rom_${System.currentTimeMillis()}"
+            val tempFile = File(appContext.cacheDir, fileName)
+            appContext.contentResolver.openInputStream(uri)?.use { input ->
+                tempFile.outputStream().use { output ->
+                    input.copyTo(output)
+                }
+            }
+            tempFile
+        } catch (e: Exception) {
+            Log.e("EmuladorLibretro", "Falha ao resolver content URI", e)
+            null
+        }
+    }
+    
     return if (caminho.startsWith("file://")) {
       Uri.parse(caminho).path?.let { File(it) }
     } else {
@@ -265,9 +299,13 @@ class EmuladorLibretroModule(private val appContext: ReactApplicationContext) :
     // 2. Tentar Embedded (apenas se existir no APK)
     if (CORES_FASE_1.contains(nomeCore)) {
         try {
-            System.loadLibrary(nomeCore.removePrefix("lib").removeSuffix(".so"))
-            if (EmuladorLibretroNative.nativeLoadCoreFromLibraryName("lib$nomeCore")) return true
-        } catch (e: Exception) {}
+            val libName = nomeCore.removeSuffix(".so")
+            val cleanLibName = if (libName.startsWith("lib")) libName.substring(3) else libName
+            System.loadLibrary(cleanLibName)
+            if (EmuladorLibretroNative.nativeLoadCoreFromLibraryName("lib$cleanLibName.so")) return true
+        } catch (e: Exception) {
+            Log.e(TAG, "Falha ao carregar core embutido: $nomeCore", e)
+        }
     }
     
     // 3. Tentar caminho direto fornecido

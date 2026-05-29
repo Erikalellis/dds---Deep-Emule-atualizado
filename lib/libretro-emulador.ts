@@ -954,9 +954,11 @@ export class GerenciadorEmulador {
       throw new Error('Módulo nativo EmuladorLibretro não registrado.');
     }
 
-    this.log(`Iniciando jogo nativo. ROM: ${caminhoRom}`);
+    this.log(`Iniciando jogo nativo. ROM: ${caminhoRom} | Core: ${idNucleo}`);
 
     let romResolvida = await this.resolverRomFinal(caminhoRom);
+    this.log(`ROM Resolvida para caminho absoluto: ${romResolvida}`);
+
     const romExt = obterExtensao(romResolvida);
 
     const coreInferido = inferirCoreFromRom(romResolvida);
@@ -964,16 +966,23 @@ export class GerenciadorEmulador {
       ? (idNucleo.endsWith('.so') ? idNucleo : `${idNucleo}.so`)
       : coreInferido;
 
+    this.log(`Garantindo disponibilidade do core: ${coreSolicitado}`);
     // Garante que o core está disponível antes de tentar carregar
     const caminhoCoreFinal = await this.ensureCoreAvailable(coreSolicitado);
+    this.log(`Caminho final do core para o motor: ${caminhoCoreFinal}`);
 
     const tipoConsole = consoleType || this.formatarNomeSistema(this.inferirPlataformaPorExtensao(romExt));
+    this.log(`Plataforma inferida: ${tipoConsole}`);
+
+    const caminhoRomLimpo = removerPrefixoFileUri(romResolvida);
+    this.log(`Enviando para JNI -> ROM: ${caminhoRomLimpo} | Core: ${caminhoCoreFinal}`);
 
     await EmuladorLibretro.iniciarJogo(
-        removerPrefixoFileUri(romResolvida),
+        caminhoRomLimpo,
         caminhoCoreFinal,
         tipoConsole
     );
+
   }
 
   private inferirPlataformaPorExtensao(ext: string): string {

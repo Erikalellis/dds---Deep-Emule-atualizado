@@ -275,7 +275,7 @@ class EmulationActivity : AppCompatActivity(),
     }
 
     override fun surfaceChanged(holder: SurfaceHolder, format: Int, width: Int, height: Int) {
-        EmuladorLibretroNative.nativeOnSurfaceChanged(width, height)
+        // nativeOnSurfaceChanged não disponível no .cpp
     }
 
     override fun surfaceDestroyed(holder: SurfaceHolder) {
@@ -337,7 +337,8 @@ class EmulationActivity : AppCompatActivity(),
 
     override fun onDestroy() {
         isRunning.set(false)
-        EmuladorLibretroNative.nativeShutdown()
+        bluetoothManager?.setInputCallback(null)
+        try { EmuladorLibretroNative.nativeUnloadCore() } catch(e: Exception) {}
         super.onDestroy()
     }
 }

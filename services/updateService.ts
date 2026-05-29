@@ -48,6 +48,8 @@ export const updateService = {
       const latestVersion = data.tag_name.replace('v', '');
 
       const hasUpdate = this.compareVersions(latestVersion, currentVersion) > 0;
+      console.log(`[Update] Current: ${currentVersion} | Latest: ${latestVersion} | HasUpdate: ${hasUpdate}`);
+
       const apkAsset = data.assets.find((a: any) => a.name.endsWith('.apk'));
       const url = apkAsset ? apkAsset.browser_download_url : data.html_url;
 

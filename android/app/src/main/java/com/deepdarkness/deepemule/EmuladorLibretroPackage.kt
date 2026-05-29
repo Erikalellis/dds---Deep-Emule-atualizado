@@ -20,4 +20,3 @@ class EmuladorLibretroPackage : ReactPackage {
     return listOf(LibretroViewManager())
   }
 }
-

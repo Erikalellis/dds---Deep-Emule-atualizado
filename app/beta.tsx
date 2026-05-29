@@ -10,19 +10,17 @@ import {
   StatusBar
 } from 'react-native';
 import { betaManager } from '@/lib/betaAccess';
-import { useColors } from '@/hooks/use-colors';
+import { Colors } from '@/theme/designSystem';
 
 /**
  * Deep Emule 2026 - Tela de Acesso Beta
  * Bloqueia o uso do app até que um código válido de 16 dígitos seja inserido.
  */
 export default function BetaScreen({ onValidated }: { onValidated: () => void }) {
-  const colors = useColors();
   const [code, setCode] = useState('');
   const [loading, setLoading] = useState(false);
 
   const handleValidate = async () => {
-    // Formato esperado: XXXX-XXXX-XXXX-XXXX ou XXXXXXXXXXXXXXXX
     const rawCode = code.replace(/-/g, '').trim();
 
     if (rawCode.length !== 16) {
@@ -38,7 +36,7 @@ export default function BetaScreen({ onValidated }: { onValidated: () => void })
       Alert.alert('Sucesso!', 'Código validado com sucesso. Bem-vindo ao Beta!');
       onValidated();
     } else {
-      Alert.alert('Acesso Negado', 'Código inválido, já utilizado ou erro de conexão.');
+      Alert.alert('Acesso Negado', 'Código inválido ou já utilizado.');
     }
   };
 
@@ -52,27 +50,29 @@ export default function BetaScreen({ onValidated }: { onValidated: () => void })
   };
 
   return (
-    <View style={[styles.container, { backgroundColor: colors.background }]}>
-      <StatusBar barStyle="light-content" />
+    <View style={styles.container}>
+      <StatusBar barStyle="light-content" hidden />
 
       <View style={styles.content}>
-        <View style={[styles.logoCircle, { borderColor: colors.primary }]}>
-          <Text style={[styles.logoIcon, { color: colors.primary }]}>👾</Text>
+        <View style={styles.header}>
+           <Text style={styles.headerTitle}>DEEP</Text>
+           <Text style={styles.headerTitleAccent}>EMULE</Text>
         </View>
 
-        <Text style={[styles.title, { color: colors.text }]}>DEEP EMULE</Text>
-        <Text style={[styles.subtitle, { color: colors.secondary }]}>PROGRAMA BETA 2026</Text>
+        <View style={styles.badge}>
+           <Text style={styles.badgeText}>ACESSO ANTECIPADO 2026</Text>
+        </View>
 
-        <Text style={[styles.description, { color: colors.textMuted }]}>
-          Este é um acesso antecipado limitado a 50 testadores.
-          Por favor, insira o código recebido pelo desenvolvedor.
+        <Text style={styles.description}>
+           ESTA É UMA VERSÃO DE ELITE LIMITADA. IDENTIFIQUE-SE PARA LIBERAR O MOTOR JNI.
         </Text>
 
-        <View style={styles.inputContainer}>
+        <View style={styles.inputCard}>
+          <Text style={styles.inputLabel}>CÓDIGO DE ATIVAÇÃO</Text>
           <TextInput
-            style={[styles.input, { color: colors.text, borderColor: colors.border, backgroundColor: colors.card }]}
+            style={styles.input}
             placeholder="XXXX-XXXX-XXXX-XXXX"
-            placeholderTextColor="#444"
+            placeholderTextColor="#27272a"
             value={code}
             onChangeText={formatInput}
             maxLength={19}
@@ -82,19 +82,20 @@ export default function BetaScreen({ onValidated }: { onValidated: () => void })
         </View>
 
         <TouchableOpacity
-          style={[styles.button, { backgroundColor: colors.primary }]}
+          style={styles.button}
           onPress={handleValidate}
           disabled={loading}
+          activeOpacity={0.8}
         >
           {loading ? (
-            <ActivityIndicator color="#000" />
+            <ActivityIndicator color="#FFF" />
           ) : (
-            <Text style={styles.buttonText}>ATIVAR ACESSO</Text>
+            <Text style={styles.buttonText}>ATIVAR LICENÇA ELITE</Text>
           )}
         </TouchableOpacity>
 
-        <Text style={[styles.footer, { color: colors.textMuted }]}>
-          Deep Darkness Studios © 2026
+        <Text style={styles.footer}>
+          DEEP DARKNESS STUDIOS © 2026 • PLATINUM BUILD
         </Text>
       </View>
     </View>
@@ -104,74 +105,106 @@ export default function BetaScreen({ onValidated }: { onValidated: () => void })
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+    backgroundColor: '#000',
     justifyContent: 'center',
-    padding: 30,
+    padding: 32,
   },
   content: {
     alignItems: 'center',
     width: '100%',
   },
-  logoCircle: {
-    width: 100,
-    height: 100,
-    borderRadius: 50,
-    borderWidth: 2,
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginBottom: 20,
+  header: {
+    flexDirection: 'row',
+    marginBottom: 8,
   },
-  logoIcon: {
-    fontSize: 50,
+  headerTitle: {
+    color: '#FFF',
+    fontSize: 48,
+    fontWeight: '900',
+    fontStyle: 'italic',
+    letterSpacing: -2,
   },
-  title: {
-    fontSize: 32,
+  headerTitleAccent: {
+    color: Colors.primary,
+    fontSize: 48,
+    fontWeight: '900',
+    fontStyle: 'italic',
+    letterSpacing: -2,
+  },
+  badge: {
+    backgroundColor: 'rgba(16, 124, 16, 0.1)',
+    paddingHorizontal: 12,
+    paddingVertical: 4,
+    borderRadius: 4,
+    borderWidth: 1,
+    borderColor: Colors.primary,
+    marginBottom: 32,
+  },
+  badgeText: {
+    color: Colors.primary,
+    fontSize: 10,
     fontWeight: '900',
     letterSpacing: 2,
   },
-  subtitle: {
-    fontSize: 14,
-    fontWeight: 'bold',
-    letterSpacing: 4,
-    marginBottom: 30,
-  },
   description: {
+    color: '#a1a1aa',
     textAlign: 'center',
-    fontSize: 14,
+    fontSize: 12,
     lineHeight: 20,
-    marginBottom: 40,
+    fontWeight: '800',
+    textTransform: 'uppercase',
+    letterSpacing: 1,
+    marginBottom: 48,
   },
-  inputContainer: {
+  inputCard: {
     width: '100%',
-    marginBottom: 20,
+    backgroundColor: '#09090b',
+    padding: 24,
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: '#18181b',
+    marginBottom: 24,
+  },
+  inputLabel: {
+    color: '#52525b',
+    fontSize: 10,
+    fontWeight: '900',
+    letterSpacing: 2,
+    marginBottom: 12,
+    textAlign: 'center',
   },
   input: {
-    borderWidth: 1,
-    borderRadius: 15,
-    padding: 18,
-    fontSize: 18,
+    color: '#FFF',
+    fontSize: 24,
     textAlign: 'center',
-    fontWeight: 'bold',
-    letterSpacing: 1,
+    fontWeight: '900',
+    letterSpacing: 2,
+    fontFamily: 'monospace',
   },
   button: {
     width: '100%',
-    padding: 18,
-    borderRadius: 15,
+    backgroundColor: Colors.primary,
+    paddingVertical: 20,
+    borderRadius: 8,
     alignItems: 'center',
-    shadowColor: "#000",
+    elevation: 8,
+    shadowColor: Colors.primary,
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.3,
-    shadowRadius: 5,
-    elevation: 8,
+    shadowRadius: 10,
   },
   buttonText: {
-    color: '#000',
+    color: '#FFF',
     fontWeight: '900',
-    fontSize: 16,
+    fontSize: 14,
+    fontStyle: 'italic',
+    letterSpacing: 2,
   },
   footer: {
-    marginTop: 50,
-    fontSize: 10,
-    letterSpacing: 2,
+    marginTop: 64,
+    color: '#27272a',
+    fontSize: 8,
+    fontWeight: '900',
+    letterSpacing: 3,
   }
 });

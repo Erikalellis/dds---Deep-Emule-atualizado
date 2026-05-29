@@ -556,6 +556,21 @@ Java_com_deepdarkness_deepemule_EmuladorLibretroNative_nativeRunFrame(
   if (g_coreHandle != nullptr && g_retroRun != nullptr) g_retroRun();
 }
 
+extern "C" JNIEXPORT void JNICALL
+Java_com_deepdarkness_deepemule_EmuladorLibretroNative_nativeReset(
+    JNIEnv*, jobject) {
+  std::lock_guard<std::mutex> lock(g_coreMutex);
+  if (g_coreHandle != nullptr && g_retroReset != nullptr) g_retroReset();
+}
+
+extern "C" JNIEXPORT void JNICALL
+Java_com_deepdarkness_deepemule_EmuladorLibretroNative_nativeStop(
+    JNIEnv*, jobject) {
+  std::lock_guard<std::mutex> lock(g_coreMutex);
+  if (g_retroUnloadGame != nullptr) g_retroUnloadGame();
+  // Limpeza adicional se necessário
+}
+
 extern "C" JNIEXPORT jboolean JNICALL
 Java_com_deepdarkness_deepemule_EmuladorLibretroNative_nativeSetSurface(
     JNIEnv* env,
